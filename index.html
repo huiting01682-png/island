@@ -58,7 +58,7 @@ i.use{background:var(--teal)}i.over{background:var(--coral)}i.open{border:1.5px 
 .wleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;color:var(--sub);margin-top:6px}
 .mt{display:grid;grid-template-columns:auto 1fr auto 1fr auto;gap:8px;align-items:center;font-size:15px;margin-top:10px}.mt .bar{height:8px;border-radius:999px;background:#0E161E;overflow:hidden}.mt .bar i{display:block;height:100%}
 .opt small.cost{display:block;color:var(--amber);font-size:14px;margin-top:2px}.opt:disabled{opacity:.45;cursor:default}
-.settle{background:var(--panel2);border:1px solid var(--line2);border-radius:12px;padding:6px 12px;margin:10px 0}.sr{display:grid;grid-template-columns:5.5em 1fr 3em;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line2);font-size:17px;align-items:baseline}.sr:last-child{border:0}.sr b{font-variant-numeric:tabular-nums}.sr em{font-style:normal;text-align:right;font-weight:800}.sr.big{font-size:22px}.sr.big b{color:var(--amber)}
+.settle{background:var(--panel2);border:1px solid var(--line2);border-radius:12px;padding:6px 12px;margin:10px 0}.sr{display:grid;grid-template-columns:5.5em 1fr 3em;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line2);font-size:17px;align-items:baseline}.sr:last-child{border:0}.sr b{font-variant-numeric:tabular-nums;white-space:nowrap}.sr em{font-style:normal;text-align:right;font-weight:800}.sr.big{font-size:22px}.sr.big b{color:var(--amber)}
 .ctabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.ctabs button{font:inherit;font-weight:800;font-size:17px;color:var(--fg);background:var(--panel2);border:1px solid var(--line2);border-radius:999px;padding:8px 14px;cursor:pointer}.ctabs button.on{background:var(--teal);color:#06231d;border-color:var(--teal)}
 .ctimer{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;background:var(--panel2);border:1px solid var(--line2);border-radius:14px;padding:12px 16px;margin-bottom:12px}.ctimer small{display:block;font-size:18px;color:var(--teal);font-weight:800}.ctimer b{font-size:72px;line-height:1;font-variant-numeric:tabular-nums}.ctimer b.end{color:var(--coral)}
 .cbtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.cbtns .btn{width:auto;margin:0;padding:10px 18px}.cbtns label{font-size:16px;color:var(--sub)}.cbtns select{font:inherit;font-size:17px;background:#0E161E;color:var(--fg);border:1px solid var(--line2);border-radius:8px;padding:6px 8px}
@@ -455,7 +455,7 @@ const DAYS2 = [
 const TEST1=[
  {q:'Kotter 變革八步驟的第一步是什麼？',o:['組成變革領導團隊','建立危機意識','創造短期成果','將變革融入組織文化'],a:1,w:'第一步是建立危機意識：讓同仁理解維持現狀也有風險。'},
  {q:'建立危機意識時，最合適的做法是？',o:['以處分或懲罰施壓','用數據、病人經驗與共同使命說明為什麼要改','等上級定案再宣布','只在主管會議討論，不讓第一線知道'],a:1,w:'管理重點是不製造恐懼，而是用數據、病人經驗及共同使命建立必要性。'},
- {q:'本案急診待床時間長，最根本要改的是？',o:['同仁的努力程度','加開病床','流程與制度（如重複登錄、釋出責任不清）','門診量'],a:2,w:'要改的是流程，不是努力程度。'},
+ {q:'某醫院急診待床 18 小時、病床周轉 6 小時，同仁都已經很努力。最根本要改的是？',o:['同仁的努力程度','加開病床','流程與制度（如重複登錄、釋出責任不清）','門診量'],a:2,w:'要改的是流程，不是努力程度。'},
  {q:'為什麼要「先兩個病房試辦三個月」？',o:['節省經費','用短期、可衡量的成果建立信任、減少抗拒','因為其他病房不需要改','評鑑規定'],a:1,w:'Step 6 創造短期成果：讓大家看到改革真的有效。'},
  {q:'Step 8「將變革融入組織文化」做到了的標誌是？',o:['評鑑前全院動員','院長每天督促','主管更換後，制度仍能持續運作','辦一場慶功會'],a:2,w:'寫入 SOP、新人訓練、主管績效與品質檢討，主管換人也能運作。'},
 ];
@@ -541,7 +541,7 @@ function verScreen(){
   <div class="road">
    <button class="stop" data-s="1"><i>1</i><b>🛏️ 第一季　改流程</b><span>病床周轉 6 小時 → 3.5 小時</span>${st(1)}</button>
    <div class="link">流程順了，但病床空著，沒有人力開</div>
-   <button class="stop" data-s="2"><i>2</i><b>👩‍⚕️ 第二季　留才開床</b><span>占床率 42% → 50%，三班護病比合法</span>${st(2)}</button>
+   <button class="stop" data-s="2"><i>2</i><b>👩‍⚕️ 第二季　留才開床</b><span>320 床占床率 42% → 50%，三班護病比合法</span>${st(2)}</button>
    <div class="link">把遊戲裡的體會，變成本院的行動</div>
    <button class="stop" id="vCafe"><i>3</i><b>☕ 主管共識營</b><span>咖啡桌討論 → 一頁 OGSM</span></button>
   </div>
@@ -560,7 +560,7 @@ function briefScreen(){
   hud('現況 · 松山分院 · 院長室 · '+MODES[S.mode].name,S.mode==='lite'?'這 8 週，單位的變革種子是你':'這 8 週，松山分院交給你了',S.mode==='lite'?'你被指定為單位的變革種子；先看完現況單，準備好再開始':'你以院長視角做決策；先看完現況單，準備好再開始','W1','第 1 週');
   show(`<div class="layout"><div class="panel">${meCard()}<div style="margin-top:12px"><h3>你的變革團隊</h3><div class="team">${(S.season===2?['副院長','護理部','醫療部','人資行政組','通資組','出院準備','高階健檢中心','醫品中心']:['副院長','護理部','急診部','通資組','醫品中心','人資行政組']).map(t=>`<div><span>${t.slice(0,2)}</span>${t}</div>`).join('')}</div></div></div>
   <div><div class="paper"><h3>${S.mode==='lite'?'單位現況單':'院務現況單'} <small>${S.mode==='lite'?'單位主管 → 你':'經管會 → 你'} · 第 1 週</small></h3>
-    ${S.season===2?`<div class="row"><b>占床率</b><div>急性一般病床 42%（示範）｜院內目標 50%<small>病床開得了，前提是三班護理人力足夠</small></div></div>
+    ${S.season===2?`<div class="row"><b>占床率</b><div>急性一般病床 320 床，占床率 42%（示範）｜院內目標 50%<small>病床開得了，前提是三班護理人力足夠</small></div></div>
     <div class="row"><b>護理人力</b><div>夜班離職增加、新人第一年流失較多（示範）<small>部分病房只能部分開床</small></div></div>
     <div class="row"><b>法規</b><div>三班護病比：區域醫院 117 年 1 月 1 日起依法實施<small>白班 1:7、小夜 1:11、大夜 1:13；違者依醫療法處罰</small></div></div>
     <div class="row"><b>外部環境</b><div>台北長庚耐震強化工程 113 年 10 月起，預計 116 年完工<small>完工後周邊病人可能回流原院區</small></div></div>
@@ -629,7 +629,7 @@ function endScreen(){
   if(FORM.base){Q('send').onclick=()=>{if(!ready()){nameEl.focus();Q('send').textContent='請先填姓名與單位';return;}window.open(formURL(g[0],unitEl.value.trim(),nameEl.value.trim()),'_blank')}}
 }
 // ===== 經營模擬（兩季共用）=====
-const BEDS=160, PER_NURSE=20/12;
+const BEDS=160, K2=2, BEDS_SHOW=BEDS*K2, PER_NURSE=20/12; // 內部以 2 床為 1 單位；畫面顯示急性一般病床 320 床
 const clampN=(n,a,b)=>Math.max(a,Math.min(b,n));
 // ---------- 第一季：改流程 ----------
 const W1=[
@@ -671,7 +671,7 @@ const G1={key:1,W:W1,unit:{lite:'行動',pro:'預算'},cfg:{lite:{T:6,C:30,M:50,
  code(g){return `周轉${g.T.toFixed(1)}h 共識${g.C} 士氣${g.M}`},form:g=>['周轉'+g.T.toFixed(1)+'h','共識'+g.C,'士氣'+g.M]};
 // ---------- 第二季：留才開床 ----------
 const W2=[
- {step:'建立危機意識',place:'主管會議室',ic:'📊',who:'護理部主任',lwho:'護理長',say:'160 床只能收 67 人。不是沒病人，是護理師不夠。怎麼辦？',lsay:'又有同事要離職，院方卻要提高占床率。你的建議？',
+ {step:'建立危機意識',place:'主管會議室',ic:'📊',who:'護理部主任',lwho:'護理長',say:'急性一般病床 320 床，只收得了 134 人。不是沒病人，是護理師不夠。怎麼辦？',lsay:'又有同事要離職，院方卻要提高占床率。你的建議？',
   o:[{t:'先拉高占床率，人力之後再補',lt:'「先多收，大家撐一下」',c:0,over:2,why:'超收兩週，工作負荷增加'},{t:'公布數據：留得住人，床才開得了',lt:'整理離職原因，提供給院方',c:1,f:-6,r:3,ok:1,why:'大家了解瓶頸在人力'},{t:'關一個病房，集中人力',lt:'「建議少開幾床」',c:0,f:-12,d:-6,r:-3,why:'負荷減輕，但病人流失'}],ask:'離職和占床率，是兩個問題還是同一個？'},
  {step:'組成變革領導團隊',place:'院長室',ic:'🤝',who:'副院長',lwho:'護理長',say:'留任與病床經營小組，怎麼組？',lsay:'留任小組需要病房代表。你會？',
   o:[{t:'護理部、醫療部各自負責',lt:'「讓護理長去就好」',c:0,f:-2,why:'各做各的，進展有限'},{t:'跨部門小組，加上夜班代表',lt:'自願參加，帶上夜班同事的意見',c:1,f:-6,h:1,ok:1,why:'夜班意見進入決策，每週多留住 1 位'},{t:'請外部顧問寫報告',lt:'「建議找顧問」',c:3,r:4,why:'花 3 點，院內沒人執行'}],ask:'小組裡，有沒有真正上夜班的人？'},
@@ -692,27 +692,27 @@ const s2cap=N=>Math.round(N*PER_NURSE);
 const G2={key:2,W:W2,unit:{lite:'行動',pro:'預算'},cfg:{lite:{N:40,F:60,D:72,R:40,B:11,cg:8},pro:{N:40,F:65,D:72,R:38,B:10,cg:12}},
  neu(m){const c=this.cfg[m];return {N:c.N,F:c.F,D:c.D,R:c.R,B:c.B,h:0,over:0,viol:0,pts:Math.min(c.D,s2cap(c.N)),m}},
  occ:g=>Math.round(g.pts/BEDS*100),
- view(g){return {occ:this.occ(g),N:g.N,cap:s2cap(g.N),D:g.D,F:g.F,R:g.R,B:g.B}},
+ view(g){return {occ:this.occ(g),N:g.N*K2,cap:s2cap(g.N)*K2,D:g.D*K2,F:g.F,R:g.R,B:g.B}},
  step(g,w,i){const o=W2[w].o[i],b=this.view(g),L=[o.why];g.B-=o.c;if(o.bonus)g.B+=o.bonus;g.F+=o.f||0;g.D+=o.d||0;g.R+=o.r||0;g.h+=o.h||0;if(o.over)g.over=o.over;if(o.viol)g.viol+=o.viol;
-  const ev=W2[w].ev;if(ev){if(ev.d){g.D+=ev.d;L.push(`${ev.t}：${ev.txt}`)}if(ev.cg){const hit=g.R>=60?Math.round(this.cfg[g.m].cg/3):this.cfg[g.m].cg;g.D-=hit;L.push(`${ev.t}：住院需求 −${hit}${g.R>=60?'（口碑好，流失較少）':''}`)}}
-  const pull=Math.round((g.R-40)/8);if(pull){g.D+=pull;L.push(`口碑帶動住院需求 ${pull>0?'+':''}${pull}`)}
-  g.F=clampN(g.F,0,100);const leave=g.F>=75?3:g.F>=60?2:g.F>=45?1:0;g.N=Math.max(20,g.N+g.h-leave);L.push(`護理師：離職 ${leave}、多留住 ${g.h}`);
+  const ev=W2[w].ev;if(ev){if(ev.d){g.D+=ev.d;L.push(`${ev.t}：${ev.txt}`)}if(ev.cg){const hit=g.R>=60?Math.round(this.cfg[g.m].cg/3):this.cfg[g.m].cg;g.D-=hit;L.push(`${ev.t}：住院需求 −${hit*K2}${g.R>=60?'（口碑好，流失較少）':''}`)}}
+  const pull=Math.round((g.R-40)/8);if(pull){g.D+=pull;L.push(`口碑帶動住院需求 ${pull>0?'+':''}${pull*K2}`)}
+  g.F=clampN(g.F,0,100);const leave=g.F>=75?3:g.F>=60?2:g.F>=45?1:0;g.N=Math.max(20,g.N+g.h-leave);L.push(`護理師：離職 ${leave*K2}、多留住 ${g.h*K2}`);
   g.R=clampN(g.R,0,100);g.D=clampN(g.D,30,BEDS);const cap=s2cap(g.N);
-  if(g.over>0&&g.D>cap){g.pts=g.D;g.over--;g.viol++;g.F=Math.min(100,g.F+12);L.push(`超收 ${g.D-cap} 位，記違規 1 次`)}else{if(g.over>0)g.over--;g.pts=Math.min(g.D,cap);if(g.D>cap)L.push(`${g.D-cap} 位收不下，轉介或等候`)}
+  if(g.over>0&&g.D>cap){g.pts=g.D;g.over--;g.viol++;g.F=Math.min(100,g.F+12);L.push(`超收 ${(g.D-cap)*K2} 位，記違規 1 次`)}else{if(g.over>0)g.over--;g.pts=Math.min(g.D,cap);if(g.D>cap)L.push(`${(g.D-cap)*K2} 位收不下，轉介或等候`)}
   return {o,b,a:this.view(g),L}},
  ok(g){return this.occ(g)>=50},
  ending(g){const occ=this.occ(g);if(g.N<=36)return ['護理人力流失，只能關床','工作負荷太高，護理師陸續離職。',0];if(occ>=50&&!g.viol)return ['留住人才、順利開床，合法達標','占床率達 50%，而且沒有違規。',3];if(occ>=50)return ['占床率達標，但有違規',`違規 ${g.viol} 次；117 年起依法會受罰。`,1];if(!g.viol)return ['人力穩定，占床率尚未達標','下一步：補人力，或加強健檢、社區與醫師口碑。',2];return ['占床率未達標，且有違規','建議先改善留任與工作負荷。',0]},
- head(g){const o=this.occ(g);return {n:o,u:'%',lab:'占床率｜目標 50%',hit:o>=50}},
- kp(g,u){return [[g.N,'護理師'],[s2cap(g.N),'可收治上限'],[g.D,'住院需求'],[g.B,u+'點數']]},
+ head(g){const o=this.occ(g);return {n:o,u:'%',lab:'320 床占床率｜目標 50%',hit:o>=50}},
+ kp(g,u){return [[g.N*K2,'護理師'],[s2cap(g.N)*K2,'可收治上限'],[g.D*K2,'住院需求'],[g.B,u+'點數']]},
  viz(g){const cap=s2cap(g.N),bl=[];for(let i=0;i<BEDS/5;i++){const lo=i*5;bl.push(`<i class="${lo<Math.min(g.pts,cap)?'use':lo<g.pts?'over':lo<cap?'open':'lock'}"></i>`)}
-  return `<div class="wgrid">${bl.join('')}</div><div class="wleg"><span><i class="use"></i>住院中 ${Math.min(g.pts,cap)}</span>${g.pts>cap?`<span><i class="over"></i>超收 ${g.pts-cap}</span>`:''}<span><i class="open"></i>空床 ${Math.max(0,cap-g.pts)}</span><span><i class="lock"></i>人力不足未開 ${BEDS-Math.max(cap,g.pts)}</span></div>
+  return `<div class="wgrid">${bl.join('')}</div><div class="wleg"><span><i class="use"></i>住院中 ${Math.min(g.pts,cap)*K2}</span>${g.pts>cap?`<span><i class="over"></i>超收 ${(g.pts-cap)*K2}</span>`:''}<span><i class="open"></i>空床 ${Math.max(0,cap-g.pts)*K2}</span><span><i class="lock"></i>人力不足未開 ${(BEDS-Math.max(cap,g.pts))*K2}</span></div><p class="note" style="text-align:left;margin:4px 0 0">急性一般病床 ${BEDS_SHOW} 床（每格 10 床）</p>
   <div class="mt"><span>負荷 ${g.F}</span><div class="bar"><i style="width:${g.F}%;background:${g.F>=60?'var(--coral)':g.F>=45?'var(--amber)':'var(--teal)'}"></i></div><span>口碑 ${g.R}</span><div class="bar"><i style="width:${g.R}%;background:var(--sky)"></i></div>${g.viol?`<span class="dn">違規 ${g.viol}</span>`:''}</div>`},
  rows:[['占床率','occ',1,'%'],['護理師','N',1,''],['可收治上限','cap',1,''],['住院需求','D',1,''],['工作負荷','F',0,''],['口碑','R',1,'']],
- mission:'8 週內，占床率達到 50%，而且三班護病比都符合規定',
+ mission:'8 週內，急性一般病床 320 床占床率達到 50%，而且三班護病比都符合規定',
  tiles:[['👩‍⚕️','留得住人，床才開得了','負荷 45 以上，每週有人離職'],['⭐','口碑好，病人才會來','第 6 週台北長庚恢復營運'],['🪙','點數有限','好方案要花點數'],['⚖️','不可以超收','超過三班護病比上限就算違規']],
  next(g){return g.N<=44?'護理人力還不夠：優先減輕負荷、留住護理師。':g.D<80?'住院需求不足：把點數用在高階健檢、社區合作與醫師口碑。':g.viol?'占床率達標但有違規：不超收、依醫療需要收治。':'把留任率、護病比符合率、占床率列入主管績效。'},
  fp:['長庚恢復營運，要降價、多收、多開床','能開幾床看護理人力；病人選醫院看醫師與照顧品質','先留人再開床；健檢與社區帶來病人；醫師學養建立口碑','先留住護理師，病床才開得了'],
- code(g){return `占床${this.occ(g)}% 護理師${g.N} 口碑${g.R} 違規${g.viol}`},form(g){return ['護理師'+g.N,'占床'+this.occ(g)+'%','口碑'+g.R]}};
+ code(g){return `占床${this.occ(g)}% 護理師${g.N*K2} 口碑${g.R} 違規${g.viol}`},form(g){return ['護理師'+g.N*K2,'占床'+this.occ(g)+'%','口碑'+g.R]}};
 const SIM={1:G1,2:G2},GM=()=>SIM[S.season||1],simU=()=>GM().unit[S.mode];
 // ---------- 共用畫面 ----------
 const dots=(n,b)=>n?`<span class="cost">${'●'.repeat(n)}<small>${n} 點</small></span>`:'<span class="cost free">免費</span>';
@@ -722,7 +722,7 @@ function simBrief(){
   const G=GM();S.phase='brief';S.g=G.neu(S.mode);S.day=0;S.pts=0;S.picks=[];timeline();
   hud(SEA().name+' · '+MODES[S.mode].name,SEA().title,'任務說明','W1','第 1 週');
   show(`<div class="panel"><p class="eyebrow">${S.season===2?'第一季把流程改順了。新的問題：病床空著，沒有人力開。':'急診病人等不到病床，同仁已經很努力。'}</p>${cine(0,1,SEA().name,G.mission)}${simBoard(S.g)}
-  ${S.season===2?`<details class="more"><summary>為什麼占床率只有 42%？</summary><p>依區域醫院三班護病比（白班 1:7、小夜 1:11、大夜 1:13），照顧 20 位病人三班共需 3＋2＋2 位護理師，加上輪休約 12 位。40 位護理師最多收治 ${s2cap(40)} 位病人。區域醫院自 117 年 1 月 1 日起依法實施。</p></details>`:''}
+  ${S.season===2?`<details class="more"><summary>為什麼占床率只有 42%？</summary><p>依區域醫院三班護病比（白班 1:7、小夜 1:11、大夜 1:13），照顧 20 位病人三班共需 3＋2＋2 位護理師，加上輪休約 12 位。現有 ${40*K2} 位護理師最多收治 ${s2cap(40)*K2} 位病人，320 床因此只用到 42%。區域醫院自 117 年 1 月 1 日起依法實施。</p></details>`:''}
   <div class="tiles">${G.tiles.map(t=>`<div><i>${t[0]}</i><b>${t[1]}</b><small>${t[2]}</small></div>`).join('')}</div>
   <button class="btn" id="start">開始第 1 週 ▶</button><button class="back" id="back">← 回首頁</button><p class="note" style="text-align:left">數字為示範設定，僅供討論。</p></div>`);
   Q('start').onclick=simWeek;Q('back').onclick=verScreen;
@@ -777,7 +777,7 @@ const CAFE_T=[
  {k:'留才',name:'第 1 桌｜護理留任與三班護病比',s:'留住護理人力，讓三班護病比各班都符合規定',
   q:['同仁離職或不願意上夜班，主要原因是什麼？哪些是本院可以改變的？','夜班專責、彈性排班、臨床導師、減少非護理工作，哪一項應該先做？需要哪些資源？'],
   m:'例：護理人員離職率、三班護病比各班符合率、新進人員一年留任率'},
- {k:'開床',name:'第 2 桌｜占床率與病床經營',s:'依醫療需要收治，人力補足後逐步開床，占床率達 50%',
+ {k:'開床',name:'第 2 桌｜320 床占床率與病床經營',s:'依醫療需要收治，人力補足後逐步開床，320 床占床率達 50%',
   q:['占床率未達 50% 的原因，是住院需求不足、護理人力不足，還是流程問題？各占多少？','台北長庚恢復營運後，哪些科別或病人最可能受影響？我們要先穩住哪些服務？'],
   m:'例：急性一般病床占床率、可收治上限與實際收治人數、轉出病人數'},
  {k:'社區',name:'第 3 桌｜高階健檢、長者照護與社區',s:'用高階健檢與社區服務讓民眾認識本院，做好出院準備讓長者平安返家',
@@ -788,7 +788,7 @@ const CAFE_T=[
   m:'例：初診病人數、特色門診人次、論文與學術活動件數、社區衛教場次'},
 ];
 const CAFE_R=['第 1 輪｜現況與原因','第 2 輪｜我的單位可以改變什麼、希望其他單位改變什麼','第 3 輪｜策略、指標、負責單位與期程'];
-function cafeInit(){if(!S.cafe)S.cafe={tab:0,round:0,min:20,left:20*60,O:'成為社區民眾與長者信賴、同仁願意留任的區域醫院',G:'1. 急性一般病床占床率達 50%\n2. 三班護病比各班符合率 100%（區域醫院 117 年 1 月 1 日起依法實施）\n3. 護理人員離職率低於＿＿%（請填院內目標）\n4. 高階健檢異常個案追蹤完成率達＿＿%（請填院內目標）',t:CAFE_T.map(t=>({s:t.s,m:'',a:'',mine:'',oth:''}))};
+function cafeInit(){if(!S.cafe)S.cafe={tab:0,round:0,min:20,left:20*60,O:'成為社區民眾與長者信賴、同仁願意留任的區域醫院',G:'1. 急性一般病床 320 床占床率達 50%\n2. 三班護病比各班符合率 100%（區域醫院 117 年 1 月 1 日起依法實施）\n3. 護理人員離職率低於＿＿%（請填院內目標）\n4. 高階健檢異常個案追蹤完成率達＿＿%（請填院內目標）',t:CAFE_T.map(t=>({s:t.s,m:'',a:'',mine:'',oth:''}))};
   try{const v=localStorage.getItem('island_cafe');if(v&&!S.cafe._l){Object.assign(S.cafe,JSON.parse(v));}}catch(e){} S.cafe._l=1;}
 const cafeSave=()=>{try{localStorage.setItem('island_cafe',JSON.stringify(S.cafe))}catch(e){}};
 let cafeTick=null;
@@ -852,7 +852,7 @@ function testScreen(kind,qi,a){
   S.phase=kind;timeline();const T=SEA().test,pre=kind==='pre';qi=qi||0;a=a||Array(T.length).fill(-1);
   hud(pre?'前測 · 開始之前':'後測 · 8 週之後',`${pre?'前測':'後測'} 第 ${qi+1} / ${T.length} 題`,`${SEA().name}：${SEA().title}`,pre?'W0':'W8',pre?'開始前':'結束後');
   const t=T[qi];
-  show(`<div class="panel"><p class="eyebrow">${pre?'前測':'後測'} · 第 ${qi+1} / ${T.length} 題</p><div class="tprog"><i style="width:${(qi)/T.length*100}%"></i></div>
+  show(`<div class="panel">${cine(Math.min(qi+(pre?0:3),7),1,pre?'前測 · 開始之前':'後測 · 8 週之後',`第 ${qi+1} 題`,`共 ${T.length} 題`)}<div class="tprog" style="margin-top:12px"><i style="width:${(qi)/T.length*100}%"></i></div>
   <h2 style="margin-top:12px">${t.q}</h2><p class="note" style="text-align:left">${pre?'前測不計分，點選後自動進入下一題。':'點選後自動進入下一題。'}</p>
   <div class="opts">${t.o.map((o,oi)=>`<button class="opt${a[qi]===oi?' sel':''}" data-i="${oi}"><span class="k">${'ABCD'[oi]}</span><span>${o}</span></button>`).join('')}</div>
   ${qi>0?'<button class="back" id="tprev">← 上一題</button>':pre?'<button class="back" id="tprev">← 回選單</button>':''}</div>`);
