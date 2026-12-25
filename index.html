@@ -179,6 +179,22 @@ input[type=text]:focus{outline:none;border-color:var(--teal)}
 .recap div{display:flex;gap:8px;align-items:center;background:var(--panel2);border:1px solid var(--line2);border-radius:10px;padding:8px 10px}
 .recap .k{width:24px;height:24px;border-radius:6px;background:#1C2834;color:var(--teal);display:grid;place-items:center;font-size:13px;font-weight:800;flex:none}
 .back{background:none;border:0;color:var(--sub);font:inherit;font-size:15px;cursor:pointer;padding:8px 0;margin-top:8px}
+
+.cine{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;margin:12px 0 0}
+.cine img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 40%;animation:kb 16s ease-out both}
+.cine::before,.cine::after{content:"";position:absolute;left:0;right:0;height:9%;background:#000;z-index:2;animation:bar .9s ease-out both}
+.cine::before{top:0}.cine::after{bottom:0}
+.cine .vg{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.15) 0,rgba(0,0,0,0) 35%,rgba(4,12,18,.88) 100%)}
+.cine .cap{position:absolute;left:16px;right:16px;bottom:13%;z-index:3;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.cine .cap small{display:block;font-size:15px;font-weight:700;letter-spacing:.18em;color:#F3C77A;animation:up .8s .35s ease-out both}
+.cine .cap b{display:block;font-size:28px;font-weight:900;line-height:1.25;animation:up .8s .6s ease-out both}
+.cine .cap i{display:block;font-style:normal;font-size:16px;opacity:.9;animation:up .8s .85s ease-out both}
+.cine.sm{aspect-ratio:21/9}.cine.sm .cap b{font-size:22px}
+.cine+.bub{margin-top:10px;animation:up .7s 1.1s ease-out both}
+@keyframes kb{from{transform:scale(1.16) translateY(2%);filter:brightness(.55)}18%{filter:brightness(1)}to{transform:scale(1);filter:brightness(1)}}
+@keyframes bar{from{height:50%}to{height:9%}}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.cine img,.cine::before,.cine::after,.cine .cap *,.cine+.bub{animation:none}}
 </style>
 <style>html,body{height:100%;margin:0}[hidden]{display:none!important}</style>
 </head>
@@ -201,6 +217,7 @@ input[type=text]:focus{outline:none;border-color:var(--teal)}
 const IMG={
   day:['images/day1.jpg','images/day2.jpg','images/day3.jpg','images/day4.jpg','images/day5.jpg','images/day6.jpg','images/day7.jpg','images/day8.jpg'],
   por:{m:'images/por_m.jpg',f:'images/por_f.jpg'},
+  s:{1:[1,2,3,4,5,6,7,8].map(i=>`images/s1_${i}.jpg`),2:[1,2,3,4,5,6,7,8].map(i=>`images/s2_${i}.jpg`)},
 };
 function porSVG(sex){
   const m=sex==='m', u='p'+sex;
@@ -700,10 +717,11 @@ const SIM={1:G1,2:G2},GM=()=>SIM[S.season||1],simU=()=>GM().unit[S.mode];
 // ---------- 共用畫面 ----------
 const dots=(n,b)=>n?`<span class="cost">${'●'.repeat(n)}<small>${n} 點</small></span>`:'<span class="cost free">免費</span>';
 function simBoard(g){const G=GM(),h=G.head(g);return `<div class="s2p"><div class="occ ${h.hit?'hit':''}"><b>${h.n}<small>${h.u}</small></b><span>${h.lab}</span></div><div class="kp">${G.kp(g,simU()).map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('')}</div><div class="ward">${G.viz(g)}</div></div>`}
+const cine=(i,sm,a,b,c)=>`<div class="cine ${sm?'sm':''}"><img src="${IMG.s[S.season][i]}" alt="${b}"><div class="vg"></div><div class="cap"><small>${a}</small><b>${b}</b>${c?`<i>${c}</i>`:''}</div></div>`;
 function simBrief(){
   const G=GM();S.phase='brief';S.g=G.neu(S.mode);S.day=0;S.pts=0;S.picks=[];timeline();
   hud(SEA().name+' · '+MODES[S.mode].name,SEA().title,'任務說明','W1','第 1 週');
-  show(`<div class="panel"><p class="eyebrow">${S.season===2?'第一季把流程改順了。新的問題：病床空著，沒有人力開。':'急診病人等不到病床，同仁已經很努力。'}</p><h2>🎯 ${G.mission}</h2>${simBoard(S.g)}
+  show(`<div class="panel"><p class="eyebrow">${S.season===2?'第一季把流程改順了。新的問題：病床空著，沒有人力開。':'急診病人等不到病床，同仁已經很努力。'}</p>${cine(0,1,SEA().name,G.mission)}${simBoard(S.g)}
   ${S.season===2?`<details class="more"><summary>為什麼占床率只有 42%？</summary><p>依區域醫院三班護病比（白班 1:7、小夜 1:11、大夜 1:13），照顧 20 位病人三班共需 3＋2＋2 位護理師，加上輪休約 12 位。40 位護理師最多收治 ${s2cap(40)} 位病人。區域醫院自 117 年 1 月 1 日起依法實施。</p></details>`:''}
   <div class="tiles">${G.tiles.map(t=>`<div><i>${t[0]}</i><b>${t[1]}</b><small>${t[2]}</small></div>`).join('')}</div>
   <button class="btn" id="start">開始第 1 週 ▶</button><button class="back" id="back">← 回首頁</button><p class="note" style="text-align:left">數字為示範設定，僅供討論。</p></div>`);
@@ -713,9 +731,9 @@ function simWeek(){
   const G=GM(),w=G.W[S.day],g=S.g,lite=S.mode==='lite';S.phase='day';timeline();
   hud(`第 ${S.day+1} 週 · ${w.place}`,`Step ${S.day+1}　${w.step}`,`${simU()}點數剩 ${g.B} 點`,'W'+(S.day+1),`第 ${S.day+1} 週`);
   const img=IMG.day[SEA().img[S.day]];
-  show(`<div class="panel">${simBoard(g)}${w.ev?`<div class="event"><b>${w.ev.ic} ${w.ev.t}</b>　${w.ev.txt}</div>`:''}
-  <div class="talk">${img?`<img src="${img}" alt="${w.place}">`:''}<div class="bub"><small>${w.ic} ${w.place}｜${lite?w.lwho:w.who}</small>${lite?w.lsay:w.say}</div></div>
-  <div class="opts">${w.o.map((o,i)=>`<button class="opt" data-i="${i}" ${o.c>g.B?'disabled':''}><span class="k">${i+1}</span><span>${lite?o.lt:o.t}</span>${dots(o.c)}</button>`).join('')}</div></div>`);
+  show(`<div class="panel">${w.ev?`<div class="event"><b>${w.ev.ic} ${w.ev.t}</b>　${w.ev.txt}</div>`:''}
+  ${cine(S.day,0,`第 ${S.day+1} 週`,w.place,`Step ${S.day+1}　${w.step}`)}<div class="bub"><small>${w.ic} ${lite?w.lwho:w.who}</small>${lite?w.lsay:w.say}</div>
+  <div class="opts">${w.o.map((o,i)=>`<button class="opt" data-i="${i}" ${o.c>g.B?'disabled':''}><span class="k">${i+1}</span><span>${lite?o.lt:o.t}</span>${dots(o.c)}</button>`).join('')}</div>${simBoard(g)}</div>`);
   $(cur).querySelectorAll('.opt:not([disabled])').forEach(b=>b.onclick=()=>simPick(+b.dataset.i));
 }
 function simPick(i){
@@ -737,7 +755,7 @@ function simEnd(){
   try{const d=JSON.parse(localStorage.getItem('island_done')||'{}');d[S.season]=Math.max(d[S.season]||0,e[2]);localStorage.setItem('island_done',JSON.stringify(d))}catch(x){}
   hud('第 8 週結束',SEA().name+' 成果',MODES[S.mode].name,'W8','結束');
   const tb=(S.pre!=null&&S.post!=null)?`<div class="pp"><div><small>前測</small><b>${S.pre}</b></div><i>→</i><div><small>後測</small><b>${S.post}</b></div><span>共 ${SEA().test.length} 題</span></div>`:'';
-  show(`<div class="panel"><div class="grade"><div class="stars">${'★'.repeat(e[2])}<s>${'★'.repeat(3-e[2])}</s></div><div class="big">${e[0]}</div><p class="note">${e[1]}</p></div>
+  show(`<div class="panel">${cine(e[2]>=2?7:0,1,'第 8 週結束',SEA().title)}<div class="grade"><div class="stars">${'★'.repeat(e[2])}<s>${'★'.repeat(3-e[2])}</s></div><div class="big">${e[0]}</div><p class="note">${e[1]}</p></div>
   ${simBoard(g)}
   <div class="steps8">${G.W.map((w,i)=>`<span class="${w.o[S.picks[i]].ok?'ok':'no'}" title="${w.step}">${w.ic}<small>${i+1}</small></span>`).join('')}</div><p class="note">綠色：符合 Kotter 作法　${S.pts} / 8</p>
   ${tb}
