@@ -804,7 +804,7 @@ function cafeInit(){if(!S.cafe)S.cafe={tab:0,round:0,min:20,left:20*60,O:'成為
 const cafeSave=()=>{try{localStorage.setItem('island_cafe',JSON.stringify(S.cafe))}catch(e){}};
 let cafeTick=null;
 const mmss=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
-function cafeText(){const c=S.cafe;return `【OGSM｜主管共識營】\nO 最終目的：${c.O}\nG 具體目標：\n${c.G}\n`+CAFE_T.map((t,i)=>`\n【${t.name}】\n我的單位可以改變：${c.t[i].mine||'（未填）'}\n希望其他單位改變：${c.t[i].oth||'（未填）'}\nS${i+1} 策略：${c.t[i].s}\nM${i+1} 衡量指標：${c.t[i].m||'（未填）'}\n行動計畫／負責單位／期程：${c.t[i].a||'（未填）'}`).join('\n')}
+function cafeText(){const c=S.cafe;return `【OGSM｜主管共識營】\nO 最終目的：${c.O}\nG 具體目標：\n${c.G}\n`+CAFE_T.map((t,i)=>`\n【${t.name}】\n我的單位可以改變：${c.t[i].mine||'（未填）'}\n希望其他單位改變：${c.t[i].oth||'（未填）'}\nS${i+1} 策略：${c.t[i].s}\nM${i+1} 量測指標：${c.t[i].m||'（未填）'}\n行動計畫／負責單位／期程：${c.t[i].a||'（未填）'}`).join('\n')}
 function cafeScreen(){
   cafeInit();S.phase='cafe';timeline();const c=S.cafe;clearInterval(cafeTick);cafeTick=null;
   hud('主管共識營 · OGSM × 咖啡桌討論',['① 流程說明','② 分桌討論','③ OGSM 彙整'][c.tab],'三軍總醫院松山分院','OGSM','共識營');
@@ -817,7 +817,7 @@ function cafeScreen(){
     <div class="stop"><i>3</i><b>📋 彙整成一頁 OGSM</b><span>20 分鐘｜各桌報告 3 分鐘</span></div>
    </div>
    <div class="tiles"><div><i>1️⃣</i><b>第 1 輪</b><small>現況與原因</small></div><div><i>2️⃣</i><b>第 2 輪</b><small>我的單位可以改變什麼？希望其他單位改變什麼？</small></div><div><i>3️⃣</i><b>第 3 輪</b><small>策略、指標、負責單位與期程</small></div><div><i>📝</i><b>準備</b><small>每桌海報紙、便利貼、桌長、記錄</small></div></div>
-   <div class="ogsm"><div><b>O</b>最終目的<small>想成為什麼樣的醫院</small></div><div><b>G</b>具體目標<small>可量化、有期限</small></div><div><b>S</b>策略<small>要做哪幾件事</small></div><div><b>M</b>衡量指標<small>怎麼知道做到了</small></div></div>
+   <div class="ogsm"><div><b>O</b>最終目的<small>想成為什麼樣的醫院</small></div><div><b>G</b>具體目標<small>可量化、有期限</small></div><div><b>S</b>策略<small>要做哪幾件事</small></div><div><b>M</b>量測指標<small>怎麼知道做到了</small></div></div>
    <details class="more"><summary>第 2 輪怎麼帶</summary><p>每人先寫兩張便利貼：一張寫自己單位能做的，一張寫希望哪個單位怎麼配合。先講自己能改變的，再提對其他單位的期待。</p></details>
    <button class="btn" data-go="1">開始分桌討論 →</button><button class="btn ghost" id="cplay">先去玩第二季</button>`;
   if(c.tab===1)body=`<div class="ctimer"><div><small>${CAFE_R[c.round]}</small><b id="cclock">${mmss(c.left)}</b></div>
@@ -834,7 +834,7 @@ function cafeScreen(){
     <div class="field"><label for="cn${i}">我的單位可以改變什麼</label><textarea id="cn${i}" rows="2" placeholder="例：護理部先在兩個病房試辦夜班專責">${esc(c.t[i].mine||'')}</textarea></div>
     <div class="field"><label for="co${i}">希望其他單位改變什麼</label><textarea id="co${i}" rows="2" placeholder="例：希望通資組整合重複的護理紀錄欄位；希望人資行政組簡化新進人員報到流程">${esc(c.t[i].oth||'')}</textarea></div>
     <div class="field"><label for="cs${i}">S${i+1} 策略</label><textarea id="cs${i}" rows="2">${esc(c.t[i].s)}</textarea></div>
-    <div class="field"><label for="cm${i}">M${i+1} 衡量指標</label><textarea id="cm${i}" rows="2" placeholder="${t.m}">${esc(c.t[i].m)}</textarea></div>
+    <div class="field"><label for="cm${i}">M${i+1} 量測指標</label><textarea id="cm${i}" rows="2" placeholder="${t.m}">${esc(c.t[i].m)}</textarea></div>
     <div class="field"><label for="ca${i}">行動計畫／負責單位／期程</label><textarea id="ca${i}" rows="3" placeholder="例：115 年第 1 季完成夜班專責試辦，護理部負責，每月於院務會議檢討">${esc(c.t[i].a)}</textarea></div></div>`).join('')}
    <button class="btn" id="ccopy">複製 OGSM 結果</button><p class="note" style="text-align:left">複製後可貼到 LINE、Word 或簡報；這個畫面不會把內容傳到任何地方。</p>`;
   show(`<div class="panel cafe">${tabs}${body}<button class="back" id="cback">← 回選單</button></div>`);
