@@ -340,7 +340,7 @@ const DAYS2 = [
    {t:'自願參加，並請一位夜班同事、一位新進同事一起提供意見。',d:[10,3,2],r:'離職最常發生在夜班與新人，小組要聽得到這兩群人的聲音。',ok:true},
    {t:'參加，但只去開會、不把討論帶回單位。',d:[0,-2,0],r:'有名無實的代表，單位仍不知道小組在做什麼。',ok:false}]}},
  {n:3,place:'策略工作坊',time:'13:30',step:'建立策略願景',en:'Form a Strategic Vision',who:'醫品中心承辦人',
-  ask:'你的占床目標，有沒有和三班護病比寫在同一張表上？',
+  ask:'你訂的占床率目標，有沒有和三班護病比放在一起規劃？',
   say:'院長，目標寫「急性一般病床占床率達 50%」。以一個 40 床病房試算，占床 50% 約 20 位病人。三班人力要怎麼排？',
   pro:'（Pro）有主管建議：先把占床衝高，三班護病比之後再補。',
   opts:[
@@ -352,7 +352,7 @@ const DAYS2 = [
    {t:'2 位：20 位病人除以 13，無條件進位。',d:[6,6,2],r:'三班護病比每班分開算：住院病人數÷該班上班護理人員（不含護理長、專科護理師、實習護士）。',ok:true},
    {t:'看白班有幾位，平均下來就好。',d:[-4,0,-1],r:'三班護病比不能用全日平均，夜班要單獨達標。',ok:false}]}},
  {n:4,place:'護理站',time:'15:00',step:'凝聚支持與參與',en:'Enlist a Volunteer Army',who:'護理部主任',
-  ask:'你留人的方法，是針對離職原因，還是只是加錢？',
+  ask:'你的留任措施，是針對離職原因改善，還是只有加薪？',
   say:'院長，離職面談整理出來了：夜班排不進家庭、新人第一年壓力大、非護理工作太多。要先從哪裡做？',
   pro:'（Pro）衛福部有夜班護理人員直接獎勵、三班護病比達標獎勵與新手臨床導師補助可申請。',
   opts:[
@@ -364,7 +364,7 @@ const DAYS2 = [
    {t:'「我陪你看看哪些紀錄可以簡化，也幫你申請臨床導師；你的困難我會帶到留任小組。」',d:[12,2,2],r:'先接住人，再把問題帶進制度；新手臨床導師制度就是為這種情況設計的。',ok:true},
    {t:'「離職前記得交接清楚。」',d:[-6,0,-1],r:'沒有任何支持，等於默認她離開。',ok:false}]}},
  {n:5,place:'通資組',time:'09:00',step:'排除改革障礙',en:'Enable Action by Removing Barriers',who:'通資組組長',
-  ask:'同仁每天花最多時間的事，有多少不是護理工作？',
+  ask:'同仁每天最花時間的工作裡，有多少不屬於護理工作？',
   say:'院長，護理師說最花時間的是重複紀錄、傳送和找床。通資組能處理一部分，但人力有限，要先做哪一項？',
   pro:'（Pro）通資組同時有 HIS 升級案在跑，這一季只能再接一項。',
   opts:[
@@ -376,7 +376,7 @@ const DAYS2 = [
    {t:'寫具體項目：同一筆生命徵象登兩處、找空床打三通電話、送檢體要自己跑，並估計每項花幾分鐘。',d:[8,6,2],r:'具體、可量化的障礙，才能排出優先順序，也能驗證改善。',ok:true},
    {t:'不寫，反正寫了也不會改。',d:[-6,0,-1],r:'不提出障礙，問題就不會被看見。',ok:false}]}},
  {n:6,place:'高階健檢中心',time:'11:00',step:'創造短期成果',en:'Generate Short-Term Wins',who:'醫療部主任',
-  ask:'健檢報告寄出之後，有人接住異常的民眾嗎？',
+  ask:'健檢報告寄出之後，異常的民眾有人追蹤嗎？',
   say:'院長，高階健檢中心以自費高階健檢為主；另外國健署成人預防保健已下修到 30 歲（30–39 歲每 5 年一次、40–64 歲每 3 年一次、65 歲以上每年一次）。健檢要怎麼優化，才能帶來後續照護？',
   pro:'（Pro）附近醫學中心也在推健檢套餐，價格比我們低。',
   opts:[
@@ -388,7 +388,7 @@ const DAYS2 = [
    {t:'「我提供衛教單張和病房轉介流程，讓需要住院或手術的民眾知道下一步。」',d:[2,6,8],r:'把健檢、門診、住院串成一條路，民眾才會留在本院完成治療。',ok:true},
    {t:'「請他們自己掛號就好。」',d:[0,-2,-4],r:'沒有協助，多數民眾不會主動回診。',ok:false}]}},
  {n:7,place:'社區關懷據點',time:'14:00',step:'持續推動變革',en:'Sustain Acceleration',who:'出院準備服務護理師',
-  ask:'病人出院那天，家裡有人接得住嗎？',
+  ask:'病人出院那天，家裡有人可以照顧嗎？',
   say:'院長，高齡病人常因為家裡接不住，出院後又回來。長照 3.0 的目標是出院後 2 天內銜接長照服務。長者照護和社區關懷要怎麼做？',
   pro:'（Pro）有單位建議：長者多住幾天，占床率就上去了。',
   opts:[
@@ -449,7 +449,7 @@ function advice(){const k=S.v.indexOf(Math.min(...S.v));
  const A={1:{P:[['共識','回到 Step 1–3：用數據與病人經驗說明改變的必要，確認跨部門團隊與一年目標。'],['士氣','優先 Step 4–5：到現場聽第一線意見，先排除重複登錄等制度障礙，不再要求加倍努力。'],['績效','聚焦 Step 6–7：選兩個病房試辦並公開短期成果，再逐步擴展、定期檢討未達標原因。']],L:[['共識','在單位晨會用真實個案說明為什麼要改，邀同事一起提出改善點。'],['士氣','把同事最想刪掉的重複步驟記錄下來，量化後交給變革小組處理。'],['績效','爭取單位參加試辦，記錄改善前後數據，並公開分享作法。']]},
   2:{P:[['留任','先處理離職原因：夜班專責與彈性排班、新手臨床導師、移除非護理工作，申請夜班獎勵並確實發到個人。'],['占床','先算三班人力再逐床開放；強化健檢異常轉介與出院準備銜接，依醫療需要收治，不延長不必要的住院。'],['口碑','建立主治醫師學術發展與特色門診，結合長者照護與社區衛教，讓病人有選擇本院的理由。']],L:[['留任','把同事想離開的原因具體記下來交給留任小組，並主動當新人的支持者。'],['占床','學會計算本病房三班護病比，協助健檢與出院準備的轉介流程順暢。'],['口碑','參與社區衛教與長者照護，讓民眾看見病房團隊的專業。']]}}[S.season||1];
  const a=(S.mode==='pro'?A.P:A.L)[k];return `<div class="tip" style="margin-top:12px"><b>${S.mode==='pro'?'給院長的決策建議':'給變革種子的下一步'}</b><br>三條狀態中「${a[0]}」最低（${S.v[k]}）。${a[1]}</div>`}
-function fpCard(){return S.season===2?`<div class="tip" style="margin-top:12px"><b>本季第一性原理拆解</b><br>傳統假設：長庚回來，病人會被搶走 → 降價、衝量、加床<br>元事實：能開幾床，取決於三班護理人力；病人選哪家，取決於醫師專業、方便與被好好照顧的感受<br>重構：先留住護理師再開床；健檢與社區把民眾帶進來；出院準備把長者好好送回家；主治醫師學養建立口碑<br><b>一句話：先留住人，床才開得了；病人信任醫師，才會選擇我們。</b></div><div class="tip" style="margin-top:12px"><b>法規提醒</b><br>區域醫院三班護病比白班 1:7、小夜 1:11、大夜 1:13，117 年 1 月 1 日起依法實施；占床目標要和三班人力一起規劃。</div>`:`<div class="tip" style="margin-top:12px"><b>本案第一性原理拆解</b><br>傳統假設：床不夠、同仁不夠努力 → 只好加床加班<br>元事實：床在，但周轉慢；病床資料三處重複登錄、釋出責任不清<br>重構：單一登錄、明定釋出責任，先兩病房試辦（最小可行方案）<br>結果：周轉 6 → 3.5 小時（假設值）<br><b>一句話：要改的是流程，不是努力程度。</b></div><div class="tip" style="margin-top:12px"><b>一句話帶走</b><br>看見改變的必要 → 理解方向 → 願意參與 → 看見成果 → 讓改變成為習慣。</div>`}
+function fpCard(){return S.season===2?`<div class="tip" style="margin-top:12px"><b>本季第一性原理拆解</b><br>一般的想法：台北長庚恢復營運，病人會流失，所以要降價、多收病人、多開床<br>根本的事實：能開幾床，要看三班護理人力；病人選哪家醫院，要看醫師專業、就醫方便，以及是否得到妥善照顧<br>重新設計作法：先留住護理師再開床；用健檢和社區服務讓民眾認識本院；做好出院準備，讓長者平安返家；以主治醫師的學養建立口碑<br><b>一句話：先留住護理師，病床才開得了；病人信任醫師，才會選擇本院。</b></div><div class="tip" style="margin-top:12px"><b>法規提醒</b><br>區域醫院三班護病比白班 1:7、小夜 1:11、大夜 1:13，117 年 1 月 1 日起依法實施；占床率目標要和三班人力一起規劃。</div>`:`<div class="tip" style="margin-top:12px"><b>本案第一性原理拆解</b><br>傳統假設：床不夠、同仁不夠努力 → 只好加床加班<br>元事實：床在，但周轉慢；病床資料三處重複登錄、釋出責任不清<br>重構：單一登錄、明定釋出責任，先兩病房試辦（最小可行方案）<br>結果：周轉 6 → 3.5 小時（假設值）<br><b>一句話：要改的是流程，不是努力程度。</b></div><div class="tip" style="margin-top:12px"><b>一句話帶走</b><br>看見改變的必要 → 理解方向 → 願意參與 → 看見成果 → 讓改變成為習慣。</div>`}
 function testBlock(){if(S.pre==null||S.post==null)return '';const n=SEA().test.length,d=S.post-S.pre;return `<div class="tip" style="margin-top:12px"><b>學習成效</b><br>前測 ${S.pre} / ${n} → 後測 ${S.post} / ${n}　${d>0?'進步 '+d+' 題':d===0?'維持':'退步 '+(-d)+' 題'}</div>`}
 function resultCode(){const n=SEA().test.length;return `${SEA().name}｜${S.mode==='lite'?'同仁':'Pro'}｜${S.picks.map(p=>p+1).join('-')}｜${LAB.map((l,i)=>l+S.v[i]).join(' ')}｜符合${S.pts}/8｜前測${S.pre??'-'}/${n} 後測${S.post??'-'}/${n}`}
 function formURL(grade,unit,name){
@@ -496,13 +496,13 @@ function verScreen(){
   show(`<div class="panel"><p class="eyebrow">KOTTER 變革八步驟 · 互動模擬</p><h2>經營島</h2>
   <h3 class="stepH"><span>1</span>選主題</h3>
   <div class="seasons">${[2,1].map(k=>`<button class="sea${S.season===k?' on':''}" data-s="${k}">${k===2?'<em>新</em>':''}${SEASONS[k].name}｜${SEASONS[k].title}<small>${SEASONS[k].tag}</small></button>`).join('')}</div>
-  <p class="lead" style="margin-top:10px">${S.season===2?'三班護病比即將依法實施、台北長庚整修後回到原址。8 週內，你要留住護理人力，讓急性一般病床占床率朝 50% 前進。':'急診待床 18 小時、病床周轉 6 小時。8 週內，用 Kotter 八步驟帶一次流程變革。'}</p>
+  <p class="lead" style="margin-top:10px">${S.season===2?'三班護病比即將依法實施，台北長庚整修完工後也將回到原址看診。請在 8 週內留住護理人力，讓急性一般病床占床率提升到 50%。':'急診待床 18 小時、病床周轉 6 小時。8 週內，用 Kotter 八步驟帶一次流程變革。'}</p>
   <h3 class="stepH"><span>2</span>選版本，開始前測</h3>
   <div class="grid2" style="margin-top:8px">
-    <button class="vcard" id="vLite"><div class="por">${porHTML('f')}</div><div style="display:flex;flex-direction:column;min-width:0"><span class="tag">全院同仁 · 不需管理背景</span><h3>同仁體驗版</h3><p>你是單位的變革種子，從第一線的角度做 8 個選擇。</p><div class="go">開始 →</div></div></button>
-    <button class="vcard" id="vPro"><div class="por">${porHTML('m')}</div><div style="display:flex;flex-direction:column;min-width:0"><span class="tag">各級主管 · 決策視角</span><h3>主管 Pro 版</h3><p>院長視角做 8 個決策；起始較低、錯誤扣分較重，每週多一條現實變數。</p><div class="go">開始 →</div></div></button>
+    <button class="vcard" id="vLite"><div class="por">${porHTML('f')}</div><div style="display:flex;flex-direction:column;min-width:0"><span class="tag">全院同仁 · 不需管理背景</span><h3>同仁體驗版</h3><p>你是單位的變革種子，從第一線同仁的角度做 8 個選擇。</p><div class="go">開始 →</div></div></button>
+    <button class="vcard" id="vPro"><div class="por">${porHTML('m')}</div><div style="display:flex;flex-direction:column;min-width:0"><span class="tag">各級主管 · 決策視角</span><h3>主管 Pro 版</h3><p>以院長的角度做 8 個決策；起始條件較嚴、點數較少，難度較高。</p><div class="go">開始 →</div></div></button>
   </div>
-  <p class="note" style="text-align:left">流程：前測 ${SEA().test.length} 題 → 現況單 → 8 週決策 → 後測 → 結果與回傳</p>
+  <p class="note" style="text-align:left">流程：前測 ${SEA().test.length} 題 → 現況說明 → 8 週決策 → 後測 → 成果與回傳</p>
   <p class="note" style="text-align:left">情境與數值皆為示範設定，用於討論；非實際院務資料。${S.season===1?'　<a href="https://huiting01682-png.github.io/island/walk.html" style="color:var(--teal)">第一季另有 3D 小島走走版 →</a>':''}</p></div>`);
   Q('vLite').onclick=()=>{S.mode='lite';S.sex='f';testScreen('pre')};Q('vPro').onclick=()=>{S.mode='pro';S.sex='m';testScreen('pre')};
   $(cur).querySelectorAll('.sea').forEach(b=>b.onclick=()=>{setSeason(+b.dataset.s);verScreen()});
@@ -584,58 +584,58 @@ function endScreen(){
 }
 // ===== 第二季經營模擬引擎：留任 → 合法可收 → 占床；口碑 → 病人需求 =====
 const BEDS=160, PER_NURSE=20/12; // 示範係數：照顧 20 位住院病人，三班（3+2+2 人）加輪休約需 12 位護理師
-const S2CFG={lite:{N:40,F:60,D:72,R:40,B:11,cg:8,unit:'心力'},pro:{N:40,F:65,D:72,R:38,B:10,cg:12,unit:'預算'}};
+const S2CFG={lite:{N:40,F:60,D:72,R:40,B:11,cg:8,unit:'行動'},pro:{N:40,F:65,D:72,R:38,B:10,cg:12,unit:'預算'}};
 // 選項效果：c 成本、f 負荷、d 病人需求、r 口碑、h 之後每週多留住/補進的人、over 超收週數、bonus 回補點數、viol 違規
 const W2=[
  {step:'建立危機意識',place:'主管會議室',who:'護理部主任',lwho:'護理長',
-  say:'院長，急性一般病床 160 床，現在只收得了 67 位病人（占床 42%）。不是沒病人，是護理師只有 40 位，依三班護病比只能照顧這麼多。主管會議怎麼開場？',
-  lsay:'晨會上護理長說：又有同事要離職，夜班排不出來；院方卻希望占床提高。你會怎麼建議？',
-  o:[{t:'要求各病房本月先把占床衝到 50%，人力之後補。',lt:'「先多收病人，大家撐一下。」',c:0,f:0,over:2,ok:0,why:'連續兩週超過三班人力收治，占床上升，但負荷跟著上升。'},
-     {t:'公開離職與三班人力數據，說清楚「留住人，床才開得了」。',lt:'把同事想離開的原因整理成數據，交給院方。',c:1,f:-6,r:3,ok:1,why:'大家看懂占床卡在人力，負荷感下降、信任上升。'},
-     {t:'先關一個病房，把人力集中。',lt:'「建議先關幾床，讓大家喘口氣。」',c:0,f:-12,d:-6,r:-3,ok:0,why:'負荷明顯下降，但病人被轉走，需求與口碑下滑。'}],
+  say:'院長，急性一般病床 160 床，目前只能收治 67 位病人（占床率 42%）。不是沒有病人，而是護理師只有 40 位，依三班護病比最多只能照顧這些病人。主管會議上，您打算怎麼說明？',
+  lsay:'晨會時護理長說：又有同事提離職，夜班快排不出來了，院方卻希望提高占床率。你會怎麼建議？',
+  o:[{t:'要求各病房這個月先把占床率拉高到 50%，人力之後再補。',lt:'「先多收一些病人，大家辛苦一點撐過去。」',c:0,f:0,over:2,ok:0,why:'連續兩週收治人數超過三班護病比上限，占床率上升，護理師的工作負荷也跟著增加。'},
+     {t:'公布離職與三班人力的數據，說明「留得住護理師，病床才開得了」。',lt:'把同事想離職的原因整理成資料，提供給院方。',c:1,f:-6,r:3,ok:1,why:'大家了解占床率的瓶頸在人力，工作負荷感減輕，對院方也更信任。'},
+     {t:'先關閉一個病房，把人力集中運用。',lt:'「建議先少開幾床，讓大家喘口氣。」',c:0,f:-12,d:-6,r:-3,ok:0,why:'工作負荷明顯減輕，但病人轉到別家醫院，住院需求和口碑都下降。'}],
   ask:'你把「離職」和「占床」當成兩個問題，還是同一個問題？'},
  {step:'組成變革領導團隊',place:'院長室',who:'副院長',lwho:'護理長',
-  say:'院長，要成立留任與病床經營小組，怎麼組？',lsay:'院方要成立留任小組，每個病房要有代表。你會？',
-  o:[{t:'留任交給護理部、占床交給醫療部，各自負責。',lt:'「讓護理長自己去開會就好。」',c:0,f:-2,ok:0,why:'有人處理，但兩邊互相等待，進展有限。'},
-     {t:'副院長召集跨部門小組，並請白班、夜班基層護理師各一位代表。',lt:'自願參加，並找夜班和新進同事一起提供意見。',c:1,f:-6,h:1,ok:1,why:'夜班的聲音進了決策，之後每週多留住 1 人。'},
-     {t:'請外部顧問公司寫改善報告。',lt:'「建議請外面的顧問來看。」',c:3,r:4,ok:0,why:'報告好看、口碑小升，但花掉 3 點，院內沒人執行。'}],
+  say:'院長，要成立「護理留任與病床經營小組」，成員要怎麼安排？',lsay:'院方要成立留任小組，每個病房要推派代表。你會怎麼做？',
+  o:[{t:'留任交給護理部、占床交給醫療部，各自負責。',lt:'「讓護理長自己去開會就好。」',c:0,f:-2,ok:0,why:'雖然有人負責，但兩個部門各做各的、互相等對方，進展有限。'},
+     {t:'副院長召集跨部門小組，並請白班、夜班基層護理師各一位代表。',lt:'自願參加，並找夜班和新進同事一起提供意見。',c:1,f:-6,h:1,ok:1,why:'夜班同仁的意見能反映到決策，之後每週多留住 1 位護理師。'},
+     {t:'請外部顧問公司寫改善報告。',lt:'「建議請外面的顧問來評估。」',c:3,r:4,ok:0,why:'報告寫得漂亮，口碑略為提升，但花了 3 點，院內也沒有人負責執行。'}],
   ask:'你的小組裡，有沒有真正上夜班的人？'},
- {step:'建立策略願景',place:'策略工作坊',who:'醫品中心承辦人',lwho:'護理長',ev:{t:'流感季',d:8,txt:'流感季到了，本週想住院的病人多 8 位。'},
-  say:'院長，流感季病人變多了。目標要怎麼寫、床要怎麼開？',lsay:'流感季病人變多，護理長問大家床要怎麼開。你會建議？',
-  o:[{t:'目標寫「占床 70%」，來多少收多少。',lt:'「全部收，大家加班。」',c:0,over:2,r:-2,ok:0,why:'超過三班人力收治兩週，負荷快速上升。'},
-     {t:'目標寫「占床 50% 且三班護病比全數達標」，人到位再逐床開，其餘轉介合作醫院。',lt:'依三班護病比算人力，人到位再逐床開，其餘協助轉介。',c:0,f:-4,r:3,ok:1,why:'守住合法上限，同仁安心；占床暫時不變，但人不會走。'},
-     {t:'用全日平均護病比排班，白天人多補夜班。',lt:'「白天人多，平均下來夠用，夜班照舊。」',c:0,f:10,viol:1,ok:0,why:'三班要分開算，夜班實際超標：記一次違規，夜班負荷上升。'}],
-  ask:'你的占床目標，有沒有和三班護病比寫在同一張表上？'},
+ {step:'建立策略願景',place:'策略工作坊',who:'醫品中心承辦人',lwho:'護理長',ev:{t:'流感季',d:8,txt:'進入流感流行期，本週需要住院的病人多 8 位。'},
+  say:'院長，流感流行期住院病人變多了。目標要怎麼訂？病床要怎麼開？',lsay:'流感流行期住院病人變多，護理長問大家病床要怎麼開。你會怎麼建議？',
+  o:[{t:'目標訂為「占床率 70%」，病人來多少就收多少。',lt:'「全部都收，大家加班照顧。」',c:0,over:2,r:-2,ok:0,why:'連續兩週收治人數超過三班護病比上限，工作負荷快速增加。'},
+     {t:'目標訂為「占床率 50%，且三班護病比全部符合規定」；人力補足後再逐步開床，收不下的病人轉介到合作醫院。',lt:'依三班護病比計算人力，人力補足後再逐步開床，收不下的病人協助轉介。',c:0,f:-4,r:3,ok:1,why:'收治人數不超過上限，同仁比較安心；占床率暫時沒有變化，但護理師不會因此離職。'},
+     {t:'用全日平均護病比來排班，白班人多可以平均掉夜班。',lt:'「白班人比較多，平均起來夠用，夜班就照原來的排。」',c:0,f:10,viol:1,ok:0,why:'三班護病比要各班分開計算，夜班實際上已超過上限：記違規 1 次，夜班工作負荷增加。'}],
+  ask:'你訂的占床率目標，有沒有和三班護病比放在一起規劃？'},
  {step:'凝聚支持與參與',place:'護理站',who:'護理部主任',lwho:'新進同仁',
-  say:'院長，離職面談出來了：夜班排不進家庭、新人第一年壓力大、雜事太多。留任方案選哪個？',lsay:'院方徵詢留任方案的意見，一位新人私下說她想離職。你支持哪個方案？',
-  o:[{t:'發留任獎金，簽約兩年，提前離職賠違約金。',lt:'支持發獎金、簽約綁兩年。',c:3,h:1,f:4,ok:0,why:'短期多留住 1 人，但花 3 點；負荷沒變，不滿上升。'},
-     {t:'夜班專責與彈性排班、新手臨床導師，並申請衛福部夜班獎勵與導師補助。',lt:'支持夜班專責、彈性排班和臨床導師，並自願當導師。',c:2,f:-12,h:2,bonus:1,ok:1,why:'對準離職原因：之後每週多留住 2 人；政府補助到位，回補 1 點。'},
-     {t:'請護理長多關心同仁。',lt:'「請護理長多關心就好。」',c:0,f:-2,ok:0,why:'有心意，但沒有制度與資源，效果有限。'}],
-  ask:'你留人的方法，是針對離職原因，還是只是加錢？'},
+  say:'院長，離職面談的結果整理好了：夜班和家庭難以兼顧、新進人員第一年壓力大、非護理工作太多。留任方案要選哪一個？',lsay:'院方徵詢大家對留任方案的意見，一位新進同仁私下說她想離職。你支持哪一個方案？',
+  o:[{t:'發放留任獎金，簽約兩年，提前離職要付違約金。',lt:'支持發獎金，並簽約服務滿兩年。',c:3,h:1,f:4,ok:0,why:'短期內多留住 1 位護理師，但要花 3 點；工作負荷沒有減輕，同仁的不滿增加。'},
+     {t:'推動夜班專責與彈性排班、新進人員臨床導師制度，並申請衛福部夜班獎勵與臨床導師補助。',lt:'支持夜班專責、彈性排班和臨床導師制度，並自願擔任導師。',c:2,f:-12,h:2,bonus:1,ok:1,why:'針對離職原因改善：之後每週多留住 2 位護理師；政府補助核撥，點數加回 1 點。'},
+     {t:'請護理長多關心同仁。',lt:'「請護理長多關心就好。」',c:0,f:-2,ok:0,why:'出發點很好，但缺少制度和資源，效果有限。'}],
+  ask:'你的留任措施，是針對離職原因改善，還是只有加薪？'},
  {step:'排除改革障礙',place:'通資組',who:'通資組組長',lwho:'護理長',
-  say:'院長，護理師最花時間的是重複紀錄、傳送、找床。通資組這一季只能再接一項。',lsay:'護理長請大家提出每班最浪費時間的事，院方只能先做一項。你會提？',
-  o:[{t:'整套護理資訊系統換新。',lt:'「建議整套系統換新。」',c:3,f:5,ok:0,why:'導入期反而更忙，8 週內看不到好處。'},
-     {t:'整併重複紀錄欄位、病床單一登錄，傳送與庶務改由專人處理。',lt:'列出重複紀錄、找床、送檢體各花幾分鐘，建議先整併並由專人傳送。',c:2,f:-15,ok:1,why:'每班省下時間，負荷明顯下降。'},
-     {t:'請護理師下班後補紀錄，加班費照發。',lt:'「下班後補紀錄，領加班費就好。」',c:1,f:10,ok:0,why:'加班費不能取代休息，負荷上升。'}],
-  ask:'同仁每天花最多時間的事，有多少不是護理工作？'},
- {step:'創造短期成果',place:'高階健檢中心',who:'醫療部主任',lwho:'健檢個管師',ev:{t:'台北長庚整修完工',cg:1,txt:'台北長庚回到原址，部分病人回流。'},
-  say:'院長，長庚回來了。高階健檢中心是我們把民眾帶進來的入口，要怎麼做？',lsay:'長庚回來了。高階健檢中心請病房支援異常個案的後續就醫，你會？',
-  o:[{t:'推低價健檢套餐搶客。',lt:'「建議降價促銷。」',c:1,d:3,r:-3,ok:0,why:'來了一些人，但價格戰傷口碑。'},
-     {t:'健檢異常由個管師追蹤，依醫療需要轉介專科，開週六健檢與報告說明門診。',lt:'提供病房轉介流程與衛教，協助異常個案後續就醫。',c:2,d:8,r:8,ok:1,why:'有人接住異常個案：需求與口碑一起上升，抵銷部分回流。'},
-     {t:'報告寄出就結束。',lt:'「那是健檢中心的事。」',c:0,ok:0,why:'沒花成本，也沒有任何病人因此留下。'}],
-  ask:'健檢報告寄出之後，有人接住異常的民眾嗎？'},
+  say:'院長，護理師反映最花時間的是重複記錄、傳送和找床位。通資組這一季只能再處理一項。',lsay:'護理長請大家提出每班最浪費時間的工作，院方只能先改善一項。你會怎麼提？',
+  o:[{t:'更換整套護理資訊系統。',lt:'「建議把整套系統換掉。」',c:3,f:5,ok:0,why:'系統導入期間反而更忙，8 週內看不到成效。'},
+     {t:'整合重複的護理紀錄欄位，病床資料只登錄一次，傳送和庶務工作改由專人負責。',lt:'列出重複記錄、找床位、送檢體各花多少時間，建議先整合紀錄，並由專人負責傳送。',c:2,f:-15,ok:1,why:'每班都省下時間，工作負荷明顯減輕。'},
+     {t:'請護理師下班後補完紀錄，加班費照常發給。',lt:'「下班後再補紀錄，有加班費就好。」',c:1,f:10,ok:0,why:'加班費不能取代休息，工作負荷增加。'}],
+  ask:'同仁每天最花時間的工作裡，有多少不屬於護理工作？'},
+ {step:'創造短期成果',place:'高階健檢中心',who:'醫療部主任',lwho:'健檢個管師',ev:{t:'台北長庚整修完工',cg:1,txt:'台北長庚整修完工、回到原址看診，部分病人會回到長庚就醫。'},
+  say:'院長，台北長庚恢復營運了。高階健檢中心是民眾認識本院的第一站，接下來要怎麼做？',lsay:'台北長庚恢復營運了。高階健檢中心請病房協助健檢異常個案的後續就醫，你會怎麼做？',
+  o:[{t:'推出低價健檢方案吸引民眾。',lt:'「建議降價促銷。」',c:1,d:3,r:-3,ok:0,why:'多了一些受檢民眾，但削價競爭對口碑不利。'},
+     {t:'健檢異常個案由個案管理師追蹤，依醫療需要轉介專科門診，並開辦週六健檢與報告解說門診。',lt:'提供病房轉介流程與衛教資料，協助健檢異常個案後續就醫。',c:2,d:8,r:8,ok:1,why:'健檢異常個案有人追蹤：住院需求和口碑都提升，補回一部分轉到長庚的病人。'},
+     {t:'報告寄出後不再追蹤。',lt:'「那是高階健檢中心的業務。」',c:0,ok:0,why:'沒有花點數，也沒有病人因此留在本院就醫。'}],
+  ask:'健檢報告寄出之後，異常的民眾有人追蹤嗎？'},
  {step:'持續推動變革',place:'社區關懷據點',who:'出院準備服務護理師',lwho:'社工師',
-  say:'院長，高齡病人常因家裡接不住，出院又回來。長照 3.0 要求出院 2 天內銜接。長者照護怎麼做？',lsay:'一位獨居阿嬤明天出院，女兒在外地。你會？',
-  o:[{t:'讓長者多住幾天，占床也好看。',lt:'「再多住幾天比較安全。」',c:0,d:6,r:-10,f:5,viol:1,ok:0,why:'占床上升，但沒有醫療需要的延長住院不符規範：記一次違規，口碑下降。'},
-     {t:'住院時就啟動出院準備，院內完成長照評估與媒合，並與社區據點、基層診所合作轉診。',lt:'今天照會出院準備，院內完成長照評估與媒合，並聯絡社區據點。',c:2,d:6,r:10,ok:1,why:'把長者好好送回家，社區開始轉介病人過來。'},
-     {t:'辦一場義診，拍照上傳。',lt:'幫忙辦一場義診活動。',c:1,r:2,ok:0,why:'一次性活動，口碑只小升。'}],
-  ask:'病人出院那天，家裡有人接得住嗎？'},
+  say:'院長，高齡病人常因為返家後照顧人力不足，出院沒多久又再住院。長照 3.0 的目標是出院後 2 天內銜接長照服務。長者照護要怎麼做？',lsay:'一位獨居的阿嬤明天要出院，女兒在外縣市工作。你會怎麼做？',
+  o:[{t:'讓長者多住幾天，占床率也比較高。',lt:'「再多住幾天比較安全。」',c:0,d:6,r:-10,f:5,viol:1,ok:0,why:'占床率上升，但沒有醫療需要而延長住院不符合規定：記違規 1 次，口碑下降。'},
+     {t:'住院期間就開始出院準備，在院內完成長照需要評估與服務媒合，並和社區據點、基層診所合作轉診。',lt:'今天就照會出院準備服務，在院內完成長照評估與服務媒合，並聯絡社區據點。',c:2,d:6,r:10,ok:1,why:'長者平安返家，社區也開始轉介病人到本院。'},
+     {t:'辦一場義診，拍照發布。',lt:'協助辦一場義診活動。',c:1,r:2,ok:0,why:'只辦一次的活動，口碑只略為提升。'}],
+  ask:'病人出院那天，家裡有人可以照顧嗎？'},
  {step:'將變革融入組織文化',place:'醫療部',who:'醫療部主任',lwho:'主治醫師',
-  say:'院長，病人選醫院，最後看的是醫師。主治醫師精進學養，要怎麼變成制度？',lsay:'主治醫師邀請病房一起做病例討論和社區衛教。你會？',
-  o:[{t:'高薪挖角名醫。',lt:'「建議醫院挖角名醫。」',c:3,d:8,r:3,ok:0,why:'病人來了，但花 3 點；人一走，病人也走。'},
-     {t:'建立主治醫師學術發展制度（病例討論、論文、特色門診、社區衛教），並把留任率、三班達標、占床寫入主管績效。',lt:'參加病例討論與社區衛教，分享護理經驗。',c:2,d:5,r:10,f:-5,h:1,ok:1,why:'醫師專業成為病人選擇的理由；指標入績效，主管換人也持續。'},
-     {t:'調降自費價格，和醫學中心比便宜。',lt:'「建議自費項目降價。」',c:0,d:2,r:-4,ok:0,why:'來了少數病人，但價格戰傷口碑。'}],
-  ask:'病人為什麼選我們，而不是旁邊的醫學中心？'},
+  say:'院長，病人選擇醫院，最後還是看醫師。主治醫師精進學養，要怎麼變成制度？',lsay:'主治醫師邀請病房同仁一起參加病例討論和社區衛教。你會怎麼做？',
+  o:[{t:'高薪延攬名醫。',lt:'「建議醫院延攬名醫。」',c:3,d:8,r:3,ok:0,why:'病人增加了，但要花 3 點；名醫離開，病人也會跟著離開。'},
+     {t:'建立主治醫師學術發展制度（病例討論、論文發表、特色門診、社區衛教），並把護理留任率、三班護病比符合率、占床率列入主管績效。',lt:'參加病例討論與社區衛教，分享護理經驗。',c:2,d:5,r:10,f:-5,h:1,ok:1,why:'醫師的專業成為病人選擇本院的原因；指標列入績效後，即使主管異動也能持續。'},
+     {t:'調降自費項目價格，以價格和醫學中心競爭。',lt:'「建議自費項目降價。」',c:0,d:2,r:-4,ok:0,why:'增加少數病人，但削價競爭對口碑不利。'}],
+  ask:'病人為什麼選擇本院，而不是附近的醫學中心？'},
 ];
 const s2cap=N=>Math.round(N*PER_NURSE);
 function s2new(mode){const c=S2CFG[mode];return {N:c.N,F:c.F,D:c.D,R:c.R,B:c.B,h:0,over:0,viol:0,pts:Math.min(c.D,s2cap(c.N)),log:[]};}
@@ -645,57 +645,57 @@ function s2step(g,w,i,mode){
   g.B-=o.c; if(o.bonus){g.B+=o.bonus}
   g.F+=o.f||0; g.D+=o.d||0; g.R+=o.r||0; g.h+=o.h||0; if(o.over)g.over=o.over; if(o.viol){g.viol+=o.viol}
   L.push(o.why);
-  const ev=W2[w].ev; if(ev){ if(ev.d){g.D+=ev.d} if(ev.cg){const hit=g.R>=60?Math.round(S2CFG[mode].cg/3):S2CFG[mode].cg;g.D-=hit;L.push(`${ev.t}：病人需求 −${hit}${g.R>=60?'（口碑夠高，回流較少）':''}`)} else L.push(ev.txt)}
+  const ev=W2[w].ev; if(ev){ if(ev.d){g.D+=ev.d} if(ev.cg){const hit=g.R>=60?Math.round(S2CFG[mode].cg/3):S2CFG[mode].cg;g.D-=hit;L.push(`${ev.t}：住院需求 −${hit} 位${g.R>=60?'（口碑好，轉到長庚的病人較少）':''}`)} else L.push(ev.txt)}
   // 口碑帶動需求
-  const pull=Math.round((g.R-40)/8); if(pull){g.D+=pull;L.push(`口碑 ${g.R}：病人需求 ${pull>0?'+':''}${pull}`)}
+  const pull=Math.round((g.R-40)/8); if(pull){g.D+=pull;L.push(`口碑 ${g.R}：住院需求 ${pull>0?'+':''}${pull} 位`)}
   // 人力：負荷高就有人離職；留任措施每週多留住/補進 h 人
   const leave=g.F>=75?3:g.F>=60?2:g.F>=45?1:0; g.N+=g.h-leave;
-  L.push(`護理師：離職 ${leave} 人、留任與新進 +${g.h} 人（負荷 ${g.F}）`);
+  L.push(`護理師：離職 ${leave} 位，留任措施多留住 ${g.h} 位（工作負荷 ${g.F}）`);
   g.F=Math.max(0,Math.min(100,g.F)); g.R=Math.max(0,Math.min(100,g.R)); g.D=Math.max(30,Math.min(BEDS,g.D)); g.N=Math.max(20,g.N);
   // 收治
   const cap=s2cap(g.N); let over=false;
-  if(g.over>0&&g.D>cap){g.pts=g.D;g.over--;over=true;g.viol++;g.F=Math.min(100,g.F+12);L.push(`超收 ${g.D-cap} 位：超過三班護病比，記一次違規，負荷 +12`)}
-  else{if(g.over>0)g.over--;g.pts=Math.min(g.D,cap);if(g.D>cap)L.push(`想住院 ${g.D} 位，合法只能收 ${cap} 位：${g.D-cap} 位轉介或等待`)}
+  if(g.over>0&&g.D>cap){g.pts=g.D;g.over--;over=true;g.viol++;g.F=Math.min(100,g.F+12);L.push(`超收 ${g.D-cap} 位：超過三班護病比上限，記違規 1 次，工作負荷 +12`)}
+  else{if(g.over>0)g.over--;g.pts=Math.min(g.D,cap);if(g.D>cap)L.push(`需要住院 ${g.D} 位，依規定最多收 ${cap} 位：${g.D-cap} 位轉介或等候`)}
   return {o,b,a:{N:g.N,F:g.F,D:g.D,R:g.R,B:g.B,pts:g.pts,cap},L,over,ev};
 }
 const s2occ=g=>Math.round(g.pts/BEDS*100);
 function s2ending(g){const occ=s2occ(g);
-  if(g.N<=36)return ['人力流失，被迫關床','負荷太高，護理師持續離開；合法可收的病人變少，占床離目標更遠。',0];
-  if(occ>=50&&g.viol===0)return ['留才開床，合法達標','護理師留住了，床依三班護病比開回來，占床達 50%，而且沒有任何違規。',3];
-  if(occ>=50)return ['占床達標，但踩了紅線',`占床達 50%，但過程中有 ${g.viol} 次違規；117 年 1 月 1 日三班護病比依法實施後，這樣做會受罰。`,1];
-  if(g.viol===0)return ['人留住了，床還沒滿','沒有違規、人力穩定，但占床還沒到 50%；下一步是補人力或強化健檢、社區與醫師口碑。',2];
-  return ['占床未達標，且有違規',`占床未達 50%，還有 ${g.viol} 次違規；回頭先處理留任與負荷。`,0];
+  if(g.N<=36)return ['護理人力流失，只能關床','工作負荷太高，護理師陸續離職；依規定能收治的病人變少，占床率離目標更遠。',0];
+  if(occ>=50&&g.viol===0)return ['留住人才、順利開床，合法達標','護理師留任了，病床依三班護病比逐步開放，占床率達 50%，而且沒有違規。',3];
+  if(occ>=50)return ['占床率達標，但有違規',`占床率達 50%，但過程中違規 ${g.viol} 次；117 年 1 月 1 日三班護病比依法實施後，這樣做會受罰。`,1];
+  if(g.viol===0)return ['人力穩定，占床率尚未達標','沒有違規、人力穩定，但占床率還沒到 50%；下一步是補足人力，或加強健檢、社區合作與醫師口碑。',2];
+  return ['占床率未達標，且有違規',`占床率未達 50%，還違規 ${g.viol} 次；建議先改善留任與工作負荷。`,0];
 }
 // ===== 第二季畫面 =====
 const s2u=()=>S2CFG[S.mode].unit;
 function s2Ward(g,prev){const cap=s2cap(g.N),blocks=[];
   for(let i=0;i<BEDS/5;i++){const lo=i*5;let c='lock';if(lo<Math.min(g.pts,cap))c='use';else if(lo<g.pts)c='over';else if(lo<cap)c='open';blocks.push(`<i class="${c}"></i>`)}
-  return `<div class="ward"><div class="wgrid">${blocks.join('')}</div><div class="wleg"><span><i class="use"></i>住院中 ${Math.min(g.pts,cap)}</span>${g.pts>cap?`<span><i class="over"></i>超收 ${g.pts-cap}</span>`:''}<span><i class="open"></i>可收空床 ${Math.max(0,cap-g.pts)}</span><span><i class="lock"></i>沒人力開不了 ${BEDS-Math.max(cap,g.pts)}</span></div></div>`}
+  return `<div class="ward"><div class="wgrid">${blocks.join('')}</div><div class="wleg"><span><i class="use"></i>住院中 ${Math.min(g.pts,cap)}</span>${g.pts>cap?`<span><i class="over"></i>超收 ${g.pts-cap}</span>`:''}<span><i class="open"></i>可收空床 ${Math.max(0,cap-g.pts)}</span><span><i class="lock"></i>人力不足未開床 ${BEDS-Math.max(cap,g.pts)}</span></div></div>`}
 function s2Panel(g){const occ=s2occ(g),cap=s2cap(g.N);
   return `<div class="s2p"><div class="occ ${occ>=50?'hit':''}"><b>${occ}<small>%</small></b><span>占床率｜目標 50%</span></div>
-  <div class="kp"><div><b>${g.N}</b><span>護理師</span></div><div><b>${cap}</b><span>合法可收</span></div><div><b>${g.D}</b><span>想住院</span></div><div><b>${g.B}</b><span>${s2u()}點</span></div></div>
+  <div class="kp"><div><b>${g.N}</b><span>護理師</span></div><div><b>${cap}</b><span>可收治上限</span></div><div><b>${g.D}</b><span>住院需求</span></div><div><b>${g.B}</b><span>${s2u()}點數</span></div></div>
   ${s2Ward(g)}
-  <div class="mt"><span>負荷 ${g.F}</span><div class="bar"><i style="width:${g.F}%;background:${g.F>=60?'var(--coral)':g.F>=45?'var(--amber)':'var(--teal)'}"></i></div><span>口碑 ${g.R}</span><div class="bar"><i style="width:${g.R}%;background:var(--sky)"></i></div>${g.viol?`<span class="dn">違規 ${g.viol}</span>`:''}</div></div>`}
+  <div class="mt"><span>工作負荷 ${g.F}</span><div class="bar"><i style="width:${g.F}%;background:${g.F>=60?'var(--coral)':g.F>=45?'var(--amber)':'var(--teal)'}"></i></div><span>口碑 ${g.R}</span><div class="bar"><i style="width:${g.R}%;background:var(--sky)"></i></div>${g.viol?`<span class="dn">違規 ${g.viol}</span>`:''}</div></div>`}
 function s2Brief(){
   S.phase='brief';S.g=s2new(S.mode);S.day=0;S.pts=0;S.picks=[];timeline();const g=S.g,lite=S.mode==='lite';
-  hud('現況 · 松山分院 · '+MODES[S.mode].name,lite?'你是單位的變革種子':'這 8 週，松山分院交給你',"目標：占床 50%，而且不違規",'W1','第 1 週');
-  show(`<div class="panel"><p class="eyebrow">任務</p><h2>8 週內，讓急性一般病床占床率達到 50%，而且三班護病比不違規</h2>
+  hud('現況 · 松山分院 · '+MODES[S.mode].name,lite?'你是單位的變革種子':'這 8 週，松山分院交給你',"目標：占床率 50%，且不違規",'W1','第 1 週');
+  show(`<div class="panel"><p class="eyebrow">任務</p><h2>8 週內，讓急性一般病床占床率達到 50%，而且三班護病比都符合規定</h2>
   ${s2Panel(g)}
-  <div class="tip"><b>為什麼只有 42%？</b><br>160 張床都在，但護理師只有 ${g.N} 位。依區域醫院三班護病比（白班 1:7、小夜 1:11、大夜 1:13），照顧 20 位病人三班共需 3＋2＋2 人，加上輪休約 12 位護理師。所以 ${g.N} 位護理師合法只能收 ${s2cap(g.N)} 位病人。</div>
-  <h3 class="stepH"><span>?</span>遊戲怎麼運作</h3>
-  <div class="rules"><div><b>留住人 → 床才開得了</b>　負荷高，每週就有人離職（負荷 45 以上走 1 人、60 以上走 2 人、75 以上走 3 人）。</div><div><b>口碑 → 病人想來</b>　口碑高，每週想住院的人變多；台北長庚第 6 週完工回流，會帶走一部分病人。</div><div><b>${s2u()}點有限</b>　共 ${g.B} 點，好方案要花點數，不可能每週都選最貴的。</div><div><b>不能超收</b>　超過合法可收就是違規；117 年 1 月 1 日起依法實施。</div></div>
+  <div class="tip"><b>為什麼占床率只有 42%？</b><br>160 張病床都還在，但護理師只有 ${g.N} 位。依區域醫院三班護病比（白班 1:7、小夜 1:11、大夜 1:13），照顧 20 位病人，三班共需要 3＋2＋2 位護理師；加上輪休，大約需要 12 位。所以 ${g.N} 位護理師依規定最多只能收治 ${s2cap(g.N)} 位病人。</div>
+  <h3 class="stepH"><span>?</span>遊戲規則</h3>
+  <div class="rules"><div><b>留得住護理師，病床才開得了</b>　工作負荷越高，每週離職的人越多（負荷 45 以上每週離職 1 位、60 以上 2 位、75 以上 3 位）。</div><div><b>口碑好，病人才會來</b>　口碑越高，每週需要住院的病人越多；第 6 週台北長庚整修完工，部分病人會回到長庚就醫。</div><div><b>${s2u()}點數有限</b>　總共 ${g.B} 點。效果好的方案需要花點數，沒辦法每週都選最花點數的方案。</div><div><b>不可以超收</b>　收治人數超過三班護病比上限就算違規；區域醫院自 117 年 1 月 1 日起依法實施。</div></div>
   <button class="btn" id="start">開始第 1 週 ▶</button><button class="back" id="back">← 回選單</button>
-  <p class="note" style="text-align:left">人數、床數與係數為示範設定，用於討論；非實際院務資料。</p></div>`);
+  <p class="note" style="text-align:left">人數、床數與計算方式為示範設定，僅供討論，不是實際院務資料。</p></div>`);
   Q('start').onclick=s2Week;Q('back').onclick=verScreen;
 }
 function s2Week(){
   S.phase='day';const w=W2[S.day],g=S.g,lite=S.mode==='lite';timeline();
-  hud(`第 ${S.day+1} 週 · ${w.place}`,`Step ${S.day+1}　${w.step}`,`剩 ${g.B} ${s2u()}點`,'W'+(S.day+1),`第 ${S.day+1} 週`);
+  hud(`第 ${S.day+1} 週 · ${w.place}`,`Step ${S.day+1}　${w.step}`,`剩餘${s2u()}點數 ${g.B} 點`,'W'+(S.day+1),`第 ${S.day+1} 週`);
   show(`<div class="panel">${s2Panel(g)}
   ${w.ev?`<div class="event"><b>本週事件｜${w.ev.t}</b>　${w.ev.txt}</div>`:''}
   <div class="qrow" style="margin-top:12px"><div class="scene">${IMG.day[SEA().img[S.day]]?`<img src="${IMG.day[SEA().img[S.day]]}" alt="${w.place}">`:''}</div>
   <div class="who"><div class="face">${(lite?w.lwho:w.who).slice(0,2)}</div><div><small>${lite?w.lwho:w.who} · ${w.place}</small><div class="q">${lite?w.lsay:w.say}</div></div></div></div>
-  <div class="opts">${w.o.map((o,i)=>`<button class="opt" data-i="${i}" ${o.c>g.B?'disabled':''}><span class="k">${i+1}</span><span>${lite?o.lt:o.t}<small class="cost">${o.c?`花 ${o.c} ${s2u()}點`:'不花點數'}${o.c>g.B?'（點數不夠）':''}</small></span></button>`).join('')}</div></div>`);
+  <div class="opts">${w.o.map((o,i)=>`<button class="opt" data-i="${i}" ${o.c>g.B?'disabled':''}><span class="k">${i+1}</span><span>${lite?o.lt:o.t}<small class="cost">${o.c?`需要 ${o.c} 點`:'不需要點數'}${o.c>g.B?'（點數不夠）':''}</small></span></button>`).join('')}</div></div>`);
   $(cur).querySelectorAll('.opt:not([disabled])').forEach(b=>b.onclick=()=>s2Pick(+b.dataset.i));
 }
 function s2Pick(i){
@@ -705,10 +705,10 @@ function s2Pick(i){
   hud(`第 ${S.day+1} 週 · 結算`,`你選了 ${i+1}`,r.o.ok?'符合 Kotter 的作法':'與 Kotter 的作法有差距','W'+(S.day+1),`第 ${S.day+1} 週`);
   show(`<div class="panel"><p class="eyebrow">第 ${S.day+1} 週結算</p><h2>${esc(lite?r.o.lt:r.o.t)}</h2>
   <div class="settle"><div class="sr big"><span>占床率</span><b>${ob}% → ${oa}%</b><em class="${oa>ob?'up':oa<ob?'dn':'eq'}">${oa-ob>0?'+':''}${oa-ob}</em></div>
-  ${row('護理師','N','',true)}${row('合法可收','cap','',true)}${row('想住院','D','',true)}${row('負荷','F','',false)}${row('口碑','R','',true)}</div>
-  <div class="tip"><b>發生了什麼</b><br>${r.L.map(x=>'・'+x).join('<br>')}</div>
+  ${row('護理師','N','',true)}${row('可收治上限','cap','',true)}${row('住院需求','D','',true)}${row('工作負荷','F','',false)}${row('口碑','R','',true)}</div>
+  <div class="tip"><b>本週變化說明</b><br>${r.L.map(x=>'・'+x).join('<br>')}</div>
   ${s2Ward(S.g)}
-  <div class="tip"><b>Kotter 管理重點｜${w.step}</b><br>${r.o.ok?'你的選擇符合這一步的作法。':'這一步建議的作法是：'+(lite?w.o.find(x=>x.ok).lt:w.o.find(x=>x.ok).t)}</div><div class="tip ask"><b>靈魂拷問</b><br>${w.ask}</div>
+  <div class="tip"><b>Kotter 管理重點｜${w.step}</b><br>${r.o.ok?'你的選擇符合這個步驟的作法。':'這個步驟建議的作法是：'+(lite?w.o.find(x=>x.ok).lt:w.o.find(x=>x.ok).t)}</div><div class="tip ask"><b>想一想</b><br>${w.ask}</div>
   <button class="btn" id="n">${S.day<7?`進入第 ${S.day+2} 週 →`:'進入後測 →'}</button></div>`);
   Q('n').onclick=()=>{if(S.day<7){S.day++;s2Week()}else testScreen('post')};
 }
@@ -716,17 +716,17 @@ function s2Code(){const g=S.g,n=SEA().test.length;return `第二季｜${S.mode==
 function s2End(){
   S.phase='end';timeline();const g=S.g,e=s2ending(g),occ=s2occ(g);
   hud('第 8 週結束 · 松山分院','8 週結果','第二季 · '+MODES[S.mode].name,'W8','結束');
-  const tipNext=g.N<=44?'人力還不夠：優先選能降低負荷、每週多留住人的方案（跨部門小組、夜班專責與臨床導師、整併重複紀錄）。':g.D<80?'人力夠了，但想來的病人不夠：把點數留給高階健檢追蹤轉介、出院準備與社區合作、主治醫師學術發展。':g.viol?'占床有了，但有違規：流感季與長者住院要守住「合法可收」與「依醫療需要」。':'人力與口碑都到位：把留任率、三班達標率、占床寫進主管績效，讓成果留下來。';
-  show(`<div class="panel"><div class="grade"><p class="eyebrow">你的 8 週｜結局</p><div class="big">${e[0]}</div><p class="lead" style="margin-top:8px">${'★'.repeat(e[2])}${'☆'.repeat(3-e[2])}</p><p class="note">${e[1]}</p></div>
+  const tipNext=g.N<=44?'護理人力還不夠：優先選擇能減輕工作負荷、每週多留住護理師的方案（跨部門小組、夜班專責與臨床導師、整合重複紀錄）。':g.D<80?'人力足夠，但住院需求不足：把點數用在高階健檢追蹤轉介、出院準備與社區合作、主治醫師學術發展。':g.viol?'占床率達標，但有違規：流感流行期和長者住院，都要遵守「不超過可收治上限」和「依醫療需要收治」。':'人力和口碑都已提升：把護理留任率、三班護病比符合率、占床率列入主管績效，讓成果延續下去。';
+  show(`<div class="panel"><div class="grade"><p class="eyebrow">8 週成果</p><div class="big">${e[0]}</div><p class="lead" style="margin-top:8px">${'★'.repeat(e[2])}${'☆'.repeat(3-e[2])}</p><p class="note">${e[1]}</p></div>
   ${s2Panel(g)}
   <div class="recap">${W2.map((w,i)=>`<div><span class="k">${i+1}</span><span>${w.step}：選 ${S.picks[i]+1}（${w.o[S.picks[i]].ok?'符合':'有差距'}）</span></div>`).join('')}</div>
   <div class="tip" style="margin-top:12px"><b>${S.mode==='pro'?'給院長的決策建議':'給變革種子的下一步'}</b><br>${tipNext}</div>${testBlock()}${fpCard()}
-  <p class="note">人數、床數與係數為示範設定，用於討論，非實際院務資料。</p>
+  <p class="note">人數、床數與計算方式為示範設定，僅供討論，不是實際院務資料。</p>
   <div class="panel" style="margin-top:12px;background:var(--panel2)"><h3>回傳結果，協助院內統整</h3>
   <div class="grid2"><div class="field"><label for="pname">姓名（必填）</label><input type="text" id="pname" maxlength="20" placeholder="請輸入姓名"></div><div class="field"><label for="unit">單位（必填）</label><input type="text" id="unit" maxlength="20" placeholder="例：7A 病房"></div></div>
   <code id="code" style="display:block;font-size:16px;background:#0E161E;border:1px solid var(--line2);border-radius:8px;padding:8px 10px;word-break:break-all">${s2Code()}</code>
   <button class="btn" id="copy">複製結果</button>${FORM.base?'<button class="btn ghost" id="send">回傳表單 →</button>':''}</div>
-  <button class="btn ghost" id="again">再挑戰一次（換策略）</button><button class="btn ghost" id="sw">回選單</button></div>`);
+  <button class="btn ghost" id="again">換個策略再玩一次</button><button class="btn ghost" id="sw">回選單</button></div>`);
   Q('again').onclick=()=>{S.pre=null;S.post=null;testScreen('pre')};Q('sw').onclick=verScreen;
   const un=Q('unit'),nm=Q('pname'),ready=()=>nm.value.trim()&&un.value.trim();
   Q('copy').onclick=async()=>{if(!ready()){nm.focus();Q('copy').textContent='請先填姓名與單位';return}const t=`${nm.value.trim()}／${un.value.trim()}｜${s2Code()}`;try{await navigator.clipboard.writeText(t);Q('copy').textContent='已複製'}catch(x){Q('copy').textContent='請長按上方文字複製'}};
@@ -740,16 +740,16 @@ function testScreen(kind,qi,a){
   hud(pre?'前測 · 開始之前':'後測 · 8 週之後',`${pre?'前測':'後測'} 第 ${qi+1} / ${T.length} 題`,`${SEA().name}：${SEA().title}`,pre?'W0':'W8',pre?'開始前':'結束後');
   const t=T[qi];
   show(`<div class="panel"><p class="eyebrow">${pre?'前測':'後測'} · 第 ${qi+1} / ${T.length} 題</p><div class="tprog"><i style="width:${(qi)/T.length*100}%"></i></div>
-  <h2 style="margin-top:12px">${t.q}</h2><p class="note" style="text-align:left">${pre?'不計分、不影響遊戲；點一個選項就進下一題，答案在後測後公布。':'點一個選項就進下一題；全部答完會公布答案並和前測比較。'}</p>
+  <h2 style="margin-top:12px">${t.q}</h2><p class="note" style="text-align:left">${pre?'前測不計分，也不影響遊戲；點選答案後會自動進入下一題，答案在後測結束後公布。':'點選答案後會自動進入下一題；全部作答完畢後公布答案，並和前測比較。'}</p>
   <div class="opts">${t.o.map((o,oi)=>`<button class="opt${a[qi]===oi?' sel':''}" data-i="${oi}"><span class="k">${'ABCD'[oi]}</span><span>${o}</span></button>`).join('')}</div>
   ${qi>0?'<button class="back" id="tprev">← 上一題</button>':pre?'<button class="back" id="tprev">← 回選單</button>':''}</div>`);
   const pv=Q('tprev');if(pv)pv.onclick=()=>qi>0?testScreen(kind,qi-1,a):verScreen();
   $(cur).querySelectorAll('.opt').forEach(b=>b.onclick=()=>{a[qi]=+b.dataset.i;if(qi<T.length-1)return testScreen(kind,qi+1,a);
     const sc=a.reduce((n,x,i)=>n+(x===T[i].a?1:0),0);
     if(pre){S.pre=sc;S.preA=a;hud('前測完成','前測完成',`${SEA().name}：${SEA().title}`,'W0','開始前');
-      show(`<div class="panel"><p class="eyebrow">前測完成</p><h2>前測 ${sc} / ${T.length}</h2><p class="lead">答案會在後測後公布。接下來先看現況單，再進入 8 週決策。</p><button class="btn" id="go">看現況單 →</button></div>`);Q('go').onclick=briefScreen;}
+      show(`<div class="panel"><p class="eyebrow">前測完成</p><h2>前測 ${sc} / ${T.length}</h2><p class="lead">答案在後測結束後公布。接下來請先看現況說明，再開始 8 週的決策。</p><button class="btn" id="go">看現況說明 →</button></div>`);Q('go').onclick=briefScreen;}
     else{S.post=sc;S.postA=a;const d=sc-(S.pre||0);hud('後測完成','答案與說明',`${SEA().name}：${SEA().title}`,'W8','結束後');
-      show(`<div class="panel"><p class="eyebrow">後測完成</p><h2>前測 ${S.pre??'-'} → 後測 ${sc}（共 ${T.length} 題）</h2><p class="lead">${d>0?'進步 '+d+' 題。':d===0?'和前測相同。':'比前測少 '+(-d)+' 題，看看下面的說明。'}</p>
+      show(`<div class="panel"><p class="eyebrow">後測完成</p><h2>前測 ${S.pre??'-'} → 後測 ${sc}（共 ${T.length} 題）</h2><p class="lead">${d>0?'進步 '+d+' 題。':d===0?'和前測分數相同。':'比前測少答對 '+(-d)+' 題，請參考下面的說明。'}</p>
       <button class="btn" id="go">查看 8 週結果 →</button>
       ${T.map((t,k)=>`<div class="tq"><h4>${k+1}. ${t.q}</h4><p style="margin:4px 0">${a[k]===t.a?'<span class="up">✔ 答對</span>':'<span class="dn">✘ 你選 '+'ABCD'[a[k]]+'</span>'}　正確答案：<b>${'ABCD'[t.a]}　${t.o[t.a]}</b></p><p class="note" style="text-align:left;margin:0">${t.w}${S.preA&&S.preA[k]!==undefined?'　（前測：'+(S.preA[k]===t.a?'答對':'答錯')+'）':''}</p></div>`).join('')}
       <button class="btn" id="go2">查看 8 週結果 →</button></div>`);Q('go').onclick=endScreen;Q('go2').onclick=endScreen;}
