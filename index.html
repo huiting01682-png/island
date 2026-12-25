@@ -59,6 +59,11 @@ i.use{background:var(--teal)}i.over{background:var(--coral)}i.open{border:1.5px 
 .mt{display:grid;grid-template-columns:auto 1fr auto 1fr auto;gap:8px;align-items:center;font-size:15px;margin-top:10px}.mt .bar{height:8px;border-radius:999px;background:#0E161E;overflow:hidden}.mt .bar i{display:block;height:100%}
 .opt small.cost{display:block;color:var(--amber);font-size:14px;margin-top:2px}.opt:disabled{opacity:.45;cursor:default}
 .settle{background:var(--panel2);border:1px solid var(--line2);border-radius:12px;padding:6px 12px;margin:10px 0}.sr{display:grid;grid-template-columns:5.5em 1fr 3em;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line2);font-size:17px;align-items:baseline}.sr:last-child{border:0}.sr b{font-variant-numeric:tabular-nums}.sr em{font-style:normal;text-align:right;font-weight:800}.sr.big{font-size:22px}.sr.big b{color:var(--amber)}
+.ctabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.ctabs button{font:inherit;font-weight:800;font-size:17px;color:var(--fg);background:var(--panel2);border:1px solid var(--line2);border-radius:999px;padding:8px 14px;cursor:pointer}.ctabs button.on{background:var(--teal);color:#06231d;border-color:var(--teal)}
+.ctimer{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;background:var(--panel2);border:1px solid var(--line2);border-radius:14px;padding:12px 16px;margin-bottom:12px}.ctimer small{display:block;font-size:18px;color:var(--teal);font-weight:800}.ctimer b{font-size:72px;line-height:1;font-variant-numeric:tabular-nums}.ctimer b.end{color:var(--coral)}
+.cbtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.cbtns .btn{width:auto;margin:0;padding:10px 18px}.cbtns label{font-size:16px;color:var(--sub)}.cbtns select{font:inherit;font-size:17px;background:#0E161E;color:var(--fg);border:1px solid var(--line2);border-radius:8px;padding:6px 8px}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}@media(max-width:760px){.cgrid{grid-template-columns:1fr}.ctimer b{font-size:56px}}
+.cafe textarea{width:100%;font:inherit;font-size:18px;line-height:1.5;color:var(--fg);background:#0E161E;border:1px solid var(--line2);border-radius:10px;padding:8px 10px;resize:vertical}.cafe textarea:focus{outline:none;border-color:var(--teal)}.cafe .tq p{margin:4px 0;font-size:18px;line-height:1.6}.cafe .field{margin-top:8px}
 .stepH{display:flex;align-items:center;gap:8px;margin:16px 0 0;font-size:20px}.stepH span{width:28px;height:28px;border-radius:50%;background:var(--teal);color:#06231d;display:grid;place-items:center;font-size:16px;font-weight:800}.sea em{font-style:normal;background:var(--amber);color:#3a2a00;border-radius:6px;font-size:13px;padding:0 6px;margin-right:6px;vertical-align:2px}.tprog{height:6px;border-radius:999px;background:#1C2834;overflow:hidden}.tprog i{display:block;height:100%;background:var(--teal)}
 .screen{padding-bottom:40px}
 .tq{background:var(--panel2);border:1px solid var(--line2);border-radius:12px;padding:12px;margin-top:12px}.tq h4{margin:0 0 6px;font-size:19px;line-height:1.5}.tq .opt{margin-top:8px}.opt.sel{border-color:var(--teal);background:rgba(95,212,192,.14)}.btn:disabled{opacity:.5;cursor:default}
@@ -480,8 +485,8 @@ function show(html){
 }
 function hud(crumb,title,sub,t,d){$('crumb').textContent=crumb;$('htitle').textContent=title;$('hsub').textContent=sub;$('clockT').textContent=t;$('clockD').textContent=d}
 function timeline(){
-  $('tlMarks').innerHTML=DAYS.map((d,i)=>`<span class="${i<S.day||S.phase==='post'||S.phase==='end'?'ok':i===S.day&&!['end','ver','setup','brief','pre','post'].includes(S.phase)?'on':''}">${i+1}<em>${d.place}</em></span>`).join('');
-  const pct=S.phase==='end'||S.phase==='post'?100:['ver','setup','brief','pre'].includes(S.phase)?0:(S.day/8)*100+(S.phase==='fb'||S.phase==='night'?12.5*.6:0);
+  $('tlMarks').innerHTML=DAYS.map((d,i)=>`<span class="${i<S.day||S.phase==='post'||S.phase==='end'?'ok':i===S.day&&!['end','ver','setup','brief','pre','post','cafe'].includes(S.phase)?'on':''}">${i+1}<em>${d.place}</em></span>`).join('');
+  const pct=S.phase==='end'||S.phase==='post'?100:['ver','setup','brief','pre','cafe'].includes(S.phase)?0:(S.day/8)*100+(S.phase==='fb'||S.phase==='night'?12.5*.6:0);
   $('tlFill').style.width=pct+'%';
 }
 const porHTML=sex=>IMG.por[sex]?`<img src="${IMG.por[sex]}" alt="">`:porSVG(sex);
@@ -492,7 +497,7 @@ function meCard(){
 
 // ---------- 1 選版本 ----------
 function verScreen(){
-  S.phase='ver';S.pre=null;S.post=null;timeline();hud('經營島 · 三軍總醫院松山分院','選一季、選一個版本',SEA().name+'：'+SEA().title,'W0','尚未開始');
+  S.phase='ver';S.pre=null;S.post=null;timeline();$('tl').style.display='';hud('經營島 · 三軍總醫院松山分院','選一季、選一個版本',SEA().name+'：'+SEA().title,'W0','尚未開始');
   show(`<div class="panel"><p class="eyebrow">KOTTER 變革八步驟 · 互動模擬</p><h2>經營島</h2>
   <h3 class="stepH"><span>1</span>選主題</h3>
   <div class="seasons">${[2,1].map(k=>`<button class="sea${S.season===k?' on':''}" data-s="${k}">${k===2?'<em>新</em>':''}${SEASONS[k].name}｜${SEASONS[k].title}<small>${SEASONS[k].tag}</small></button>`).join('')}</div>
@@ -502,10 +507,12 @@ function verScreen(){
     <button class="vcard" id="vLite"><div class="por">${porHTML('f')}</div><div style="display:flex;flex-direction:column;min-width:0"><span class="tag">全院同仁 · 不需管理背景</span><h3>同仁體驗版</h3><p>你是單位的變革種子，從第一線同仁的角度做 8 個選擇。</p><div class="go">開始 →</div></div></button>
     <button class="vcard" id="vPro"><div class="por">${porHTML('m')}</div><div style="display:flex;flex-direction:column;min-width:0"><span class="tag">各級主管 · 決策視角</span><h3>主管 Pro 版</h3><p>以院長的角度做 8 個決策；起始條件較嚴、點數較少，難度較高。</p><div class="go">開始 →</div></div></button>
   </div>
+  <h3 class="stepH"><span>3</span>主管共識營</h3>
+  <button class="sea" id="vCafe" style="width:100%;margin-top:8px">OGSM × 咖啡桌討論模式<small>玩完遊戲後分 4 桌討論 3 輪，彙整成一頁 OGSM；含計時與換桌提示，適合投影使用</small></button>
   <p class="note" style="text-align:left">流程：前測 ${SEA().test.length} 題 → 現況說明 → 8 週決策 → 後測 → 成果與回傳</p>
   <p class="note" style="text-align:left">情境與數值皆為示範設定，用於討論；非實際院務資料。${S.season===1?'　<a href="https://huiting01682-png.github.io/island/walk.html" style="color:var(--teal)">第一季另有 3D 小島走走版 →</a>':''}</p></div>`);
   Q('vLite').onclick=()=>{S.mode='lite';S.sex='f';testScreen('pre')};Q('vPro').onclick=()=>{S.mode='pro';S.sex='m';testScreen('pre')};
-  $(cur).querySelectorAll('.sea').forEach(b=>b.onclick=()=>{setSeason(+b.dataset.s);verScreen()});
+  $(cur).querySelectorAll('.sea[data-s]').forEach(b=>b.onclick=()=>{setSeason(+b.dataset.s);verScreen()});Q('vCafe').onclick=cafeScreen;
 }
 // ---------- 3 交接單 ----------
 function briefScreen(){
@@ -726,12 +733,85 @@ function s2End(){
   <div class="grid2"><div class="field"><label for="pname">姓名（必填）</label><input type="text" id="pname" maxlength="20" placeholder="請輸入姓名"></div><div class="field"><label for="unit">單位（必填）</label><input type="text" id="unit" maxlength="20" placeholder="例：7A 病房"></div></div>
   <code id="code" style="display:block;font-size:16px;background:#0E161E;border:1px solid var(--line2);border-radius:8px;padding:8px 10px;word-break:break-all">${s2Code()}</code>
   <button class="btn" id="copy">複製結果</button>${FORM.base?'<button class="btn ghost" id="send">回傳表單 →</button>':''}</div>
-  <button class="btn ghost" id="again">換個策略再玩一次</button><button class="btn ghost" id="sw">回選單</button></div>`);
-  Q('again').onclick=()=>{S.pre=null;S.post=null;testScreen('pre')};Q('sw').onclick=verScreen;
+  <button class="btn" id="tocafe">進入主管共識營討論（OGSM）→</button><button class="btn ghost" id="again">換個策略再玩一次</button><button class="btn ghost" id="sw">回選單</button></div>`);
+  Q('again').onclick=()=>{S.pre=null;S.post=null;testScreen('pre')};Q('sw').onclick=verScreen;Q('tocafe').onclick=cafeScreen;
   const un=Q('unit'),nm=Q('pname'),ready=()=>nm.value.trim()&&un.value.trim();
   Q('copy').onclick=async()=>{if(!ready()){nm.focus();Q('copy').textContent='請先填姓名與單位';return}const t=`${nm.value.trim()}／${un.value.trim()}｜${s2Code()}`;try{await navigator.clipboard.writeText(t);Q('copy').textContent='已複製'}catch(x){Q('copy').textContent='請長按上方文字複製'}};
   if(FORM.base)Q('send').onclick=()=>{if(!ready()){nm.focus();Q('send').textContent='請先填姓名與單位';return}
     const p=new URLSearchParams({usp:'pp_url'}),E=FORM.entry;p.append(E.name,nm.value.trim());p.append(E.unit,un.value.trim());p.append(E.mode,MODES[S.mode].name+'｜第二季');S.picks.forEach((k,i)=>p.append(E.q[i],k+1));p.append(E.v1,'護理師'+g.N);p.append(E.v2,'占床'+occ+'%');p.append(E.v3,'口碑'+g.R);p.append(E.grade,e[0]);p.append(E.code,s2Code());window.open(FORM.base+'?'+p.toString(),'_blank')};
+}
+
+// ===== 主管共識營：OGSM × 咖啡桌討論 =====
+const CAFE_T=[
+ {k:'留才',name:'第 1 桌｜護理留任與三班護病比',s:'留住護理人力，讓三班護病比各班都符合規定',
+  q:['同仁離職或不願意上夜班，主要原因是什麼？哪些是本院可以改變的？','夜班專責、彈性排班、臨床導師、減少非護理工作，哪一項應該先做？需要哪些資源？'],
+  m:'例：護理人員離職率、三班護病比各班符合率、新進人員一年留任率'},
+ {k:'開床',name:'第 2 桌｜占床率與病床經營',s:'依醫療需要收治，人力補足後逐步開床，占床率達 50%',
+  q:['占床率未達 50% 的原因，是住院需求不足、護理人力不足，還是流程問題？各占多少？','台北長庚恢復營運後，哪些科別或病人最可能受影響？我們要先穩住哪些服務？'],
+  m:'例：急性一般病床占床率、可收治上限與實際收治人數、轉出病人數'},
+ {k:'社區',name:'第 3 桌｜高階健檢、長者照護與社區',s:'用高階健檢與社區服務讓民眾認識本院，做好出院準備讓長者平安返家',
+  q:['高階健檢發現異常的民眾，目前有多少留在本院後續就醫？流失在哪個環節？','長者出院後銜接長照與社區據點，目前卡在哪裡？可以和哪些基層診所或據點合作？'],
+  m:'例：健檢異常個案追蹤完成率與轉介率、出院 2 天內銜接長照比率、14 天再住院率'},
+ {k:'醫師',name:'第 4 桌｜主治醫師學養與口碑',s:'以主治醫師的專業與特色醫療，成為病人選擇本院的原因',
+  q:['病人選擇本院的原因是什麼？哪些科別或醫師已經有口碑？還缺什麼？','主治醫師精進學養（病例討論、論文發表、特色門診、社區衛教）要怎麼變成制度並給予支持？'],
+  m:'例：初診病人數、特色門診人次、論文與學術活動件數、社區衛教場次'},
+];
+const CAFE_R=['第 1 輪｜現況與原因','第 2 輪｜我的單位可以改變什麼、希望其他單位改變什麼','第 3 輪｜策略、指標、負責單位與期程'];
+function cafeInit(){if(!S.cafe)S.cafe={tab:0,round:0,min:20,left:20*60,O:'成為社區民眾與長者信賴、同仁願意留任的區域醫院',G:'1. 急性一般病床占床率達 50%\n2. 三班護病比各班符合率 100%（區域醫院 117 年 1 月 1 日起依法實施）\n3. 護理人員離職率低於＿＿%（請填院內目標）\n4. 高階健檢異常個案追蹤完成率達＿＿%（請填院內目標）',t:CAFE_T.map(t=>({s:t.s,m:'',a:'',mine:'',oth:''}))};
+  try{const v=localStorage.getItem('island_cafe');if(v&&!S.cafe._l){Object.assign(S.cafe,JSON.parse(v));}}catch(e){} S.cafe._l=1;}
+const cafeSave=()=>{try{localStorage.setItem('island_cafe',JSON.stringify(S.cafe))}catch(e){}};
+let cafeTick=null;
+const mmss=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function cafeText(){const c=S.cafe;return `【OGSM｜主管共識營】\nO 最終目的：${c.O}\nG 具體目標：\n${c.G}\n`+CAFE_T.map((t,i)=>`\n【${t.name}】\n我的單位可以改變：${c.t[i].mine||'（未填）'}\n希望其他單位改變：${c.t[i].oth||'（未填）'}\nS${i+1} 策略：${c.t[i].s}\nM${i+1} 衡量指標：${c.t[i].m||'（未填）'}\n行動計畫／負責單位／期程：${c.t[i].a||'（未填）'}`).join('\n')}
+function cafeScreen(){
+  cafeInit();S.phase='cafe';timeline();$('tl').style.display='none';const c=S.cafe;clearInterval(cafeTick);cafeTick=null;
+  hud('主管共識營 · OGSM × 咖啡桌討論',['① 流程說明','② 分桌討論','③ OGSM 彙整'][c.tab],'三軍總醫院松山分院','OGSM','共識營');
+  const tabs=`<div class="ctabs">${['① 流程說明','② 分桌討論','③ OGSM 彙整'].map((t,i)=>`<button class="${c.tab===i?'on':''}" data-t="${i}">${t}</button>`).join('')}</div>`;
+  let body='';
+  if(c.tab===0)body=`<h2>用 OGSM 和咖啡桌討論，凝聚主管共識</h2>
+   <p class="lead">建議流程約 100 分鐘：先玩遊戲，再分桌討論，最後彙整成一頁 OGSM。</p>
+   <div class="tq"><h4>步驟 1｜先玩第二季（約 15 分鐘）</h4><p>每位主管用手機玩「第二季｜留才與占床」的主管 Pro 版，體會「留得住護理師，病床才開得了」。</p></div>
+   <div class="tq"><h4>步驟 2｜咖啡桌討論（3 輪，每輪 15–20 分鐘）</h4><p>分成 4 桌，每桌一個主題，對應 OGSM 的一項策略。每輪結束後，桌長留在原桌，其他人換到別桌；桌長先向新成員說明上一輪的重點，再繼續討論。</p><p>・第 1 輪：現況與原因<br>・第 2 輪：我的單位可以改變什麼？希望其他單位改變什麼？<br>・第 3 輪：策略、指標、負責單位與期程</p><p>第 2 輪請每個人先寫兩張便利貼（一張寫自己單位能做的，一張寫希望別的單位配合的），再貼到海報上討論。先講自己能改變的，再提對其他單位的期待。</p></div>
+   <div class="tq"><h4>步驟 3｜彙整 OGSM（約 20 分鐘）</h4><p>各桌桌長報告 3 分鐘，把「我的單位可以改變什麼」「希望其他單位改變什麼」以及策略、衡量指標與行動計畫填進 OGSM 彙整表，全體確認後複製結果存檔。</p></div>
+   <div class="tq"><h4>OGSM 是什麼</h4><p><b>O 最終目的</b>：我們想成為什麼樣的醫院。<br><b>G 具體目標</b>：可以量化、有期限的目標。<br><b>S 策略</b>：為了達成目標，要做哪幾件事。<br><b>M 衡量指標</b>：怎麼知道策略有沒有做到，誰負責、多久檢討一次。</p></div>
+   <div class="tq"><h4>要準備的東西</h4><p>每桌一張海報紙和便利貼、一位桌長、一位記錄；主持人用這個畫面投影計時與彙整。</p></div>
+   <button class="btn" data-go="1">開始分桌討論 →</button><button class="btn ghost" id="cplay">先去玩第二季</button>`;
+  if(c.tab===1)body=`<div class="ctimer"><div><small>${CAFE_R[c.round]}</small><b id="cclock">${mmss(c.left)}</b></div>
+    <div class="cbtns"><button class="btn" id="cstart">開始計時</button><button class="btn ghost" id="creset">重新計時</button>
+    <label>每輪時間 <select id="cmin">${[10,15,20,25].map(m=>`<option value="${m}" ${c.min===m?'selected':''}>${m} 分鐘</option>`).join('')}</select></label></div></div>
+   <div class="ctabs r">${CAFE_R.map((r,i)=>`<button class="${c.round===i?'on':''}" data-r="${i}">第 ${i+1} 輪</button>`).join('')}</div>
+   <p class="note" style="text-align:left">${c.round===0?'各桌先就座，選出桌長與記錄。':'換桌：桌長留在原桌，其他人換到別桌；桌長先用 2 分鐘說明上一輪的重點。'}</p>
+   <div class="cgrid">${CAFE_T.map((t,i)=>`<div class="tq"><h4>${t.name}</h4><p class="note" style="text-align:left;margin:0 0 6px">策略方向：${esc(c.t[i].s)}</p><p style="font-size:19px;margin:0">${c.round===0?t.q[0]:c.round===1?'<b>① 針對這個主題，我的單位可以改變什麼？</b><br><b>② 希望其他單位改變什麼？請寫出是哪個單位、希望怎麼配合。</b><br><span class="note">參考：'+t.q[1]+'</span>':'綜合前兩輪，這一桌的策略是什麼？用什麼指標衡量？由哪個單位負責？什麼時候完成、多久檢討一次？<br><span class="note">'+t.m+'</span>'}</p></div>`).join('')}</div>
+   <button class="btn" id="cnext">${c.round<2?`進入第 ${c.round+2} 輪（換桌）→`:'討論結束，彙整 OGSM →'}</button>`;
+  if(c.tab===2)body=`<h2>OGSM 彙整表</h2><p class="note" style="text-align:left">各桌桌長報告後，直接在這裡修改；內容會自動保存在這台裝置。預先填的文字是示範，請依討論結果修改。</p>
+   <div class="field"><label for="cO">O 最終目的</label><textarea id="cO" rows="2">${esc(c.O)}</textarea></div>
+   <div class="field"><label for="cG">G 具體目標</label><textarea id="cG" rows="5">${esc(c.G)}</textarea></div>
+   ${CAFE_T.map((t,i)=>`<div class="tq"><h4>${t.name}</h4>
+    <div class="field"><label for="cn${i}">我的單位可以改變什麼</label><textarea id="cn${i}" rows="2" placeholder="例：護理部先在兩個病房試辦夜班專責">${esc(c.t[i].mine||'')}</textarea></div>
+    <div class="field"><label for="co${i}">希望其他單位改變什麼</label><textarea id="co${i}" rows="2" placeholder="例：希望通資組整合重複的護理紀錄欄位；希望人資行政組簡化新進人員報到流程">${esc(c.t[i].oth||'')}</textarea></div>
+    <div class="field"><label for="cs${i}">S${i+1} 策略</label><textarea id="cs${i}" rows="2">${esc(c.t[i].s)}</textarea></div>
+    <div class="field"><label for="cm${i}">M${i+1} 衡量指標</label><textarea id="cm${i}" rows="2" placeholder="${t.m}">${esc(c.t[i].m)}</textarea></div>
+    <div class="field"><label for="ca${i}">行動計畫／負責單位／期程</label><textarea id="ca${i}" rows="3" placeholder="例：115 年第 1 季完成夜班專責試辦，護理部負責，每月於院務會議檢討">${esc(c.t[i].a)}</textarea></div></div>`).join('')}
+   <button class="btn" id="ccopy">複製 OGSM 結果</button><p class="note" style="text-align:left">複製後可貼到 LINE、Word 或簡報；這個畫面不會把內容傳到任何地方。</p>`;
+  show(`<div class="panel cafe">${tabs}${body}<button class="back" id="cback">← 回選單</button></div>`);
+  const root=$(cur);root.querySelectorAll('.ctabs:not(.r) button').forEach(b=>b.onclick=()=>{c.tab=+b.dataset.t;cafeSave();cafeScreen()});
+  Q('cback').onclick=()=>{clearInterval(cafeTick);verScreen()};
+  const go=root.querySelector('[data-go]');if(go)go.onclick=()=>{c.tab=1;cafeScreen()};
+  const pl=Q('cplay');if(pl)pl.onclick=()=>{$('tl').style.display='';setSeason(2);S.mode='pro';S.sex='m';testScreen('pre')};
+  if(c.tab===1){
+    const clock=Q('cclock'),st=Q('cstart');
+    st.onclick=()=>{if(cafeTick){clearInterval(cafeTick);cafeTick=null;st.textContent='繼續計時';return}
+      st.textContent='暫停';cafeTick=setInterval(()=>{if(c.left>0){c.left--;clock.textContent=mmss(c.left);clock.classList.toggle('end',c.left<=60)}if(c.left===0){clearInterval(cafeTick);cafeTick=null;st.textContent='時間到';}},1000)};
+    Q('creset').onclick=()=>{c.left=c.min*60;cafeScreen()};
+    Q('cmin').onchange=e=>{c.min=+e.target.value;c.left=c.min*60;cafeSave();cafeScreen()};
+    root.querySelectorAll('.ctabs.r button').forEach(b=>b.onclick=()=>{c.round=+b.dataset.r;c.left=c.min*60;cafeSave();cafeScreen()});
+    Q('cnext').onclick=()=>{if(c.round<2){c.round++;c.left=c.min*60}else c.tab=2;cafeSave();cafeScreen()};
+  }
+  if(c.tab===2){
+    const bind=(id,set)=>{const e=Q(id);e.oninput=()=>{set(e.value);cafeSave()}};
+    bind('cO',v=>c.O=v);bind('cG',v=>c.G=v);CAFE_T.forEach((t,i)=>{bind('cn'+i,v=>c.t[i].mine=v);bind('co'+i,v=>c.t[i].oth=v);bind('cs'+i,v=>c.t[i].s=v);bind('cm'+i,v=>c.t[i].m=v);bind('ca'+i,v=>c.t[i].a=v)});
+    Q('ccopy').onclick=async()=>{try{await navigator.clipboard.writeText(cafeText());Q('ccopy').textContent='已複製'}catch(e){Q('ccopy').textContent='無法自動複製，請手動選取各欄文字'}};
+  }
 }
 
 // ---------- 前測／後測 ----------
@@ -759,7 +839,7 @@ function start(data){
   $('bgart').innerHTML=bgSVG();
   if(data&&data.S){S=data.S;setSeason(S.season||1);}
   const p=S.phase;
-  if(S.season===2&&!S.g&&p!=='pre')verScreen();else if(p==='brief'||p==='setup')briefScreen();else if(p==='day')dayScreen();else if(p==='fb'){S.phase='day';dayScreen()}else if(p==='night')(S.season===2?s2Week():nightScreen());else if(p==='end')endScreen();else if(p==='pre'||p==='post')testScreen(p);else verScreen();
+  if(S.season===2&&!S.g&&p!=='pre')verScreen();else if(p==='brief'||p==='setup')briefScreen();else if(p==='day')dayScreen();else if(p==='fb'){S.phase='day';dayScreen()}else if(p==='night')(S.season===2?s2Week():nightScreen());else if(p==='end')endScreen();else if(p==='pre'||p==='post')testScreen(p);else if(p==='cafe')cafeScreen();else verScreen();
 }
 window.claude?.hot?.snapshot?.(()=>({S}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
