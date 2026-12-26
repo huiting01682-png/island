@@ -5,31 +5,31 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>經營島 · 小島走走版</title>
 <meta name="description" content="經營島小島走走版：走八站，看懂醫院經營">
-<meta name="theme-color" content="#0B1118">
+<meta name="theme-color" content="#3C84C0">
 <style>
-:root{--bg:#0B1118;--surface:#16232F;--surface-2:#1C2D3B;--ink:#EAF2F6;--text:#E6EDF2;--muted:#9FB0C0;--line:#2A3B4A;--primary:#7DD3C0;--ok:#7DD3C0;--ok-soft:rgba(125,211,192,.16);--alert:#F26B5E;--alert-soft:rgba(242,107,94,.16);--warn:#F5C451;--warn-soft:rgba(245,196,81,.16);--teal:#7DD3C0;--sky1:#16232F;--sky2:#0B1118;
- --font:"PingFang TC","Microsoft JhengHei","Noto Sans TC","Heiti TC",system-ui,sans-serif}
+:root{--bg:#F4F8FB;--surface:#FFFFFF;--surface-2:#E8F0F6;--ink:#1F4E79;--text:#1F2D3A;--muted:#566675;--line:#D5E2EC;--primary:#3C84C0;--ok:#2FA36B;--ok-soft:#E3F5EA;--alert:#D9534A;--alert-soft:#FDECEA;--warn:#C98A00;--warn-soft:#FFF4D6;--teal:#60C0CC;--sky1:#60C0CC;--sky2:#3C84C0;
+ --font:"Microsoft JhengHei","PingFang TC","Noto Sans TC","Heiti TC",system-ui,sans-serif}
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}
-body{background:#0B1622;color:var(--text);font-family:var(--font);font-size:20px;line-height:1.6}
+body{background:#CDEBFA;color:var(--text);font-family:var(--font);font-size:20px;line-height:1.6}
 button,input{font:inherit;color:inherit}
 #world{position:fixed;inset:0;display:block;width:100vw;height:100vh;touch-action:none}
 #labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 .lb{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;font-weight:800;pointer-events:none}
-.lb.bld{background:rgba(11,17,24,.9);color:#E6EDF2;border:1px solid rgba(125,211,192,.5);border-radius:12px;padding:2px 10px;font-size:16px;box-shadow:0 2px 6px rgba(0,0,0,.18)}
-.lb.bld i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#7DD3C0;color:#0B1118;font-size:13px;margin-right:6px;vertical-align:1px}
-.lb.bld.now{background:#F5C451;color:#3A2A00;border-color:#F5C451}.lb.bld.now i{background:#4A2A00}
-.lb.bld.done{background:rgba(22,35,47,.92);color:#7DD3C0}.lb.bld.done i{background:#7DD3C0}
+.lb.bld{background:rgba(255,255,255,.94);color:#1F4E79;border-radius:12px;padding:2px 10px;font-size:16px;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.lb.bld i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#1F4E79;color:#fff;font-size:13px;margin-right:6px;vertical-align:1px}
+.lb.bld.now{background:#F0C03C;color:#4A2A00}.lb.bld.now i{background:#4A2A00}
+.lb.bld.done{background:#DDF5EC;color:#2FA36B}.lb.bld.done i{background:#14866D}
 .lb.nm{color:#fff;font-size:14px;text-shadow:0 1px 3px rgba(0,0,0,.85)}
-.lb.bang{width:38px;height:38px;border-radius:50%;background:#F5C451;color:#3A2A00;font-size:24px;display:grid;place-items:center;border:3px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.3);animation:bob 1s ease-in-out infinite}
+.lb.bang{width:38px;height:38px;border-radius:50%;background:#F0C03C;color:#5A3300;font-size:24px;display:grid;place-items:center;border:3px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.3);animation:bob 1s ease-in-out infinite}
 .lb.say{background:#fff;color:#2B2F3A;border-radius:14px;padding:6px 12px;font-size:16px;font-weight:700;max-width:230px;white-space:normal;box-shadow:0 3px 10px rgba(0,0,0,.25);animation:popin .25s ease-out}
 .lb.say::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:#fff}
 @keyframes bob{50%{transform:translate(-50%,-115%)}}@keyframes popin{from{opacity:0;transform:translate(-50%,-80%) scale(.8)}}
-#arrow{position:fixed;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:#F5C451;border:3px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.3);display:none;place-items:center;pointer-events:none;z-index:4}
-#arrow i{display:block;width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-bottom:18px solid #3A2A00}
+#arrow{position:fixed;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:#F0C03C;border:3px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.3);display:none;place-items:center;pointer-events:none;z-index:4}
+#arrow i{display:block;width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-bottom:18px solid #5A3300}
 #arrow b{position:absolute;top:56px;left:50%;transform:translateX(-50%);white-space:nowrap;background:rgba(18,58,115,.9);color:#fff;font-size:15px;border-radius:10px;padding:1px 8px}
-.hud{position:fixed;left:0;right:0;top:0;z-index:5;background:linear-gradient(180deg,var(--sky1),var(--sky2));color:#fff;padding:calc(env(safe-area-inset-top) + 8px) 14px 10px;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+.hud{position:fixed;left:0;right:0;top:0;z-index:5;background:linear-gradient(180deg,var(--sky1),var(--sky2));color:#fff;padding:calc(env(safe-area-inset-top) + 8px) 14px 10px;box-shadow:0 4px 16px rgba(18,58,115,.25)}
 .hrow{display:flex;align-items:center;gap:8px;max-width:720px;margin:0 auto}
-.pill{background:#fff;color:#8FB8F0;font-weight:800;border-radius:999px;padding:3px 12px;font-size:17px;white-space:nowrap}
+.pill{background:#fff;color:#3C84C0;font-weight:800;border-radius:999px;padding:3px 12px;font-size:17px;white-space:nowrap}
 .when{font-weight:800;font-size:17px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .score{background:#FFE6A8;color:#7A4A00;border-radius:999px;padding:1px 10px;font-size:16px;font-weight:800;white-space:nowrap}
 .bars{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:720px;margin:8px auto 0}
@@ -41,10 +41,10 @@ button,input{font:inherit;color:inherit}
 .fx{position:absolute;right:0;top:-6px;font-size:16px;font-weight:900;background:#fff;border-radius:10px;padding:0 8px;animation:fx 1.8s forwards;pointer-events:none}
 .fx.up{color:var(--ok)}.fx.dn{color:var(--alert)}
 @keyframes fx{0%{opacity:0;transform:translateY(6px)}15%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
-.task{max-width:720px;margin:8px auto 0;display:flex;align-items:center;gap:8px;background:rgba(11,17,24,.85);color:#E6EDF2;border:1px solid rgba(125,211,192,.45);border-radius:14px;padding:6px 12px;font-size:17px;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.task{max-width:720px;margin:8px auto 0;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.96);color:#1F4E79;border-radius:14px;padding:6px 12px;font-size:17px;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .task span{flex:1;min-width:0}
 #hint{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(18,58,115,.88);color:#fff;border-radius:999px;padding:6px 16px;font-size:16px;z-index:3;pointer-events:none;transition:opacity .6s;white-space:nowrap}
-#act{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4;min-height:60px;padding:0 28px;border-radius:999px;border:4px solid #fff;background:#FF9F1C;color:#fff;font-size:21px;font-weight:900;box-shadow:0 5px 0 #C46F00,0 10px 24px rgba(0,0,0,.25);display:none;cursor:pointer;white-space:nowrap;animation:pulse 1.2s ease-in-out infinite}
+#act{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4;min-height:60px;padding:0 28px;border-radius:999px;border:4px solid #fff;background:#F0C03C;color:#fff;font-size:21px;font-weight:900;box-shadow:0 5px 0 #C99A1E,0 10px 24px rgba(0,0,0,.25);display:none;cursor:pointer;white-space:nowrap;animation:pulse 1.2s ease-in-out infinite}
 @keyframes pulse{50%{transform:translateX(-50%) scale(1.05)}}
 #dim{position:fixed;inset:0;background:rgba(10,20,40,.35);z-index:6;opacity:0;pointer-events:none;transition:opacity .4s}
 #dim.on{opacity:1;pointer-events:auto}
@@ -56,11 +56,11 @@ main{max-width:720px;margin:0 auto;padding:16px 16px calc(34px + env(safe-area-i
 h1{font-size:40px;line-height:1.2;color:var(--ink);margin:8px 0 2px;text-align:center;font-weight:900}
 h2{font-size:28px;line-height:1.3;color:var(--ink);margin:6px 0;font-weight:900}
 h3{font-size:22px;color:var(--ink);margin:4px 0;font-weight:900}
-.sub{color:#F5C451;font-weight:900;text-align:center;font-size:20px;margin:0}
-.card{background:var(--surface);border-radius:20px;padding:14px 16px;margin-top:12px;box-shadow:0 2px 0 rgba(0,0,0,.35),0 10px 24px -8px rgba(0,0,0,.35)}
+.sub{color:#3C84C0;font-weight:900;text-align:center;font-size:20px;margin:0}
+.card{background:var(--surface);border-radius:20px;padding:14px 16px;margin-top:12px;box-shadow:0 2px 0 rgba(18,58,115,.06),0 10px 24px -8px rgba(18,58,115,.22)}
 .muted{color:var(--muted);font-size:17px}
 .note{color:var(--muted);font-size:16px;text-align:center;margin:12px 0 0}
-.hero{border-radius:22px;overflow:hidden;background:radial-gradient(circle at 50% 120%,#2F8F7A 0,#16232F 55%,#0B1118 100%);border:1px solid #2A3B4A;height:150px;display:grid;place-items:center;color:#fff;font-size:64px;box-shadow:0 10px 24px -8px rgba(0,0,0,.35)}
+.hero{border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#60C0CC,#3C84C0);height:150px;display:grid;place-items:center;color:#fff;font-size:64px;box-shadow:0 10px 24px -8px rgba(18,58,115,.35)}
 .vcard{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:2px solid var(--line);background:var(--surface);border-radius:20px;padding:14px;margin-top:12px;cursor:pointer;box-shadow:0 3px 0 var(--line)}
 .vcard:active{transform:translateY(2px);box-shadow:none}
 .vcard .av{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:34px}
@@ -69,18 +69,18 @@ h3{font-size:22px;color:var(--ink);margin:4px 0;font-weight:900}
 .row{display:grid;grid-template-columns:5.5em 1fr;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:18px}
 .row:last-child{border:0}.row b{color:var(--ink)}.row small{display:block;color:var(--muted);font-size:15px}
 .rules div{padding:6px 0;font-size:18px}.rules b{color:var(--teal)}
-.big{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:60px;margin-top:16px;border-radius:999px;border:0;background:var(--primary);color:#0B1118;font-size:21px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #4FA795;text-decoration:none}
+.big{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:60px;margin-top:16px;border-radius:999px;border:0;background:var(--primary);color:#fff;font-size:21px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #2A6496;text-decoration:none}
 .big.ghost{background:var(--surface);color:var(--primary);border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}
-.big.orange{background:#F5C451;color:#0B1118;box-shadow:0 4px 0 #B8902E}
+.big.orange{background:#F0C03C;color:#3A2A00;box-shadow:0 4px 0 #C99A1E}
 .wk{text-align:center;padding-top:6px}
 .wk .n{font-size:52px;font-weight:900;color:var(--primary);line-height:1.1}
 .wk .st{font-size:24px;font-weight:900;color:var(--ink)}
 .wk .en{font-size:16px;color:var(--muted)}
 .dots{display:flex;justify-content:center;gap:8px;margin:12px 0 4px}
-.dots span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:16px;font-weight:900;background:var(--surface-2);color:#9FB0C0}
-.dots span.ok{background:var(--ok-soft);color:var(--ok)}.dots span.on{background:var(--primary);color:#0B1118}
+.dots span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:16px;font-weight:900;background:var(--surface-2);color:#8496A5}
+.dots span.ok{background:var(--ok-soft);color:var(--ok)}.dots span.on{background:var(--primary);color:#fff}
 .who{display:flex;gap:12px;align-items:flex-start}
-.face{flex:none;width:56px;height:56px;border-radius:50%;background:#123A73;color:#fff;display:grid;place-items:center;font-weight:900;font-size:18px}
+.face{flex:none;width:56px;height:56px;border-radius:50%;background:#1F4E79;color:#fff;display:grid;place-items:center;font-weight:900;font-size:18px}
 .who small{display:block;color:var(--muted);font-size:15px}
 .q{font-size:20px;font-weight:700;color:var(--text)}
 .event{margin-top:10px;background:var(--warn-soft);border-left:5px solid var(--warn);border-radius:12px;padding:8px 12px;font-size:18px}
@@ -104,7 +104,7 @@ h3{font-size:22px;color:var(--ink);margin:4px 0;font-weight:900}
 .recap div{background:var(--surface);border-radius:12px;padding:6px 10px;font-size:16px}
 .recap .ok{color:var(--ok)}.recap .no{color:var(--alert)}
 .field label{display:block;font-size:16px;font-weight:800;color:var(--ink)}
-.field input{width:100%;border:2px solid var(--line);border-radius:12px;padding:8px 12px;font-size:19px;background:#0B1118;color:#E6EDF2;margin-top:2px}
+.field input{width:100%;border:2px solid var(--line);border-radius:12px;padding:8px 12px;font-size:19px;background:#fff;margin-top:2px}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 code{display:block;font-size:15px;background:var(--surface-2);border-radius:10px;padding:8px 10px;margin-top:10px;word-break:break-all}
 #fallback{display:none;position:fixed;inset:0;background:var(--bg);z-index:9;padding:40px 24px;text-align:center;font-size:20px}
@@ -117,7 +117,7 @@ code{display:block;font-size:15px;background:var(--surface-2);border-radius:10px
 <div id="arrow"><i></i><b></b></div>
 <header class="hud" id="hud" hidden>
  <div class="hrow"><span class="pill" id="wkp"></span><span class="when" id="wkt"></span><span class="score" id="sc"></span></div>
- <div class="bars" id="bars"></div>
+ <div class="bars" id="bars" hidden></div>
  <div class="task" id="task"><span id="taskTxt"></span></div>
 </header>
 <div id="hint">點地面走路；走到發光的人旁邊就能對話</div>
@@ -129,54 +129,12 @@ code{display:block;font-size:15px;background:var(--surface-2);border-radius:10px
 <script>
 "use strict";
 const DAYS = [
- {n:1,place:'院長室',time:'08:30',step:'本院 OGSM 計畫',en:'先看方向：目的、目標、策略、量測指標',who:'院長',
-  ask:'我的單位每天在做的事，對應到 OGSM 的哪一項策略？',
-  say:'新的一年要訂本院的 OGSM 計畫。第一步，你建議從哪裡開始？',
-  opts:[{t:'先把指標列出來，數字愈多愈好。',d:[-4,-4,2],r:'指標沒有對應的目的與策略，各單位只會各做各的。',ok:false},
-   {t:'先講清楚最終目的，再訂目標、策略，最後才是量測指標。',d:[14,6,4],r:'OGSM 的順序是 O 最終目的 → G 具體目標 → S 策略 → M 量測指標。方向一致，指標才有意義。',ok:true},
-   {t:'拿別家醫院的版本直接套用，比較快。',d:[-6,-2,-2],r:'別家醫院的處境與本院不同，套用的計畫沒有人覺得是自己的。',ok:false}]},
- {n:2,place:'策略工作坊',time:'10:00',step:'經營關鍵詞',en:'短期看淨效益，中期看機制，長期看價值觀',who:'醫療部主任',
-  ask:'13 個經營關鍵詞裡，我的單位現在最缺哪一個？',
-  say:'有人說：經營就是把淨效益做出來，其他都是次要的。你怎麼回應？',
-  opts:[{t:'沒錯，數字好看最重要。',d:[-3,-8,3],r:'只看結果，容易用加班與壓力換數字，人留不住。',ok:false},
-   {t:'淨效益是結果；要靠經營、人才、激勵、分配這些機制來支撐。',d:[10,10,6],r:'穩住基本盤有五個詞：淨效益是結果，經營、人才、激勵、分配是保障。再加上過程管理（績效、預算、管控、資源、價值）與長期經營（人性、共好、利他）。',ok:true},
-   {t:'醫院是照顧病人的地方，不必談經營。',d:[-6,0,-6],r:'沒有穩定的經營，照顧病人的資源也撐不久。',ok:false}]},
- {n:3,place:'試辦病房',time:'13:30',step:'改流程：病床周轉',en:'要改的是流程，不是努力程度',who:'病房護理長',
-  ask:'我的單位哪一個重複的步驟，可以先刪掉？',
-  say:'病人出院到下一位能入住，要等 6 小時。同仁已經很累了，要怎麼改？',
-  opts:[{t:'請大家動作再快一點。',d:[-4,-12,2],r:'問題在流程，不在同仁不夠努力；再施壓只會更累。',ok:false},
-   {t:'找出重複登錄與責任不清的步驟，先在兩個病房試辦。',d:[10,10,12],r:'先排除制度上的障礙，用小範圍試辦做出短期成果，再逐步擴大。這是 Kotter 變革八步驟的做法。',ok:true},
-   {t:'等新系統上線再一起改。',d:[-6,-3,-6],r:'等待讓迫切感消失，問題也不會自己解決。',ok:false}]},
- {n:4,place:'護理站',time:'15:00',step:'留才開床：三班護病比',en:'病床在，人不夠，就開不了',who:'護理部主任',
-  ask:'同仁願意留下來，最需要本院改變的是什麼？',
-  say:'病床空著，但護理人力不夠開。占床率要提高，你會先做哪一件事？',
-  opts:[{t:'先開床收病人，人力之後再補。',d:[-4,-14,4],r:'人力沒到位就多收病人，三班護病比會超過標準，同仁更留不住。',ok:false},
-   {t:'先留住人、補足人力，三班護病比都符合，再逐步開床。',d:[10,14,8],r:'區域醫院的三班護病比 117 年 1 月 1 日起依法實施。留才在前，開床在後。',ok:true},
-   {t:'維持現狀，不開床最安全。',d:[-6,-2,-8],r:'病床長期空著，社區民眾需要住院時也收不進來。',ok:false}]},
- {n:5,place:'通資組',time:'09:00',step:'各病房占床與周轉',en:'下鑽看原因，不是看排名',who:'通資組組長',
-  ask:'我的病房占床率與周轉率，背後的原因是什麼？',
-  say:'報表出來了：有的病房占床近滿、周轉偏低；有的周轉很快，卻有空床。這張報表要怎麼用？',
-  opts:[{t:'排出名次公布，請後面的病房檢討。',d:[-10,-10,2],r:'排名只會讓單位防衛。各病房收治的病人不同，數字要一起看原因。',ok:false},
-   {t:'分病房下鑽看原因：住院天數、午後出院、空床，各自找對策。',d:[12,6,12],r:'占床近滿、周轉低的病房，先看住院天數與出院流程；周轉快卻有空床的病房，空床開放跨單位收治，並列入討論事項追蹤。',ok:true},
-   {t:'數字差不多，不用特別看。',d:[-4,0,-8],r:'不看數字，就不知道改善空間在哪裡。',ok:false}]},
- {n:6,place:'急診室',time:'22:00',step:'ICU 滿床怎麼控床',en:'控床看全院，重症優先',who:'急診值班醫師',
-  ask:'待床多久要往上通報？本院有共識嗎？',
-  say:'加護病房滿床，急診還有重症病人在等病床。現在怎麼辦？',
-  opts:[{t:'各病房先保留自己科的病床。',d:[-10,-4,-8],r:'空床在，重症病人卻上不去。',ok:false},
-   {t:'全院統一調度：加護病房可轉出的病人先下轉，一般病房空床跨單位收治。',d:[14,6,12],r:'控床四件事：全院一張床位表、加護病房能轉出就轉出、病房提早空出病床、急診待床依病情分級處理。',ok:true},
-   {t:'請急診病人繼續等，有床再通知。',d:[-6,-8,-6],r:'待床愈久，風險愈高；等待不是控床。',ok:false}]},
- {n:7,place:'社區關懷據點',time:'10:30',step:'病人為什麼選我們',en:'優化健檢、長者照護、關懷社區、醫師精進學養',who:'家醫科醫師',
-  ask:'社區民眾提到本院，第一個想到的是什麼？',
-  say:'附近的大醫院整修完就要恢復營運。病人為什麼還要選我們？',
-  opts:[{t:'降價、多打廣告，把病人搶回來。',d:[-6,-4,-4],r:'價格與廣告留不住病人，也要留意醫療廣告的法規。',ok:false},
-   {t:'做好高階健檢、長者照護、關懷社區，主治醫師持續精進學養。',d:[12,8,12],r:'病人選醫院，看的是醫師、照顧與信任。本院的角色是松山社區民眾就近就醫的第一站。',ok:true},
-   {t:'等對方開了，看情況再說。',d:[-8,-4,-8],r:'等病人流失才因應，要花更多力氣才找得回來。',ok:false}]},
- {n:8,place:'員工休憩室',time:'02:00',step:'友善職場',en:'同仁被照顧好，才有力氣照顧病人',who:'夜班護理師',
-  ask:'我的單位最近誰最需要被關心？',
-  say:'夜班同仁說：值班沒有地方好好休息，壓力大也不知道可以找誰說。你會怎麼做？',
-  opts:[{t:'請大家互相體諒，再撐一下。',d:[-4,-14,-2],r:'只靠體諒，問題還在，人會慢慢離開。',ok:false},
-   {t:'改善休憩空間，並建立員工關懷、心靈輔導與宗教關懷的管道。',d:[8,16,6],r:'友善職場四件事：員工關懷、心靈輔導、宗教關懷、員工休憩室。把人留下來，病床才開得起來。',ok:true},
-   {t:'發一次獎金，大家就會滿意。',d:[-2,2,-2],r:'一次性的獎勵有幫助，但休息與支持的需要還在。',ok:false}]},
+ {n:1,go:'ogsm',place:'院長室',step:'本院 OGSM 計畫',en:'先看方向',who:'院長',mins:'約 3 分鐘',say:'先看本院要往哪裡走：最終目的、具體目標、策略與量測指標。'},
+ {n:2,go:'key',place:'策略工作坊',step:'經營關鍵詞',en:'對齊共同語言',who:'醫療部主任',mins:'約 5 分鐘',say:'13 個經營關鍵詞、三個層次，再用 7 題情境配對確認大家講的是同一件事。'},
+ {n:3,go:'s1',place:'試辦病房',step:'第一季　改流程',en:'病床周轉',who:'病房護理長',mins:'約 15 分鐘',say:'用 8 週把病床周轉從 6 小時降到 3.5 小時。要改的是流程，不是努力程度。'},
+ {n:4,go:'s2',place:'護理站',step:'第二季　留才開床',en:'占床率與三班護病比',who:'護理部主任',mins:'約 15 分鐘',say:'病床在，人不夠，就開不了。用 8 週留住人、開出病床，同時顧到社區與友善職場。'},
+ {n:5,go:'data',place:'通資組',step:'數據判讀',en:'占床、周轉與控床',who:'通資組組長',mins:'約 8 分鐘',say:'用 10 題看懂各病房的占床與周轉，以及加護病房滿床時怎麼控床。'},
+ {n:6,go:'cafe',place:'主管會議室',step:'主管共識營',en:'咖啡桌討論，寫回 OGSM',who:'副院長',mins:'約 60 分鐘',say:'分桌討論「我的單位可以改變什麼、希望其他單位改變什麼」，彙整成一頁 OGSM。'},
 ];
 const FORM={
   base:'https://docs.google.com/forms/d/e/1FAIpQLSdbt2o5Rk6cAC1iU3BVucvUOB7SMvGuM8j8GolfjaSsRjYIsg/viewform',
@@ -197,8 +155,8 @@ let INPUT=false;
 /* ---------- HUD ---------- */
 function bars(){$('#bars').innerHTML=S.v.map((n,i)=>`<div class="bar ${'abc'[i]}" id="bar${i}">${LAB[i]}<b>${n}</b><div class="tr"><i style="width:${n}%"></i></div></div>`).join('')}
 function fx(dd){dd.forEach((x,i)=>{if(!x)return;const e=document.createElement('span');e.className='fx '+(x>0?'up':'dn');e.textContent=(x>0?'+':'')+x;$('#bar'+i).append(e);setTimeout(()=>e.remove(),1900)})}
-function hud(){const d=getD(S.day);$('#hud').hidden=false;$('#wkp').textContent=`第 ${d.n} 站`;$('#wkt').textContent=d.step;$('#sc').textContent=`🏅 ${S.pts}`;bars();
- $('#taskTxt').textContent=S.phase==='walk'?`📍 下一步：到「${d.place}」找${d.who}`:`📍 第 ${d.n} 站：${d.place}`}
+function hud(){const d=getD(S.day);$('#hud').hidden=false;$('#wkp').textContent=`第 ${d.n} 關`;$('#wkt').textContent=d.step;$('#sc').textContent='';
+ $('#taskTxt').textContent=S.phase==='walk'?`📍 下一步：到「${d.place}」找${d.who}`:`📍 第 ${d.n} 關：${d.place}`}
 
 /* ---------- 底部面板 ---------- */
 function openSheet(html,full){$('#stage').innerHTML=html;const sh=$('#sheet');sh.classList.toggle('full',!!full);sh.classList.add('open');$('#dim').classList.add('on');sh.scrollTop=0;INPUT=false;$('#act').style.display='none'}
@@ -207,14 +165,15 @@ const avIcon=m=>m==='lite'?'🧑‍⚕️':'👨‍⚕️';
 
 function titleScreen(){S.phase='title';$('#hud').hidden=true;
  openSheet(`<div class="hero">🏝️</div>
- <h1>經營島</h1><p class="sub">小島走走版 · 走八站，看懂醫院經營</p>
- <div class="card"><p style="margin:0">在小島上走八站：先到院長室看本院 OGSM 計畫，再認識經營關鍵詞，接著改流程、留才開床、看病房數字、學控床，最後走進社區、照顧同仁。</p><p class="muted" style="margin:6px 0 0">每個選擇都會影響三件事：<b style="color:#F5C451">共識</b>、<b style="color:#F26B5E">士氣</b>、<b style="color:#7DD3C0">績效</b>。</p></div>
- <button class="vcard" id="vLite"><div class="av" style="background:rgba(125,211,192,.16)">🧑‍⚕️</div><div><span class="tag" style="background:rgba(125,211,192,.16);color:#7DD3C0">全院同仁</span><h3>同仁</h3><p>八站、每站一題三選一。</p></div></button>
- <button class="vcard" id="vPro"><div class="av" style="background:rgba(143,184,240,.18)">👨‍⚕️</div><div><span class="tag" style="background:rgba(143,184,240,.18);color:#8FB8F0">各級主管</span><h3>主管</h3><p>同樣八站；起始分數較低，有差距的選擇扣分 ×1.5。</p></div></button>
+ <h1>經營島</h1><p class="sub">小島地圖 · 用走的進入各關</p>
+ <div class="card"><p style="margin:0">小島上有六棟建築，各是經營島的一關。走到建築前找到負責人，就能進入那一關；也可以先逛完一圈再決定。</p></div>
+ <button class="vcard" id="vLite"><div class="av" style="background:#E3F5EA">🧑‍⚕️</div><div><span class="tag" style="background:#E3F5EA;color:#2FA36B">全院同仁</span><h3>同仁</h3><p>第一線視角</p></div></button>
+ <button class="vcard" id="vPro"><div class="av" style="background:#E3EEFF">👨‍⚕️</div><div><span class="tag" style="background:#E3EEFF;color:#3C84C0">各級主管</span><h3>主管</h3><p>決策視角</p></div></button>
  <a class="big ghost" href="index.html">← 回經營島首頁</a>
  <p class="note">情境與數值皆為示範設定，用於討論；非實際院務資料。</p>`,true);
  $('#vLite').onclick=()=>pickMode('lite');$('#vPro').onclick=()=>pickMode('pro');}
-function pickMode(m){S.mode=m;S.v=[...MODES[m].start];S.day=0;S.pts=0;S.picks=[];dressPlayer();briefScreen()}
+function pickMode(m){S.mode=m;S.day=0;dressPlayer();weekCard()}
+const goURL=d=>`index.html?go=${d.go}&mode=${S.mode}`;
 function briefScreen(){S.phase='brief';
  openSheet(`<h2 style="text-align:center">出發前：本院現況</h2><p class="note" style="margin-top:0">數值為示範設定</p>
  <div class="card">
@@ -224,7 +183,7 @@ function briefScreen(){S.phase='brief';
   <div class="row"><b>控床</b><div>加護病房滿床、急診待床<small>需要全院統一調度</small></div></div>
   <div class="row"><b>社區</b><div>鄰近大醫院即將恢復營運<small>病人為什麼選我們</small></div></div></div>
  <div class="card rules"><h3>怎麼玩</h3>
-  <div><b>走路</b>　點地面就會走過去；頭上有「！」的人就是這一站要找的人。</div>
+  <div><b>走路</b>　點地面就會走過去；頭上有「！」的人就是這一關的負責人。</div>
   <div><b>三條狀態</b>　共識、士氣、績效，0–100。</div>
   <div><b>每站一題</b>　三選一，選完看重點與咖啡桌討論題。</div>
   </div>
@@ -232,26 +191,17 @@ function briefScreen(){S.phase='brief';
  $('#go').onclick=weekCard;$('#back').onclick=titleScreen;}
 function dotsHTML(){return `<div class="dots">${DAYS.map((d,i)=>`<span class="${i<S.day?'ok':i===S.day?'on':''}">${i+1}</span>`).join('')}</div>`}
 function weekCard(){S.phase='card';const d=getD(S.day);placeNPC();hud();
- openSheet(`<div class="wk"><div class="n">第 ${d.n} 站</div><div class="st">${d.step}</div><div class="en">${d.en}</div>
- <p style="margin:10px 0 0;font-size:20px">📍 地點：<b>${d.place}</b>　🕘 ${d.time}</p><p style="margin:2px 0 0;font-size:20px">👤 要找：<b>${d.who}</b></p></div>${dotsHTML()}
- <button class="big orange" id="go">出發 ›</button>`);
+ openSheet(`<div class="wk"><div class="n">第 ${d.n} 關</div><div class="st">${d.step}</div><div class="en">${d.en}　${d.mins}</div>
+ <p style="margin:10px 0 0;font-size:20px">📍 地點：<b>${d.place}</b>　👤 要找：<b>${d.who}</b></p></div>${dotsHTML()}
+ <button class="big orange" id="go">走過去 ›</button><a class="big ghost" href="${goURL(d)}">不走了，直接進入這一關 →</a>`);
  $('#go').onclick=()=>{S.phase='walk';hud();closeSheet();showHint()};}
-function talkScreen(){S.phase='q';const d=getD(S.day);hud();
- openSheet(`<div class="who"><div class="face">${d.who.slice(0,2)}</div><div><small>${d.who} · ${d.place} · 第 ${d.n} 站</small><div class="q">${d.say}</div></div></div>
- 
- <div id="opts">${d.opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="k">${i+1}</span><span>${o.t}</span></button>`).join('')}</div><div id="after"></div>`);
- document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(+b.dataset.i));}
-function choose(i){const d=getD(S.day),o=d.opts[i],m=MODES[S.mode];
- const dd=o.d.map(x=>x<0?Math.round(x*m.neg):x);S.v=S.v.map((n,k)=>clamp(n+dd[k]));if(o.ok)S.pts++;S.picks.push(i);
- document.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(k===i)b.classList.add(o.ok?'good':'bad');else if(d.opts[k].ok)b.classList.add('good');else b.classList.add('dim')});
- hud();fx(dd);say(NPCID,o.ok?'好，就這麼做！':'嗯……再想想？');
- $('#after').innerHTML=`<div class="res ${o.ok?'ok':'no'}"><h3>${o.ok?'✔ 方向正確':'△ 還有更好的做法'}</h3>
-  <div class="delta">${dd.map((x,k)=>`<span class="${x>0?'up':x<0?'dn':'eq'}">${LAB[k]} ${x>0?'+':''}${x}</span>`).join('')}</div>${o.ok?'':o.r}</div>
-  <div class="tip"><b>重點</b><br>${d.opts.find(q=>q.ok).r}</div><div class="tip ask"><b>帶回咖啡桌</b><br>${d.ask}</div>
-  <button class="big" id="nx">${S.day<7?`前往第 ${S.day+2} 站 →`:'查看八站結果 →'}</button>`;
- markDone(S.day,o.ok);
- setTimeout(()=>$('#after').scrollIntoView({behavior:'smooth',block:'start'}),120);
- $('#nx').onclick=()=>{if(S.day<7){S.day++;weekCard()}else endScreen()};}
+function talkScreen(){S.phase='q';const d=getD(S.day),last=S.day>=DAYS.length-1;hud();markDone(S.day,true);
+ openSheet(`<div class="who"><div class="face">${d.who.slice(0,2)}</div><div><small>${d.who} · ${d.place} · 第 ${d.n} 關</small><div class="q">${d.say}</div></div></div>
+ <div class="tip"><b>${d.step}</b><br>${d.en}　${d.mins}</div>
+ <a class="big orange" href="${goURL(d)}">進入這一關 →</a>
+ <button class="big ghost" id="nx">${last?'回到第 1 關重新逛':'先逛下一關 ›'}</button><a class="big ghost" href="index.html">← 回經營島首頁</a>`);
+ $('#nx').onclick=()=>{if(last){resetLabels();S.day=0}else S.day++;weekCard()};}
+function choose(){}
 function advice(){const k=S.v.indexOf(Math.min(...S.v));const A=[['共識','回到第 1、2 站：先把本院 OGSM 的最終目的講清楚，用同一套經營關鍵詞溝通，再談指標。'],['士氣','回到第 4、8 站：先留住人。三班護病比、休憩空間、員工關懷與心靈輔導，比再要求一次努力更有用。'],['績效','回到第 3、5、6 站：改流程、下鑽看各病房原因、全院統一控床，讓病床開得出來也轉得起來。']];const a=A[k];return `<div class="tip" style="margin-top:12px"><b>下一步建議</b><br>目前最需要加強的是「${a[0]}」。${a[1]}</div>`}
 function resultCode(){return `${S.mode==='lite'?'同仁':'Pro'}｜${S.picks.map(p=>p+1).join('-')}｜共識${S.v[0]} 士氣${S.v[1]} 績效${S.v[2]}｜方向正確${S.pts}/8`}
 function formURL(grade,unit,name){if(!FORM.base)return'';const p=new URLSearchParams({usp:'pp_url'});const put=(k,v)=>{if(k&&v!==undefined)p.append(k,String(v))};
@@ -310,40 +260,40 @@ const LOOK={
  qa:{shirt:'#7AB648',pants:'#3E6A2A',hair:'#2B1B12',glasses:true},
  host:{shirt:'#FFFFFF',inner:'#C9A2E8',pants:'#3A4A5A',hair:'#2B1B12',steth:true}};
 // 8 個地點（後排 1–4、前排 5–8，門都朝南）
-const PLACE_STYLE=[['#2A4258','#F5C451','🎯'],['#2A4258','#7DD3C0','🔑'],['#2A4258','#7DD3C0','🛏️'],['#2A4258','#8FB8F0','🩺'],['#2A4258','#8FB8F0','📊'],['#2A4258','#F26B5E','🚑'],['#2A4258','#7DD3C0','🏘️'],['#2A4258','#F5C451','☕']];
-const POS=[[-15,-10],[-5,-10],[5,-10],[15,-10],[-15,4],[-5,4],[5,4],[15,4]];
+const PLACE_STYLE=[['#F7FAFC','#3C84C0','🎯'],['#F7FAFC','#60C0CC','🔑'],['#F7FAFC','#60C084','🛏️'],['#F7FAFC','#84C060','🩺'],['#F7FAFC','#3C84C0','📊'],['#F7FAFC','#F0C03C','☕']];
+const POS=[[-13,-10],[0,-10],[13,-10],[-13,4],[0,4],[13,4]];
 function build(){
  R.setPixelRatio(Math.min(2,window.devicePixelRatio||1));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
- scene=new THREE.Scene();scene.background=new THREE.Color('#0B1622');scene.fog=new THREE.Fog('#0B1622',40,85);
+ scene=new THREE.Scene();scene.background=new THREE.Color('#CDEBFA');scene.fog=new THREE.Fog('#CDEBFA',38,80);
  cam=new THREE.PerspectiveCamera(42,1,.1,200);
- scene.add(new THREE.HemisphereLight('#EEF3FF','#2F8F7A',.72));
- sun=new THREE.DirectionalLight('#FFF6E0',.5);sun.position.set(-12,24,14);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+ scene.add(new THREE.HemisphereLight('#ffffff','#5E8F4A',.62));
+ sun=new THREE.DirectionalLight('#fff4e0',.62);sun.position.set(-12,24,14);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
  const sc=sun.shadow.camera;sc.left=-26;sc.right=26;sc.top=26;sc.bottom=-26;sc.far=80;scene.add(sun);scene.add(sun.target);
  const fill=new THREE.DirectionalLight('#ffffff',.3);fill.position.set(6,10,24);scene.add(fill);
  // 海與島
- const sea=new THREE.Mesh(new THREE.PlaneGeometry(260,260),mat('#0E2A3A',{emissive:'#0B2230',emissiveIntensity:.3}));sea.rotation.x=-Math.PI/2;sea.position.y=-.35;scene.add(sea);
- const sand=new THREE.Mesh(new THREE.CylinderGeometry(1,1,.5,48),mat('#3C5568'));sand.scale.set(31,1,23);sand.position.y=-.2;sand.receiveShadow=true;scene.add(sand);
- const grass=new THREE.Mesh(new THREE.CylinderGeometry(1,1,.5,48),mat('#2BA587'));grass.scale.set(28.5,1,20.5);grass.position.y=-.14;grass.receiveShadow=true;grass.name='ground';scene.add(grass);
+ const sea=new THREE.Mesh(new THREE.PlaneGeometry(260,260),mat('#4FB3F0',{emissive:'#1a5a9a',emissiveIntensity:.12}));sea.rotation.x=-Math.PI/2;sea.position.y=-.35;scene.add(sea);
+ const sand=new THREE.Mesh(new THREE.CylinderGeometry(1,1,.5,48),mat('#F2DDAA'));sand.scale.set(31,1,23);sand.position.y=-.2;sand.receiveShadow=true;scene.add(sand);
+ const grass=new THREE.Mesh(new THREE.CylinderGeometry(1,1,.5,48),mat('#7CC47A'));grass.scale.set(28.5,1,20.5);grass.position.y=-.14;grass.receiveShadow=true;grass.name='ground';scene.add(grass);
  // 道路
- const road='#22404A';scene.add(box(44,.06,3,road,0,.13,-3.2));scene.add(box(44,.06,3,road,0,.13,10.6));
- [-10,0,10].forEach(x=>scene.add(box(2.6,.06,13.8,road,x,.12,3.7)));
- POS.forEach(([x,z])=>scene.add(box(1.6,.07,z<0?4.2:3.2,'#2A4A55',x,.14,z<0?-6.2:7.6)));
+ const road='#E8D6AE';scene.add(box(44,.06,3,road,0,.13,-3.2));scene.add(box(44,.06,3,road,0,.13,10.6));
+ [-6.5,6.5].forEach(x=>scene.add(box(2.6,.06,13.8,road,x,.12,3.7)));
+ POS.forEach(([x,z])=>scene.add(box(1.6,.07,z<0?4.2:3.2,'#F2E4C4',x,.14,z<0?-6.2:7.6)));
  // 中央廣場：島名牌與花圃
- const plaza=new THREE.Mesh(new THREE.CylinderGeometry(2.6,2.6,.12,32),mat('#35606A'));plaza.position.set(0,.15,-3.2);plaza.receiveShadow=true;scene.add(plaza);
+ const plaza=new THREE.Mesh(new THREE.CylinderGeometry(2.6,2.6,.12,32),mat('#F7E9C8'));plaza.position.set(0,.15,-3.2);plaza.receiveShadow=true;scene.add(plaza);
  const pole=box(.18,2.2,.18,'#8A6B3E',0,1.2,-3.2);scene.add(pole);const sign=box(2.6,.9,.15,'#123A73',0,2.3,-3.2);scene.add(sign);colliders.push({c:[0,-3.2],r:.5});
  const sa=new THREE.Object3D();sa.position.set(0,3.4,-3.2);scene.add(sa);label('🏝️ 經營島','bld',sa);
  // 建築
  POS.forEach(([x,z],i)=>{const [wall,trim,ic]=PLACE_STYLE[i],w=6.4,d=4.6,h=i===1?3.6:3,gr=new THREE.Group();
-  gr.add(box(w,h,d,wall,0,h/2,0));gr.add(box(w+.3,.35,d+.3,'#3C5A70',0,h+.17,0));gr.add(box(w-1.2,.5,d-1.2,wall,0,h+.55,0));
+  gr.add(box(w,h,d,wall,0,h/2,0));gr.add(box(w+.3,.35,d+.3,trim,0,h+.17,0));gr.add(box(w-1.2,.5,d-1.2,wall,0,h+.55,0));
   gr.add(box(1.3,2.1,.12,'#6A4A2A',0,1.05,d/2+.04));gr.add(box(2.2,.5,.14,trim,0,2.45,d/2+.06));
-  [-1,1].forEach(s=>gr.add(box(1.2,.9,.1,'#F5C451',s*(w/2-1.3),h*.55,d/2+.05,{emissive:'#F5C451',emissiveIntensity:.85})));
-  if(i===3||i===5){gr.add(box(.7,.22,.12,'#F26B5E',0,h-.35,d/2+.08));gr.add(box(.22,.7,.12,'#F26B5E',0,h-.35,d/2+.08))}
+  [-1,1].forEach(s=>gr.add(box(1.2,.9,.1,'#BFE3FF',s*(w/2-1.3),h*.55,d/2+.05)));
+  if(i===2||i===3){gr.add(box(.7,.22,.12,'#E53935',0,h-.35,d/2+.08));gr.add(box(.22,.7,.12,'#E53935',0,h-.35,d/2+.08))}
   gr.position.set(x,0,z);scene.add(gr);colliders.push({b:[x-w/2,z-d/2,x+w/2,z+d/2]});
   const an=new THREE.Object3D();an.position.set(x,h+1.5,z);scene.add(an);
   const l=label(`<i>${i+1}</i>${ic} ${DAYS[i].place}`,'bld',an);BL.push({x,z,d,l})});
  // 樹與小物
- const tree=(x,z,s)=>{s=s||1;const t=new THREE.Group();t.add(geo(new THREE.CylinderGeometry(.18*s,.26*s,1.4*s,10),'#9A6A3A',0,.7*s,0));t.add(geo(new THREE.SphereGeometry(1.1*s,18,14),'#2F9E7A',0,2.1*s,0));t.add(geo(new THREE.SphereGeometry(.7*s,16,12),'#3FB58F',.5*s,2.65*s,.2*s));t.position.set(x,0,z);scene.add(t);colliders.push({c:[x,z],r:.5*s})};
- const palm=(x,z)=>{const t=new THREE.Group();const tr=geo(new THREE.CylinderGeometry(.14,.22,3,8),'#B08850',0,1.5,0);tr.rotation.z=.12;t.add(tr);for(let k=0;k<6;k++){const lf=box(1.8,.08,.45,'#3FB58F',0,0,0);lf.position.set(Math.cos(k)*0.8+.2,3,Math.sin(k)*0.8);lf.rotation.y=-k;lf.rotation.z=-.35;t.add(lf)}t.position.set(x,0,z);scene.add(t);colliders.push({c:[x,z],r:.4})};
+ const tree=(x,z,s)=>{s=s||1;const t=new THREE.Group();t.add(geo(new THREE.CylinderGeometry(.18*s,.26*s,1.4*s,10),'#9A6A3A',0,.7*s,0));t.add(geo(new THREE.SphereGeometry(1.1*s,18,14),'#5DBB63',0,2.1*s,0));t.add(geo(new THREE.SphereGeometry(.7*s,16,12),'#6FCB72',.5*s,2.65*s,.2*s));t.position.set(x,0,z);scene.add(t);colliders.push({c:[x,z],r:.5*s})};
+ const palm=(x,z)=>{const t=new THREE.Group();const tr=geo(new THREE.CylinderGeometry(.14,.22,3,8),'#B08850',0,1.5,0);tr.rotation.z=.12;t.add(tr);for(let k=0;k<6;k++){const lf=box(1.8,.08,.45,'#4FA35A',0,0,0);lf.position.set(Math.cos(k)*0.8+.2,3,Math.sin(k)*0.8);lf.rotation.y=-k;lf.rotation.z=-.35;t.add(lf)}t.position.set(x,0,z);scene.add(t);colliders.push({c:[x,z],r:.4})};
  [[-24,-6],[24,-6],[-24,9],[24,9],[-20,14],[20,14],[-21,-13],[21,-13],[0,15.5],[-9,16],[9,16]].forEach(([x,z])=>palm(x,z));
  [[-10,-12.8],[0,-13],[10,-12.8],[-20,-2],[20,-2],[-20,4],[20,4]].forEach(([x,z],i)=>tree(x,z,.8+(i%3)*.15));
  const fl=['#FF8FA0','#FFC24D','#FFFFFF','#C59BFF'];for(let i=0;i<70;i++){const x=-25+Math.random()*50,z=-15+Math.random()*31;if(Math.abs(z+3.2)<2.2||Math.abs(z-10.6)<2.2)continue;if(POS.some(([px,pz])=>Math.abs(x-px)<4.2&&Math.abs(z-pz)<4.2))continue;if([-10,0,10].some(v=>Math.abs(x-v)<1.8)&&z>-3&&z<11)continue;if((x/27)**2+(z/19)**2>1)continue;scene.add(box(.18,.25,.18,fl[i%4],x,.12,z))}
@@ -366,7 +316,7 @@ const WANDER=[
  {look:'admin',name:'人資行政組',box:[-18,-2,9.5,11.8],idle:['新人訓練下週開始','SOP 要更新了','教育訓練場地訂好了']},
  {look:'qa',name:'醫品中心承辦人',box:[2,18,9.5,11.8],idle:['指標這個月要上報','數據我來整理','持續改善比評鑑更重要']},
  {look:'docF',name:'住院醫師',box:[-2,2,-1,9],idle:['會診單送出去了','出院準備要早一點','加油！']}];
-const HOST_LOOK=[ 'dean','host','nurse','docF','it','doc','doc','nurse2'];
+const HOST_LOOK=[ 'dean','host','nurse','docF','it','doc'];
 function dressPlayer(){const pos=player.position.clone(),rot=player.rotation.y;scene.remove(player);player=person(S.mode==='pro'?LOOK.dean:LOOK.seed);player.position.copy(pos);player.rotation.y=rot;scene.add(player);
  if(player.userData.nm){} const me=label(S.mode==='pro'?'你（院長視角）':'你（變革種子）','nm',player,2.05);if(window._meL){_meL.e.remove();labels.splice(labels.indexOf(_meL),1)}window._meL=me}
 function placeNPC(){const i=S.day,[x,z]=POS[i],h=people.host,d=getD(i);
