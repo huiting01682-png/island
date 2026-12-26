@@ -542,9 +542,11 @@ function verScreen(){
   let done={};try{done=JSON.parse(localStorage.getItem('island_done')||'{}')}catch(e){}
   const st=k=>done[k]!=null?`<em class="dn2">${'★'.repeat(done[k])||'已玩過'}</em>`:'';
   if(!S.mode){S.mode='lite';S.sex='f'}
-  show(`<div class="panel"><p class="eyebrow">KOTTER 變革八步驟 · 經營模擬</p><h2>經營島</h2>
+  show(`<div class="panel"><p class="eyebrow">本院 OGSM · 經營模擬</p><h2>經營島</h2>
   <div class="role"><button id="vLite" class="${S.mode==='lite'?'on':''}"><span class="por">${porHTML('f')}</span>同仁<small>第一線視角</small></button><button id="vPro" class="${S.mode==='pro'?'on':''}"><span class="por">${porHTML('m')}</span>主管<small>決策視角</small></button></div>
   <div class="road">
+   <a class="stop" id="vWalk" href="walk.html" style="text-decoration:none"><i>0</i><b>🏝️ 小島導覽</b><span>暖身 10 分鐘：走八站，先看全貌</span>${done.walk!=null?`<em class="dn2">${done.walk}/8</em>`:''}</a>
+   <div class="link">看過全貌，再一關一關深入</div>
    <button class="stop" id="vOgsm"><i>1</i><b>🎯 本院 OGSM 計畫</b><span>先看方向：目的、目標、策略、量測指標</span></button>
    <div class="link">方向清楚了，再對齊經營的共同語言</div>
    <button class="stop" id="vKey"><i>2</i><b>🔑 經營關鍵詞</b><span>13 個關鍵詞，三個層次</span>${done.key!=null?`<em class="dn2">${done.key}/7</em>`:''}</button>
