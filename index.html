@@ -538,13 +538,12 @@ function meCard(){
 
 // ---------- 1 選版本 ----------
 function verScreen(){
-  S.phase='ver';S.pre=null;S.post=null;timeline();hud('經營島 · 三軍總醫院松山分院','六關路線','先選角色，再照順序闖關','W0','首頁');
+  S.phase='ver';S.pre=null;S.post=null;timeline();hud('經營島 · 三軍總醫院松山分院','六關路線','先選角色，再照順序闖關','','');
   let done={};try{done=JSON.parse(localStorage.getItem('island_done')||'{}')}catch(e){}
   const st=k=>done[k]!=null?`<em class="dn2">${'★'.repeat(done[k])||'已玩過'}</em>`:'';
   if(!S.mode){S.mode='lite';S.sex='f'}
   show(`<div class="panel"><p class="eyebrow">本院 OGSM · 經營模擬</p><h2>經營島</h2>
   <div class="role"><button id="vLite" class="${S.mode==='lite'?'on':''}"><span class="por">${porHTML('f')}</span>同仁<small>第一線視角</small></button><button id="vPro" class="${S.mode==='pro'?'on':''}"><span class="por">${porHTML('m')}</span>主管<small>決策視角</small></button></div>
-  <a class="btn ghost" href="walk.html?mode=${S.mode||'lite'}" style="display:block;box-sizing:border-box;width:100%;text-align:center;text-decoration:none;margin:10px 0 0">🏝️ 改用 3D 小島地圖，走進各關</a>
   <div class="road">
    <button class="stop" id="vOgsm"><i>1</i><b>🎯 本院 OGSM 計畫</b><span>先看方向：目的、目標、策略、量測指標</span></button>
    <div class="link">方向清楚了，再對齊經營的共同語言</div>
@@ -970,12 +969,20 @@ function testScreen(kind,qi,a){
       <button class="btn" id="go2">查看 8 週結果 →</button></div>`);Q('go').onclick=endScreen;Q('go2').onclick=endScreen;}
   });
 }
+function goStage(go,md){if(md==='lite'||md==='pro'){S.mode=md;S.sex=md==='pro'?'m':'f'}
+  if(go==='ogsm')return ogsmIntro(),1;if(go==='key')return keyIntro(),1;if(go==='data')return dataScreen(),1;if(go==='cafe')return cafeScreen(),1;
+  if(go==='s1'||go==='s2'){setSeason(go==='s1'?1:2);S.g=null;S.pre=null;S.post=null;return testScreen('pre'),1}return 0}
+function closeMap(){const o=document.getElementById('mapOv');if(o)o.remove()}
+function openMap(){closeMap();const o=document.createElement('div');o.id='mapOv';o.style.cssText='position:fixed;inset:0;z-index:999;background:#CDEBFA';
+  const f=document.createElement('iframe');f.style.cssText='border:0;width:100%;height:100%;display:block';f.setAttribute('allow','fullscreen');
+  const md=S.mode==='pro'?'pro':'lite',t=document.getElementById('walkSrc');
+  if(t)f.srcdoc=t.textContent.replace(/<\\\/script/g,'</'+'script').replace('<head>','<head><scr'+'ipt>window.__MODE="'+md+'"</scr'+'ipt>');else f.src='walk.html?mode='+md;
+  o.appendChild(f);document.body.appendChild(o)}
+window.addEventListener('message',e=>{const d=e.data;if(!d||!d.island)return;closeMap();if(d.island==='go'){if(!goStage(d.go,d.mode))verScreen()}else verScreen()});
 function start(data){
   $('bgart').innerHTML=bgSVG();
   if(data&&data.S){S=data.S;}setSeason(S.season||1);
-  try{const q=new URLSearchParams(location.search),go=q.get('go'),md=q.get('mode');if(go){if(md==='lite'||md==='pro'){S.mode=md;S.sex=md==='pro'?'m':'f'}history.replaceState(null,'',location.pathname);
-    if(go==='ogsm')return ogsmIntro();if(go==='key')return keyIntro();if(go==='data')return dataScreen();if(go==='cafe')return cafeScreen();
-    if(go==='s1'||go==='s2'){setSeason(go==='s1'?1:2);S.g=null;S.pre=null;S.post=null;return testScreen('pre')}}}catch(e){}
+  try{const q=new URLSearchParams(location.search),go=q.get('go');if(go){history.replaceState(null,'',location.pathname);if(goStage(go,q.get('mode')))return}}catch(e){}
   const p=S.phase;
   if(!S.g&&p!=='pre'&&p!=='cafe')verScreen();else if(p==='brief'||p==='setup')briefScreen();else if(p==='day')dayScreen();else if(p==='night'||p==='fb')simWeek();else if(p==='end')endScreen();else if(p==='pre'||p==='post')testScreen(p);else if(p==='cafe')cafeScreen();else verScreen();
 }
