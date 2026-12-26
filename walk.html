@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>經營島 · 小島走走版</title>
-<meta name="description" content="Kotter 變革八步驟 3D 小島闖關：8 週、8 個地點、8 個決定">
+<meta name="description" content="經營島小島走走版：走八站，看懂醫院經營">
 <meta name="theme-color" content="#2E7FE0">
 <style>
 :root{--bg:#FFF7EA;--surface:#FFFFFF;--surface-2:#FFF1DA;--ink:#123A73;--text:#2B2F3A;--muted:#5D6472;--line:#F0DEC2;--primary:#1F6FD1;--ok:#14866D;--ok-soft:#DDF5EC;--alert:#D6334B;--alert-soft:#FFE8EB;--warn:#B86E00;--warn-soft:#FFF0D2;--teal:#12887A;--sky1:#5DB7FF;--sky2:#2E7FE0;
@@ -124,83 +124,59 @@ code{display:block;font-size:15px;background:var(--surface-2);border-radius:10px
 <button id="act" type="button"></button>
 <div id="dim"></div>
 <div id="sheet" aria-live="polite"><div class="grab"></div><main id="stage"></main></div>
-<div id="fallback">這支手機的瀏覽器無法顯示 3D 畫面。<br><br><a class="big" href="index.html">改玩電影劇情版</a></div>
+<div id="fallback">這支手機的瀏覽器無法顯示 3D 畫面。</div>
 <script src="vendor/three.min.js"></script>
 <script>
 "use strict";
 const DAYS = [
- {n:1,place:'主管會議室', time:'08:30', step:'建立危機意識', en:'Create a Sense of Urgency', who:'醫療部主任',
-  ask:'你是在製造恐懼，還是用真實數據建立共同的使命？',
-  lite:{who:'單位主管', say:'晨會上，單位主管轉達院長在主管會議提出的數據：急診待床 18 小時、病床周轉 6 小時。有同事小聲說：「那是急診的事。」你會怎麼接？', opts:[{t:'「對啊，跟我們病房無關，先把自己的事做好。」', d:[-5,0,-2], r:'把問題切割給別的單位，危機意識無法在單位內形成。', ok:false},{t:'「上週那位在急診等了一整晚才上來的病人，我們接手時也很累。流程卡在哪裡，我們最清楚。」', d:[12,6,2], r:'用自己單位的真實經驗說出必要性，同事才會覺得這件事與自己有關。', ok:true},{t:'「等上面定案再說，現在講也沒用。」', d:[-3,-2,-2], r:'等待決策，迫切性隨時間消失。', ok:false}]},
-  say:'院長，急診待床平均 18 小時、病床周轉 6 小時，病人抱怨這季又增加了。主管會議您打算怎麼開場？',
-  pro:'（Pro）會議前，急診主任私下提醒：有兩位資深主治認為「這是急診自己的問題」。',
-  opts:[
-   {t:'「再這樣下去會被衛生局處分，各單位限期改善。」', d:[+5,-12,+3], r:'用處分施壓，短期有動作，長期增加防衛與觀望。', ok:false},
-   {t:'「同仁很努力，但流程讓病人等太久，也讓第一線更累。要改的是流程，不是努力程度。」', d:[+15,+8,+2], r:'以數據、病人經驗與共同使命建立迫切性，不製造恐懼。', ok:true},
-   {t:'「先成立委員會研議，下一季再討論。」', d:[-5,0,-3], r:'延後處理，迫切性隨時間消失。', ok:false}]},
- {n:2,place:'院長室', time:'10:00', step:'組成變革領導團隊', en:'Build a Guiding Coalition', who:'副院長',
-  ask:'你的變革團隊只是開會的委員會，還是有協調資源與排除障礙權力的決策核心？',
-  lite:{who:'單位主管', say:'單位主管問：院方要成立跨部門的病床管理小組，每個單位要一位變革種子。誰願意？', opts:[{t:'推給最資深的學姐，她比較懂。', d:[0,-3,0], r:'只靠資深者，單位其他人仍是旁觀者。', ok:false},{t:'自願參加，並找一位白班、一位夜班同事一起，讓三班都有人能回饋。', d:[10,6,3], r:'變革團隊要有第一線的聲音，而且要能把訊息帶回單位。', ok:true},{t:'參加，但只去開會、不把討論帶回單位。', d:[2,-2,0], r:'有名無實的代表，單位仍不知道改革在做什麼。', ok:false}]},
-  say:'改革要有人帶。您想怎麼組這個團隊？',
-  pro:'（Pro）通資組同時有 HIS 升級案在跑，護理部主任同時兼評鑑窗口。',
-  opts:[
-   {t:'由我親自主持，各單位主管每週來報告。', d:[+3,-5,+2], r:'只靠院長推動，單點決策，主管更換就停。', ok:false},
-   {t:'交給醫品中心承辦，寫成專案計畫書即可。', d:[0,-3,0], r:'單一部門無法協調跨部門資源與權責。', ok:false},
-   {t:'由副院長召集，護理部、急診、臨床科、通資組、醫品中心、人資行政組都進來，指定專案負責人。', d:[+12,+6,+4], r:'跨部門、有決策力與影響力的領導團隊，能協調資源與排除障礙。', ok:true}]},
- {n:3,place:'策略工作坊', time:'13:30', step:'建立策略願景', en:'Form a Strategic Vision', who:'專案負責人',
-  ask:'員工看到的是冰冷的 KPI，還是值得追隨的清晰未來？',
-  lite:{who:'專案負責人', say:'小組請每個單位寫出「理想的住院流程長什麼樣」，下週工作坊討論。你會怎麼寫？', opts:[{t:'直接抄另一家醫院的 SOP 交出去。', d:[2,-4,1], r:'未依本院病人組成與資源調整，同事認為不切實際。', ok:false},{t:'用病房的真實案例描述理想狀況，並提出可量的目標，例如出院到清床完成的時間。', d:[10,5,5], r:'願景要清楚、可轉成具體目標，第一線的描述最能說服人。', ok:true},{t:'寫「盡力而為、持續改善」交差。', d:[-3,0,-4], r:'沒有可衡量目標，改革無法判斷是否有效。', ok:false}]},
-  say:'團隊問：我們到底要把醫院變成什麼樣子？目標要怎麼訂？',
-  pro:'（Pro）總院希望本院一年內待床時間降到 8 小時以下，本院基準值是 18 小時。',
-  opts:[
-   {t:'願景：以病人為中心、即時透明、高效率且安全的智慧住院流程；一年目標依本院基準值設定、每季衡量。', d:[+10,+5,+6], r:'願景清楚、可轉成具體目標；數值依基準值設定，KPI 衡量成敗。', ok:true},
-   {t:'先不訂數字，做了再說。', d:[-4,+2,-5], r:'沒有可衡量目標，無法判斷改革是否有效。', ok:false},
-   {t:'直接套用醫學中心的指標目標值。', d:[+2,-6,+1], r:'未依病人組成與資源條件調整，第一線認為不切實際。', ok:false}]},
- {n:4,place:'護理站', time:'15:00', step:'凝聚支持與參與', en:'Enlist a Volunteer Army', who:'病房護理長',
-  ask:'你的溝通是單向的政策佈達，還是讓員工從「要我改」變成「我願意」？',
-  lite:{who:'同事', say:'交班後，同事抱怨：「又來一個新專案，是不是又要多填一堆表？」', opts:[{t:'跟著一起抱怨：「對啊，上面都不懂我們多忙。」', d:[-6,-4,0], r:'情緒被同理了，但改革被定調為增加工作。', ok:false},{t:'說明目的是減少重複作業、把時間還給病人；再問同事最想砍掉哪個步驟，帶回小組。', d:[12,10,2], r:'從「主管要我改」變成「我願意參與改」，參與感來自被詢問。', ok:true},{t:'說：「上面規定的，沒辦法。」', d:[1,-6,0], r:'由上而下的語言，讓同事更覺得自己只是被要求的人。', ok:false}]},
-  say:'護理站同仁說：「又是一個新專案，是不是又要多填一堆表？」',
-  pro:'（Pro）護理離職率本季上升，三個病房人力缺口 12%。',
-  opts:[
-   {t:'發公文說明政策，要求各單位配合。', d:[+2,-8,0], r:'由上而下，員工仍把改革理解成增加工作。', ok:false},
-   {t:'到科部會議與護理站說明：目的是減少重複作業，把時間還給病人；邀請各單位提改善建議，培養單位推動者。', d:[+14,+12,+3], r:'從「主管要我改」變成「我願意參與改」。', ok:true},
-   {t:'辦一次全院宣導影片，線上簽到即可。', d:[+4,-2,0], r:'單向宣導，沒有對話與參與。', ok:false}]},
- {n:5,place:'通資組', time:'09:00', step:'排除改革障礙', en:'Enable Action by Removing Barriers', who:'通資組組長',
-  ask:'進度卡關時，你在指責員工不夠努力，還是捲起袖子搬開水面下的石頭？',
-  lite:{who:'通資組同仁', say:'病床資料要在紙本、Excel、HIS 各登一次，每天多花半小時。你會怎麼做？', opts:[{t:'自己加班補登，不要讓單位被記缺失。', d:[-2,-8,1], r:'用個人努力吸收制度缺陷，障礙仍在、士氣下降。', ok:false},{t:'記錄一週重複登錄的次數與耗時，提交小組，要求整合為單一登錄並明定病床釋出責任。', d:[8,10,6], r:'把障礙量化、提到能排除障礙的層級，是第一線最有力的作法。', ok:true},{t:'偶爾漏登，反正沒有人查。', d:[-5,-2,-4], r:'資料不完整，整合系統時反而更難。', ok:false}]},
-  say:'護理站反映：病床資料要在紙本、Excel、HIS 各登一次，排擠照護時間。',
-  pro:'（Pro）HIS 廠商報價整合費用 180 萬，本年度資訊預算只剩 60 萬。',
-  opts:[
-   {t:'請護理長加強督導，確保三處都登錄完整。', d:[-6,-12,+1], r:'要求更努力，障礙仍在，士氣下降。', ok:false},
-   {t:'增加一名行政助理協助登錄。', d:[+1,+3,+2], r:'用人力補流程缺口，成本持續、根因未除。', ok:false},
-   {t:'整合為單一登錄並自動同步，明定病床釋出責任、簡化程序，補足訓練。', d:[+8,+14,+8], r:'移除制度性障礙，是管理者最重要的工作之一。', ok:true}]},
- {n:6,place:'試辦病房', time:'11:00', step:'創造短期成果', en:'Generate Short-Term Wins', who:'試辦病房護理長',
-  ask:'改革願景是遙不可及的大餅，還是三個月就讓員工有感的早期勝利？',
-  lite:{who:'護理長', say:'試辦三個月，病床周轉時間從 6 小時降到 3.5 小時。院務會議要你上台分享。你會？', opts:[{t:'謙虛地說：「運氣好，病人比較單純。」', d:[-2,-3,3], r:'把成果歸於運氣，其他單位看不見可複製的作法。', ok:false},{t:'分享具體作法與數據，並點名每一位參與的同事。', d:[10,12,8], r:'短期成果公開、歸功團隊，建立信任並降低其他單位的抗拒。', ok:true},{t:'盡量少講，怕之後被要求更多。', d:[-4,-4,2], r:'成果看不見，動能無法擴散。', ok:false}]},
-  say:'兩個病房試辦三個月，周轉時間從 6 小時降到 3.5 小時。接下來？',
-  pro:'（Pro）另一個未試辦的病房主任在群組說：「他們病人比較單純，當然快。」',
-  opts:[
-   {t:'公開表揚參與團隊，在院務會議分享數據與作法，讓其他單位看見效益。', d:[+10,+14,+10], r:'短期成果建立信任、提升士氣、降低其他單位的抗拒。', ok:true},
-   {t:'數據先保留，等全院都做完再一起公布。', d:[-3,-4,+4], r:'成果看不見，過程中同仁失去信心。', ok:false},
-   {t:'直接要求全院下月全面上線。', d:[-5,-8,+6], r:'跳過擴散與調整，其他單位準備不足。', ok:false}]},
- {n:7,place:'醫品中心', time:'14:00', step:'持續推動變革', en:'Sustain Acceleration', who:'醫品中心承辦人',
-  ask:'局部試辦見好就收，還是乘勝追擊、徹底終結舊模式？',
-  lite:{who:'鄰近病房護理師', say:'鄰近病房的同事說：「你們病人比較單純，當然快；我們做不到。」', opts:[{t:'不理會，自己單位做好就好。', d:[-3,-2,0], r:'改革停在一個單位，整體績效不會改善。', ok:false},{t:'邀請他們來觀摩一個早上，再一起調整適合他們病房的版本。', d:[10,6,10], r:'用短期成功的動能帶動其他單位，並允許因地調整。', ok:true},{t:'向主管投訴該病房不配合。', d:[-4,-8,1], r:'究責取代協助，其他單位轉為隱藏問題。', ok:false}]},
-  say:'試辦成功後，半年來有兩個單位又回到舊流程。您會怎麼做？',
-  pro:'（Pro）其中一個單位認為新流程不適合該科病人特性。',
-  opts:[
-   {t:'初步成功就夠了，專案結案。', d:[-8,-5,-10], r:'成功一點就停止，單位逐漸回到原本工作模式。', ok:false},
-   {t:'逐步擴展到所有病房，並延伸到出院準備、住院安排、跨科會診；持續追蹤各單位績效、定期檢討未達標原因。', d:[+10,+6,+14], r:'用短期成功的動能推動更大範圍的制度改革。', ok:true},
-   {t:'對回到舊流程的單位扣考績。', d:[-4,-10,+2], r:'究責取代檢討原因，其他單位轉為隱藏問題。', ok:false}]},
- {n:8,place:'教育訓練中心', time:'16:00', step:'將變革融入組織文化', en:'Institute Change', who:'人資行政組（人事）',
-  ask:'如果今天專案主管換人，這個制度還能自動運作嗎？',
-  lite:{who:'新進同仁', say:'新進護理師報到，問你病床釋出與交班怎麼做。你會？', opts:[{t:'「先照舊的做，熟了再說。」', d:[-5,0,-8], r:'新人學到舊流程，制度在交接中流失。', ok:false},{t:'用 SOP 與檢核表帶新人，並告訴他改善建議要往哪裡提。', d:[10,8,10], r:'把新流程寫進新人訓練與日常，變革才會留下來。', ok:true},{t:'口頭講一下，有問題再問。', d:[0,-2,-3], r:'沒有制度化的傳承，習慣慢慢回去。', ok:false}]},
-  say:'評鑑通過了。新流程要怎麼留下來，不靠院長每天督促？',
-  pro:'（Pro）明年度主管職務例行輪調，多個單位主管可能更換。',
-  opts:[
-   {t:'召開慶功會，專案小組解散，等下次評鑑前再動員。', d:[-6,+2,-12], r:'評鑑前兩個月全院動員，不是變革，成果隨主管更換消失。', ok:false},
-   {t:'納入 SOP、新人教育訓練、主管績效指標與定期品質檢討，讓跨部門協調與持續改善成為日常。', d:[+12,+8,+12], r:'制度化：即使主管更換，制度仍能運作。這就是評鑑日常化。', ok:true},
-   {t:'貼公告提醒大家持續遵守。', d:[0,-2,-4], r:'只有提醒沒有制度，習慣慢慢回去。', ok:false}]},
+ {n:1,place:'院長室',time:'08:30',step:'本院 OGSM 計畫',en:'先看方向：目的、目標、策略、量測指標',who:'院長',
+  ask:'我的單位每天在做的事，對應到 OGSM 的哪一項策略？',
+  say:'新的一年要訂本院的 OGSM 計畫。第一步，你建議從哪裡開始？',
+  opts:[{t:'先把指標列出來，數字愈多愈好。',d:[-4,-4,2],r:'指標沒有對應的目的與策略，各單位只會各做各的。',ok:false},
+   {t:'先講清楚最終目的，再訂目標、策略，最後才是量測指標。',d:[14,6,4],r:'OGSM 的順序是 O 最終目的 → G 具體目標 → S 策略 → M 量測指標。方向一致，指標才有意義。',ok:true},
+   {t:'拿別家醫院的版本直接套用，比較快。',d:[-6,-2,-2],r:'別家醫院的處境與本院不同，套用的計畫沒有人覺得是自己的。',ok:false}]},
+ {n:2,place:'策略工作坊',time:'10:00',step:'經營關鍵詞',en:'短期看淨效益，中期看機制，長期看價值觀',who:'醫療部主任',
+  ask:'13 個經營關鍵詞裡，我的單位現在最缺哪一個？',
+  say:'有人說：經營就是把淨效益做出來，其他都是次要的。你怎麼回應？',
+  opts:[{t:'沒錯，數字好看最重要。',d:[-3,-8,3],r:'只看結果，容易用加班與壓力換數字，人留不住。',ok:false},
+   {t:'淨效益是結果；要靠經營、人才、激勵、分配這些機制來支撐。',d:[10,10,6],r:'穩住基本盤有五個詞：淨效益是結果，經營、人才、激勵、分配是保障。再加上過程管理（績效、預算、管控、資源、價值）與長期經營（人性、共好、利他）。',ok:true},
+   {t:'醫院是照顧病人的地方，不必談經營。',d:[-6,0,-6],r:'沒有穩定的經營，照顧病人的資源也撐不久。',ok:false}]},
+ {n:3,place:'試辦病房',time:'13:30',step:'改流程：病床周轉',en:'要改的是流程，不是努力程度',who:'病房護理長',
+  ask:'我的單位哪一個重複的步驟，可以先刪掉？',
+  say:'病人出院到下一位能入住，要等 6 小時。同仁已經很累了，要怎麼改？',
+  opts:[{t:'請大家動作再快一點。',d:[-4,-12,2],r:'問題在流程，不在同仁不夠努力；再施壓只會更累。',ok:false},
+   {t:'找出重複登錄與責任不清的步驟，先在兩個病房試辦。',d:[10,10,12],r:'先排除制度上的障礙，用小範圍試辦做出短期成果，再逐步擴大。這是 Kotter 變革八步驟的做法。',ok:true},
+   {t:'等新系統上線再一起改。',d:[-6,-3,-6],r:'等待讓迫切感消失，問題也不會自己解決。',ok:false}]},
+ {n:4,place:'護理站',time:'15:00',step:'留才開床：三班護病比',en:'病床在，人不夠，就開不了',who:'護理部主任',
+  ask:'同仁願意留下來，最需要本院改變的是什麼？',
+  say:'病床空著，但護理人力不夠開。占床率要提高，你會先做哪一件事？',
+  opts:[{t:'先開床收病人，人力之後再補。',d:[-4,-14,4],r:'人力沒到位就多收病人，三班護病比會超過標準，同仁更留不住。',ok:false},
+   {t:'先留住人、補足人力，三班護病比都符合，再逐步開床。',d:[10,14,8],r:'區域醫院的三班護病比 117 年 1 月 1 日起依法實施。留才在前，開床在後。',ok:true},
+   {t:'維持現狀，不開床最安全。',d:[-6,-2,-8],r:'病床長期空著，社區民眾需要住院時也收不進來。',ok:false}]},
+ {n:5,place:'通資組',time:'09:00',step:'各病房占床與周轉',en:'下鑽看原因，不是看排名',who:'通資組組長',
+  ask:'我的病房占床率與周轉率，背後的原因是什麼？',
+  say:'報表出來了：有的病房占床近滿、周轉偏低；有的周轉很快，卻有空床。這張報表要怎麼用？',
+  opts:[{t:'排出名次公布，請後面的病房檢討。',d:[-10,-10,2],r:'排名只會讓單位防衛。各病房收治的病人不同，數字要一起看原因。',ok:false},
+   {t:'分病房下鑽看原因：住院天數、午後出院、空床，各自找對策。',d:[12,6,12],r:'占床近滿、周轉低的病房，先看住院天數與出院流程；周轉快卻有空床的病房，空床開放跨單位收治，並列入討論事項追蹤。',ok:true},
+   {t:'數字差不多，不用特別看。',d:[-4,0,-8],r:'不看數字，就不知道改善空間在哪裡。',ok:false}]},
+ {n:6,place:'急診室',time:'22:00',step:'ICU 滿床怎麼控床',en:'控床看全院，重症優先',who:'急診值班醫師',
+  ask:'待床多久要往上通報？本院有共識嗎？',
+  say:'加護病房滿床，急診還有重症病人在等病床。現在怎麼辦？',
+  opts:[{t:'各病房先保留自己科的病床。',d:[-10,-4,-8],r:'空床在，重症病人卻上不去。',ok:false},
+   {t:'全院統一調度：加護病房可轉出的病人先下轉，一般病房空床跨單位收治。',d:[14,6,12],r:'控床四件事：全院一張床位表、加護病房能轉出就轉出、病房提早空出病床、急診待床依病情分級處理。',ok:true},
+   {t:'請急診病人繼續等，有床再通知。',d:[-6,-8,-6],r:'待床愈久，風險愈高；等待不是控床。',ok:false}]},
+ {n:7,place:'社區關懷據點',time:'10:30',step:'病人為什麼選我們',en:'優化健檢、長者照護、關懷社區、醫師精進學養',who:'家醫科醫師',
+  ask:'社區民眾提到本院，第一個想到的是什麼？',
+  say:'附近的大醫院整修完就要恢復營運。病人為什麼還要選我們？',
+  opts:[{t:'降價、多打廣告，把病人搶回來。',d:[-6,-4,-4],r:'價格與廣告留不住病人，也要留意醫療廣告的法規。',ok:false},
+   {t:'做好高階健檢、長者照護、關懷社區，主治醫師持續精進學養。',d:[12,8,12],r:'病人選醫院，看的是醫師、照顧與信任。本院的角色是松山社區民眾就近就醫的第一站。',ok:true},
+   {t:'等對方開了，看情況再說。',d:[-8,-4,-8],r:'等病人流失才因應，要花更多力氣才找得回來。',ok:false}]},
+ {n:8,place:'員工休憩室',time:'02:00',step:'友善職場',en:'同仁被照顧好，才有力氣照顧病人',who:'夜班護理師',
+  ask:'我的單位最近誰最需要被關心？',
+  say:'夜班同仁說：值班沒有地方好好休息，壓力大也不知道可以找誰說。你會怎麼做？',
+  opts:[{t:'請大家互相體諒，再撐一下。',d:[-4,-14,-2],r:'只靠體諒，問題還在，人會慢慢離開。',ok:false},
+   {t:'改善休憩空間，並建立員工關懷、心靈輔導與宗教關懷的管道。',d:[8,16,6],r:'友善職場四件事：員工關懷、心靈輔導、宗教關懷、員工休憩室。把人留下來，病床才開得起來。',ok:true},
+   {t:'發一次獎金，大家就會滿意。',d:[-2,2,-2],r:'一次性的獎勵有幫助，但休息與支持的需要還在。',ok:false}]},
 ];
 const FORM={
   base:'https://docs.google.com/forms/d/e/1FAIpQLSdbt2o5Rk6cAC1iU3BVucvUOB7SMvGuM8j8GolfjaSsRjYIsg/viewform',
@@ -209,7 +185,7 @@ const FORM={
     v1:'entry.789489208',v2:'entry.374853462',v3:'entry.1833669886',grade:'entry.1982023657',code:'entry.362695819'}
 };
 const LAB=['共識','士氣','績效'];
-const MODES={lite:{name:'同仁體驗版',start:[30,50,20],neg:1,ev:false},pro:{name:'主管 Pro 版',start:[20,40,15],neg:1.5,ev:true}};
+const MODES={lite:{name:'同仁',start:[30,50,20],neg:1,ev:false},pro:{name:'主管',start:[20,40,15],neg:1.5,ev:false}};
 const ROLE={lite:'單位變革種子',pro:'主管（院長視角決策）'};
 let S={mode:null,day:0,v:[30,50,20],pts:0,picks:[],phase:'title'};
 const $=s=>document.querySelector(s);
@@ -221,8 +197,8 @@ let INPUT=false;
 /* ---------- HUD ---------- */
 function bars(){$('#bars').innerHTML=S.v.map((n,i)=>`<div class="bar ${'abc'[i]}" id="bar${i}">${LAB[i]}<b>${n}</b><div class="tr"><i style="width:${n}%"></i></div></div>`).join('')}
 function fx(dd){dd.forEach((x,i)=>{if(!x)return;const e=document.createElement('span');e.className='fx '+(x>0?'up':'dn');e.textContent=(x>0?'+':'')+x;$('#bar'+i).append(e);setTimeout(()=>e.remove(),1900)})}
-function hud(){const d=getD(S.day);$('#hud').hidden=false;$('#wkp').textContent=`第 ${d.n} 週`;$('#wkt').textContent=`Step ${d.n}　${d.step}`;$('#sc').textContent=`🏅 ${S.pts}`;bars();
- $('#taskTxt').textContent=S.phase==='walk'?`📍 下一步：到「${d.place}」找${d.who}`:`📍 第 ${d.n} 週：${d.place}`}
+function hud(){const d=getD(S.day);$('#hud').hidden=false;$('#wkp').textContent=`第 ${d.n} 站`;$('#wkt').textContent=d.step;$('#sc').textContent=`🏅 ${S.pts}`;bars();
+ $('#taskTxt').textContent=S.phase==='walk'?`📍 下一步：到「${d.place}」找${d.who}`:`📍 第 ${d.n} 站：${d.place}`}
 
 /* ---------- 底部面板 ---------- */
 function openSheet(html,full){$('#stage').innerHTML=html;const sh=$('#sheet');sh.classList.toggle('full',!!full);sh.classList.add('open');$('#dim').classList.add('on');sh.scrollTop=0;INPUT=false;$('#act').style.display='none'}
@@ -231,67 +207,66 @@ const avIcon=m=>m==='lite'?'🧑‍⚕️':'👨‍⚕️';
 
 function titleScreen(){S.phase='title';$('#hud').hidden=true;
  openSheet(`<div class="hero">🏝️</div>
- <h1>經營島</h1><p class="sub">小島走走版 · 8 週推動一次醫院變革</p>
- <div class="card"><p style="margin:0">接下來 8 週，你要在小島上跑來跑去：主管會議室、院長室、護理站、通資組、試辦病房……每週一個地點、一個關鍵決定。</p><p class="muted" style="margin:6px 0 0">每個選擇都會影響三件事：<b style="color:#B86E00">共識</b>、<b style="color:#D6334B">士氣</b>、<b style="color:#14866D">績效</b>。</p></div>
- <button class="vcard" id="vLite"><div class="av" style="background:#DDF5EC">🧑‍⚕️</div><div><span class="tag" style="background:#DDF5EC;color:#14866D">全院同仁 · 不需管理背景</span><h3>同仁體驗版</h3><p>你是單位的變革種子，8 個情境、每題三選一。</p></div></button>
- <button class="vcard" id="vPro"><div class="av" style="background:#E3EEFF">👨‍⚕️</div><div><span class="tag" style="background:#E3EEFF;color:#1F6FD1">各級主管 · 決策視角</span><h3>主管 Pro 版</h3><p>院長視角做 8 個決策；起始較低、錯誤扣分 ×1.5，每週多一條現實變數。</p></div></button>
- <a class="big ghost" href="index.html">← 改玩電影劇情版</a>
+ <h1>經營島</h1><p class="sub">小島走走版 · 走八站，看懂醫院經營</p>
+ <div class="card"><p style="margin:0">在小島上走八站：先到院長室看本院 OGSM 計畫，再認識經營關鍵詞，接著改流程、留才開床、看病房數字、學控床，最後走進社區、照顧同仁。</p><p class="muted" style="margin:6px 0 0">每個選擇都會影響三件事：<b style="color:#B86E00">共識</b>、<b style="color:#D6334B">士氣</b>、<b style="color:#14866D">績效</b>。</p></div>
+ <button class="vcard" id="vLite"><div class="av" style="background:#DDF5EC">🧑‍⚕️</div><div><span class="tag" style="background:#DDF5EC;color:#14866D">全院同仁</span><h3>同仁</h3><p>八站、每站一題三選一。</p></div></button>
+ <button class="vcard" id="vPro"><div class="av" style="background:#E3EEFF">👨‍⚕️</div><div><span class="tag" style="background:#E3EEFF;color:#1F6FD1">各級主管</span><h3>主管</h3><p>同樣八站；起始分數較低，有差距的選擇扣分 ×1.5。</p></div></button>
  <p class="note">情境與數值皆為示範設定，用於討論；非實際院務資料。</p>`,true);
  $('#vLite').onclick=()=>pickMode('lite');$('#vPro').onclick=()=>pickMode('pro');}
 function pickMode(m){S.mode=m;S.v=[...MODES[m].start];S.day=0;S.pts=0;S.picks=[];dressPlayer();briefScreen()}
 function briefScreen(){S.phase='brief';
- openSheet(`<h2 style="text-align:center">${S.mode==='lite'?'單位現況單':'院務現況單'}</h2><p class="note" style="margin-top:0">${S.mode==='lite'?'單位主管 → 你':'經管會 → 你'} · 第 1 週 · 數值為假設</p>
+ openSheet(`<h2 style="text-align:center">出發前：本院現況</h2><p class="note" style="margin-top:0">數值為示範設定</p>
  <div class="card">
-  <div class="row"><b>急診待床</b><div>平均 18 小時<small>病人在急診等住院病床的時間</small></div></div>
-  <div class="row"><b>病床周轉</b><div>平均 6 小時<small>出院到下一位病人可入住的時間</small></div></div>
-  <div class="row"><b>滿意度</b><div>因住院延遲的病人抱怨持續增加</div></div>
-  <div class="row"><b>同仁</b><div>習慣既有流程，對改革缺乏動力；工作負擔增加</div></div>
-  <div class="row"><b>部門協調</b><div>病床資料在紙本、Excel、HIS 重複登錄</div></div></div>
+  <div class="row"><b>方向</b><div>本院 OGSM 計畫<small>目的、目標、策略、量測指標</small></div></div>
+  <div class="row"><b>病床</b><div>病床在，但沒有全開<small>320 床占床率未達 50%</small></div></div>
+  <div class="row"><b>人力</b><div>護理人力不足<small>三班護病比 117 年 1 月 1 日起依法實施</small></div></div>
+  <div class="row"><b>控床</b><div>加護病房滿床、急診待床<small>需要全院統一調度</small></div></div>
+  <div class="row"><b>社區</b><div>鄰近大醫院即將恢復營運<small>病人為什麼選我們</small></div></div></div>
  <div class="card rules"><h3>怎麼玩</h3>
-  <div><b>走路</b>　點地面就會走過去；頭上有「！」的人就是本週要找的人。</div>
+  <div><b>走路</b>　點地面就會走過去；頭上有「！」的人就是這一站要找的人。</div>
   <div><b>三條狀態</b>　共識、士氣、績效，0–100。</div>
-  <div><b>每週一題</b>　三選一，選完看解析與 Kotter 管理重點。</div>
-  ${MODES[S.mode].ev?'<div><b>Pro 變數</b>　每週一條現實條件；有差距的選擇扣分 ×1.5。</div>':''}</div>
- <button class="big" id="go">我準備好了，開始第 1 週 ▶</button><button class="big ghost" id="back">← 換一個版本</button>`,true);
+  <div><b>每站一題</b>　三選一，選完看重點與咖啡桌討論題。</div>
+  </div>
+ <button class="big" id="go">我準備好了，前往第 1 站 ▶</button><button class="big ghost" id="back">← 換一個角色</button>`,true);
  $('#go').onclick=weekCard;$('#back').onclick=titleScreen;}
 function dotsHTML(){return `<div class="dots">${DAYS.map((d,i)=>`<span class="${i<S.day?'ok':i===S.day?'on':''}">${i+1}</span>`).join('')}</div>`}
 function weekCard(){S.phase='card';const d=getD(S.day);placeNPC();hud();
- openSheet(`<div class="wk"><div class="n">第 ${d.n} 週</div><div class="st">Step ${d.n}　${d.step}</div><div class="en">${d.en}</div>
+ openSheet(`<div class="wk"><div class="n">第 ${d.n} 站</div><div class="st">${d.step}</div><div class="en">${d.en}</div>
  <p style="margin:10px 0 0;font-size:20px">📍 地點：<b>${d.place}</b>　🕘 ${d.time}</p><p style="margin:2px 0 0;font-size:20px">👤 要找：<b>${d.who}</b></p></div>${dotsHTML()}
  <button class="big orange" id="go">出發 ›</button>`);
  $('#go').onclick=()=>{S.phase='walk';hud();closeSheet();showHint()};}
 function talkScreen(){S.phase='q';const d=getD(S.day);hud();
- openSheet(`<div class="who"><div class="face">${d.who.slice(0,2)}</div><div><small>${d.who} · ${d.place} · 第 ${d.n} 週</small><div class="q">${d.say}</div></div></div>
- ${MODES[S.mode].ev?`<div class="event"><b>現實變數</b>　${d.pro.replace('（Pro）','')}</div>`:''}
+ openSheet(`<div class="who"><div class="face">${d.who.slice(0,2)}</div><div><small>${d.who} · ${d.place} · 第 ${d.n} 站</small><div class="q">${d.say}</div></div></div>
+ 
  <div id="opts">${d.opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="k">${i+1}</span><span>${o.t}</span></button>`).join('')}</div><div id="after"></div>`);
  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(+b.dataset.i));}
 function choose(i){const d=getD(S.day),o=d.opts[i],m=MODES[S.mode];
  const dd=o.d.map(x=>x<0?Math.round(x*m.neg):x);S.v=S.v.map((n,k)=>clamp(n+dd[k]));if(o.ok)S.pts++;S.picks.push(i);
  document.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(k===i)b.classList.add(o.ok?'good':'bad');else if(d.opts[k].ok)b.classList.add('good');else b.classList.add('dim')});
  hud();fx(dd);say(NPCID,o.ok?'好，就這麼做！':'嗯……再想想？');
- $('#after').innerHTML=`<div class="res ${o.ok?'ok':'no'}"><h3>${o.ok?'✔ 符合 Kotter 的作法':'✘ 與 Kotter 的作法有差距'}</h3>
+ $('#after').innerHTML=`<div class="res ${o.ok?'ok':'no'}"><h3>${o.ok?'✔ 方向正確':'△ 還有更好的做法'}</h3>
   <div class="delta">${dd.map((x,k)=>`<span class="${x>0?'up':x<0?'dn':'eq'}">${LAB[k]} ${x>0?'+':''}${x}</span>`).join('')}</div>${o.ok?'':o.r}</div>
-  <div class="tip"><b>Kotter 管理重點</b><br>${d.opts.find(q=>q.ok).r}</div><div class="tip ask"><b>靈魂拷問</b><br>${d.ask}</div>
-  <button class="big" id="nx">${S.day<7?`前往第 ${S.day+2} 週 →`:'查看 8 週結果 →'}</button>`;
+  <div class="tip"><b>重點</b><br>${d.opts.find(q=>q.ok).r}</div><div class="tip ask"><b>帶回咖啡桌</b><br>${d.ask}</div>
+  <button class="big" id="nx">${S.day<7?`前往第 ${S.day+2} 站 →`:'查看八站結果 →'}</button>`;
  markDone(S.day,o.ok);
  setTimeout(()=>$('#after').scrollIntoView({behavior:'smooth',block:'start'}),120);
  $('#nx').onclick=()=>{if(S.day<7){S.day++;weekCard()}else endScreen()};}
-function advice(){const k=S.v.indexOf(Math.min(...S.v));const P=[['共識','回到 Step 1–3：用數據與病人經驗說明改變的必要，確認跨部門團隊與一年目標。'],['士氣','優先 Step 4–5：到現場聽第一線意見，先排除重複登錄等制度障礙，不再要求加倍努力。'],['績效','聚焦 Step 6–7：選兩個病房試辦並公開短期成果，再逐步擴展、定期檢討未達標原因。']];const L=[['共識','在單位晨會用真實個案說明為什麼要改，邀同事一起提出改善點。'],['士氣','把同事最想刪掉的重複步驟記錄下來，量化後交給變革小組處理。'],['績效','爭取單位參加試辦，記錄改善前後數據，並公開分享作法。']];const a=(S.mode==='pro'?P:L)[k];return `<div class="tip" style="margin-top:12px"><b>${S.mode==='pro'?'給院長的決策建議':'給變革種子的下一步'}</b><br>三條狀態中「${a[0]}」最低（${S.v[k]}）。${a[1]}</div>`}
-function resultCode(){return `${S.mode==='lite'?'同仁':'Pro'}｜${S.picks.map(p=>p+1).join('-')}｜共識${S.v[0]} 士氣${S.v[1]} 績效${S.v[2]}｜符合${S.pts}/8`}
+function advice(){const k=S.v.indexOf(Math.min(...S.v));const A=[['共識','回到第 1、2 站：先把本院 OGSM 的最終目的講清楚，用同一套經營關鍵詞溝通，再談指標。'],['士氣','回到第 4、8 站：先留住人。三班護病比、休憩空間、員工關懷與心靈輔導，比再要求一次努力更有用。'],['績效','回到第 3、5、6 站：改流程、下鑽看各病房原因、全院統一控床，讓病床開得出來也轉得起來。']];const a=A[k];return `<div class="tip" style="margin-top:12px"><b>下一步建議</b><br>目前最需要加強的是「${a[0]}」。${a[1]}</div>`}
+function resultCode(){return `${S.mode==='lite'?'同仁':'Pro'}｜${S.picks.map(p=>p+1).join('-')}｜共識${S.v[0]} 士氣${S.v[1]} 績效${S.v[2]}｜方向正確${S.pts}/8`}
 function formURL(grade,unit,name){if(!FORM.base)return'';const p=new URLSearchParams({usp:'pp_url'});const put=(k,v)=>{if(k&&v!==undefined)p.append(k,String(v))};
- put(FORM.entry.name,name);put(FORM.entry.unit,unit);put(FORM.entry.mode,MODES[S.mode].name+'（小島版）');S.picks.forEach((pk,i)=>put(FORM.entry.q[i],pk+1));
+ put(FORM.entry.name,name);put(FORM.entry.unit,unit);put(FORM.entry.mode,MODES[S.mode].name+'（小島版 115.12）');S.picks.forEach((pk,i)=>put(FORM.entry.q[i],pk+1));
  put(FORM.entry.v1,S.v[0]);put(FORM.entry.v2,S.v[1]);put(FORM.entry.v3,S.v[2]);put(FORM.entry.grade,grade);put(FORM.entry.code,resultCode()+'｜小島版');return FORM.base+'?'+p.toString()}
 function endScreen(){S.phase='end';const avg=Math.round(S.v.reduce((a,b)=>a+b)/3);
- const g=avg>=75?['變革已成為日常','八步驟多數到位，制度化程度高於多數情境。']:avg>=55?['變革正在推進','動能已建立，部分步驟仍有差距；留意持續推動與制度化。']:['變革尚未形成動能','多數選擇停留在命令或補救；從共識與排除障礙重新開始。'];
- openSheet(`<div class="grade"><p class="muted" style="margin:0">你的 8 週 · ${MODES[S.mode].name}</p><div class="big2">${g[0]}</div>
- <p style="margin:6px 0 0">共識 ${S.v[0]}　士氣 ${S.v[1]}　績效 ${S.v[2]}　平均 <b>${avg}</b></p><p style="margin:0">符合 Kotter 作法 <b>${S.pts} / 8</b></p><p class="muted" style="margin:4px 0 0">${g[1]}</p></div>
- <div class="recap">${DAYS.map((d,i)=>{const ok=getD(i).opts[S.picks[i]].ok;return `<div><b>${i+1}</b> ${d.step}　<span class="${ok?'ok':'no'}">${ok?'符合':'有差距'}</span></div>`}).join('')}</div>
- ${advice()}<div class="tip"><b>本案第一性原理拆解</b><br>傳統假設：床不夠、同仁不夠努力 → 只好加床加班<br>元事實：床在，但周轉慢；病床資料三處重複登錄、釋出責任不清<br>重構：單一登錄、明定釋出責任，先兩病房試辦（最小可行方案）<br>結果：周轉 6 → 3.5 小時（假設值）<br><b>一句話：要改的是流程，不是努力程度。</b></div><div class="tip"><b>一句話帶走</b><br>看見改變的必要 → 理解方向 → 願意參與 → 看見成果 → 讓改變成為習慣。</div>
+ const g=avg>=75?['八站都走在對的方向','方向、機制與人都顧到了，可以帶著結果到咖啡桌討論。']:avg>=55?['方向大致正確','部分站別還有更好的做法，回頭看看分數最低的那一項。']:['還有幾站值得重走','多數選擇停在施壓或等待；先從方向與留住人開始。'];
+ openSheet(`<div class="grade"><p class="muted" style="margin:0">你的八站 · ${MODES[S.mode].name}</p><div class="big2">${g[0]}</div>
+ <p style="margin:6px 0 0">共識 ${S.v[0]}　士氣 ${S.v[1]}　績效 ${S.v[2]}　平均 <b>${avg}</b></p><p style="margin:0">方向正確 <b>${S.pts} / 8</b></p><p class="muted" style="margin:4px 0 0">${g[1]}</p></div>
+ <div class="recap">${DAYS.map((d,i)=>{const ok=getD(i).opts[S.picks[i]].ok;return `<div><b>${i+1}</b> ${d.step}　<span class="${ok?'ok':'no'}">${ok?'方向正確':'可再想想'}</span></div>`}).join('')}</div>
+ ${advice()}<div class="tip"><b>一句話帶走</b><br>先看方向 → 對齊語言 → 改流程 → 留住人 → 看數字 → 全院控床 → 走進社區 → 照顧同仁。</div><div class="tip ask"><b>帶回咖啡桌</b><br>我的單位可以改變什麼？希望其他單位改變什麼？</div>
  <div class="card"><h3>回傳結果，協助院內統整</h3><div class="g2"><div class="field"><label for="pname">姓名（必填）</label><input id="pname" maxlength="20" placeholder="請輸入姓名"></div><div class="field"><label for="unit">單位（必填）</label><input id="unit" maxlength="20" placeholder="例：7A 病房"></div></div>
  <code id="code">${resultCode()}</code>
  ${FORM.base?'<button class="big orange" id="send">回傳表單 →</button>':''}<button class="big ghost" id="copy">複製結果</button>
  <p class="note">按「回傳表單」會開啟已預填的 Google 表單，確認後按提交即可。</p></div>
- <button class="big" id="again">再玩一次</button><button class="big ghost" id="sw">換一個版本</button><a class="big ghost" href="index.html">改玩電影劇情版</a>
+ <button class="big" id="again">再玩一次</button><button class="big ghost" id="sw">換一個角色</button>
  <p class="note">數值為示範設定，用於討論，非實際院務資料。</p>`,true);
  const nm=$('#pname'),un=$('#unit'),ready=()=>nm.value.trim()&&un.value.trim();
  $('#copy').onclick=async()=>{if(!ready()){nm.focus();$('#copy').textContent='請先填姓名與單位';return}const t=`${nm.value.trim()}／${un.value.trim()}｜${resultCode()}｜小島版`;try{await navigator.clipboard.writeText(t);$('#copy').textContent='已複製'}catch(e){$('#copy').textContent='請長按上方文字複製'}};
@@ -334,7 +309,7 @@ const LOOK={
  qa:{shirt:'#7AB648',pants:'#3E6A2A',hair:'#2B1B12',glasses:true},
  host:{shirt:'#FFFFFF',inner:'#C9A2E8',pants:'#3A4A5A',hair:'#2B1B12',steth:true}};
 // 8 個地點（後排 1–4、前排 5–8，門都朝南）
-const PLACE_STYLE=[['#F4F1EA','#C0392B','🗂️'],['#F4F1EA','#123A73','🏛️'],['#FFF6E5','#E8762C','💡'],['#EAF6FF','#3C84C0','🩺'],['#EEF1F6','#4A6FA5','💻'],['#EFFAF2','#14866D','🛏️'],['#F3FAE9','#7AB648','📊'],['#FFF2F2','#C2547A','🎓']];
+const PLACE_STYLE=[['#F4F1EA','#123A73','🎯'],['#FFF6E5','#E8762C','🔑'],['#EFFAF2','#14866D','🛏️'],['#EAF6FF','#3C84C0','🩺'],['#EEF1F6','#4A6FA5','📊'],['#FFF2F2','#C0392B','🚑'],['#F3FAE9','#7AB648','🏘️'],['#FFF6EE','#C2547A','☕']];
 const POS=[[-15,-10],[-5,-10],[5,-10],[15,-10],[-15,4],[-5,4],[5,4],[15,4]];
 function build(){
  R.setPixelRatio(Math.min(2,window.devicePixelRatio||1));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -390,7 +365,7 @@ const WANDER=[
  {look:'admin',name:'人資行政組',box:[-18,-2,9.5,11.8],idle:['新人訓練下週開始','SOP 要更新了','教育訓練場地訂好了']},
  {look:'qa',name:'醫品中心承辦人',box:[2,18,9.5,11.8],idle:['指標這個月要上報','數據我來整理','持續改善比評鑑更重要']},
  {look:'docF',name:'住院醫師',box:[-2,2,-1,9],idle:['會診單送出去了','出院準備要早一點','加油！']}];
-const HOST_LOOK=[ 'doc','host','admin','nurse','it','nurse2','qa','admin'];
+const HOST_LOOK=[ 'dean','host','nurse','docF','it','doc','doc','nurse2'];
 function dressPlayer(){const pos=player.position.clone(),rot=player.rotation.y;scene.remove(player);player=person(S.mode==='pro'?LOOK.dean:LOOK.seed);player.position.copy(pos);player.rotation.y=rot;scene.add(player);
  if(player.userData.nm){} const me=label(S.mode==='pro'?'你（院長視角）':'你（變革種子）','nm',player,2.05);if(window._meL){_meL.e.remove();labels.splice(labels.indexOf(_meL),1)}window._meL=me}
 function placeNPC(){const i=S.day,[x,z]=POS[i],h=people.host,d=getD(i);

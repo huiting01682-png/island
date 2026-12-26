@@ -557,8 +557,7 @@ function verScreen(){
    <div class="link">把判讀結果，寫回本院的 OGSM</div>
    <button class="stop" id="vCafe"><i>6</i><b>☕ 主管共識營</b><span>咖啡桌討論 → 一頁 OGSM</span></button>
   </div>
-  <p class="note">每季：前測 → 8 週決策 → 後測 → 成果　｜　數字為示範設定</p>
-  ${S.season===1?'<p class="note"><a href="https://huiting01682-png.github.io/island/walk.html" style="color:var(--teal)">第一季舊版：3D 小島走走版 →</a></p>':''}</div>`);
+  <p class="note">每季：前測 → 8 週決策 → 後測 → 成果　｜　數字為示範設定</p></div>`);
   Q('vLite').onclick=()=>{S.mode='lite';S.sex='f';verScreen()};Q('vPro').onclick=()=>{S.mode='pro';S.sex='m';verScreen()};
   $(cur).querySelectorAll('.stop[data-s]').forEach(b=>b.onclick=()=>{setSeason(+b.dataset.s);S.pre=null;S.post=null;testScreen('pre')});Q('vCafe').onclick=cafeScreen;Q('vData').onclick=()=>dataScreen();Q('vKey').onclick=keyIntro;Q('vOgsm').onclick=ogsmIntro;
 }
