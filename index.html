@@ -538,27 +538,29 @@ function meCard(){
 
 // ---------- 1 選版本 ----------
 function verScreen(){
-  S.phase='ver';S.pre=null;S.post=null;timeline();hud('經營島 · 三軍總醫院松山分院','五關路線','先選角色，再照順序闖關','W0','首頁');
+  S.phase='ver';S.pre=null;S.post=null;timeline();hud('經營島 · 三軍總醫院松山分院','六關路線','先選角色，再照順序闖關','W0','首頁');
   let done={};try{done=JSON.parse(localStorage.getItem('island_done')||'{}')}catch(e){}
   const st=k=>done[k]!=null?`<em class="dn2">${'★'.repeat(done[k])||'已玩過'}</em>`:'';
   if(!S.mode){S.mode='lite';S.sex='f'}
   show(`<div class="panel"><p class="eyebrow">KOTTER 變革八步驟 · 經營模擬</p><h2>經營島</h2>
   <div class="role"><button id="vLite" class="${S.mode==='lite'?'on':''}"><span class="por">${porHTML('f')}</span>同仁<small>第一線視角</small></button><button id="vPro" class="${S.mode==='pro'?'on':''}"><span class="por">${porHTML('m')}</span>主管<small>決策視角</small></button></div>
   <div class="road">
-   <button class="stop" data-s="1"><i>1</i><b>🛏️ 第一季　改流程</b><span>病床周轉 6 小時 → 3.5 小時</span>${st(1)}</button>
+   <button class="stop" id="vOgsm"><i>1</i><b>🎯 本院 OGSM 計畫</b><span>先看方向：目的、目標、策略、量測指標</span></button>
+   <div class="link">方向清楚了，再對齊經營的共同語言</div>
+   <button class="stop" id="vKey"><i>2</i><b>🔑 經營關鍵詞</b><span>13 個關鍵詞，三個層次</span>${done.key!=null?`<em class="dn2">${done.key}/7</em>`:''}</button>
+   <div class="link">有了方向與語言，登島實際做決策</div>
+   <button class="stop" data-s="1"><i>3</i><b>🛏️ 第一季　改流程</b><span>病床周轉 6 小時 → 3.5 小時</span>${st(1)}</button>
    <div class="link">流程順了，但病床空著，沒有人力開</div>
-   <button class="stop" data-s="2"><i>2</i><b>👩‍⚕️ 第二季　留才開床</b><span>320 床占床率 40% → 50%</span>${st(2)}</button>
-   <div class="link">遊戲玩完，來練習判讀數字</div>
-   <button class="stop" id="vData"><i>3</i><b>📊 數據判讀</b><span>320 床怎麼用：各病房占床與周轉</span>${done.data!=null?`<em class="dn2">${done.data}/9</em>`:''}</button>
-   <div class="link">把判讀結果，變成本院的行動</div>
-   <button class="stop" id="vKey"><i>4</i><b>🔑 經營關鍵詞</b><span>13 個關鍵詞，三個層次</span>${done.key!=null?`<em class="dn2">${done.key}/7</em>`:''}</button>
-   <div class="link">想法對齊了，一起寫成行動</div>
-   <button class="stop" id="vCafe"><i>5</i><b>☕ 主管共識營</b><span>咖啡桌討論 → 一頁 OGSM</span></button>
+   <button class="stop" data-s="2"><i>4</i><b>👩‍⚕️ 第二季　留才開床</b><span>320 床占床率 40% → 50%</span>${st(2)}</button>
+   <div class="link">決策做完，用數字檢查做得對不對</div>
+   <button class="stop" id="vData"><i>5</i><b>📊 數據判讀</b><span>320 床怎麼用：占床、周轉與控床</span>${done.data!=null?`<em class="dn2">${done.data}/${DATAQ.length}</em>`:''}</button>
+   <div class="link">把判讀結果，寫回本院的 OGSM</div>
+   <button class="stop" id="vCafe"><i>6</i><b>☕ 主管共識營</b><span>咖啡桌討論 → 一頁 OGSM</span></button>
   </div>
   <p class="note">每季：前測 → 8 週決策 → 後測 → 成果　｜　數字為示範設定</p>
   ${S.season===1?'<p class="note"><a href="https://huiting01682-png.github.io/island/walk.html" style="color:var(--teal)">第一季舊版：3D 小島走走版 →</a></p>':''}</div>`);
   Q('vLite').onclick=()=>{S.mode='lite';S.sex='f';verScreen()};Q('vPro').onclick=()=>{S.mode='pro';S.sex='m';verScreen()};
-  $(cur).querySelectorAll('.stop[data-s]').forEach(b=>b.onclick=()=>{setSeason(+b.dataset.s);S.pre=null;S.post=null;testScreen('pre')});Q('vCafe').onclick=cafeScreen;Q('vData').onclick=()=>dataScreen();Q('vKey').onclick=keyIntro;
+  $(cur).querySelectorAll('.stop[data-s]').forEach(b=>b.onclick=()=>{setSeason(+b.dataset.s);S.pre=null;S.post=null;testScreen('pre')});Q('vCafe').onclick=cafeScreen;Q('vData').onclick=()=>dataScreen();Q('vKey').onclick=keyIntro;Q('vOgsm').onclick=ogsmIntro;
 }
 function _oldVer(){
   
@@ -776,7 +778,7 @@ function simEnd(){
   <div class="fp"><div><small>原本以為</small>${G.fp[0]}</div><div><small>其實是</small>${G.fp[1]}</div><div><small>所以要</small>${G.fp[2]}</div><b>${G.fp[3]}</b></div>
   <div class="tq"><h4>回傳成果</h4><div class="grid2"><div class="field"><label for="pname">姓名（必填）</label><input type="text" id="pname" maxlength="20"></div><div class="field"><label for="unit">單位（必填）</label><input type="text" id="unit" maxlength="20" placeholder="例：7A 病房"></div></div>
   <button class="btn" id="copy">複製成果</button>${FORM.base?'<button class="btn ghost" id="send">回傳表單 →</button>':''}</div>
-  ${S.season===1?'<button class="btn" id="nexts">下一關：第二季 留才開床 →</button>':'<button class="btn" id="tocafe">下一關：數據判讀　320 床怎麼用 →</button>'}
+  ${S.season===1?'<button class="btn" id="nexts">下一關：第二季 留才開床 →</button>':'<button class="btn" id="tocafe">下一關：數據判讀 →</button>'}
   <button class="btn ghost" id="again">換個策略再玩一次</button><button class="back" id="sw">← 回首頁</button></div>`);
   Q('again').onclick=()=>{S.pre=null;S.post=null;testScreen('pre')};Q('sw').onclick=verScreen;
   if(S.season===1)Q('nexts').onclick=()=>{setSeason(2);S.pre=null;S.post=null;testScreen('pre')};else Q('tocafe').onclick=()=>dataScreen();
@@ -874,6 +876,7 @@ const DATAQ=[
  {tag:'長占床',fig:()=>dkpi([['16 位','長占床病人'],['400','人日'],['約 25 天','平均住院']]),q:'長占床病人的管理重點是？',o:['一律限期出院','逐案檢視醫療需要，銜接出院準備、長照與 PAC','不處理，占床率比較好看','公布名單排名'],a:1,w:'16 位約占開床的 11%。重點是逐案討論、安排後續照護，不是限期，也不是靠延長住院撐占床率。'},
  {tag:'急診轉銜',fig:()=>dkpi([['1,500','提供空床（床次）'],['210','媒合成功'],['約 14%','媒合率']]),q:'提供了很多空床，媒合成功約 14%。下一步先做什麼？',o:['不再提供空床','檢視沒媒合的原因：科別、時段、收治條件是否對得上','要求對方多轉病人','降價吸引病人'],a:1,w:'空床有提供，但對不上需求。先分析未媒合原因，再調整可收治科別與時段。'},
  {tag:'護理人力',fig:()=>dkpi([['98%','B 病房實際占床率'],['1:8.0','白班（標準 1:7）'],['1:13.5','大夜（標準 1:13）']])+'<p class="note" style="text-align:left">B 病房缺 3 人；四個病房合計缺 8 人</p>',q:'B 病房想再多收病人，要先做什麼？',o:['先收再說','先補足或調度護理人力，三班都符合護病比','減少大夜人力','請同仁加班'],a:1,w:'B 病房白班與大夜已高於標準。117 年 1 月 1 日起依法實施，人力沒到位就多收，會違規也留不住人。'},
+ {tag:'控床',fig:()=>dkpi([['滿床','加護病房'],['待床中','急診重症病人'],['有空床','部分一般病房']])+'<p class="note" style="text-align:left">情境題：沒有數字，看的是控床的順序</p>',q:'加護病房滿床，急診有重症病人待床。哪一個做法最正確？',o:['各病房先保留自己科的病床','請急診病人繼續等，有床再通知','全院統一調度：加護病房可轉出的病人先下轉，一般病房空床跨單位收治','先把病人轉到其他醫院'],a:2,w:'控床要看全院，不是各科各自留床。先評估加護病房哪些病人可以下轉，下轉病人優先取得一般病房病床；空出的加護病床依病情嚴重度收治急診病人。待床超過約定時間，通報值班主管協調。'},
 ];
 function dataScreen(qi,sc,picked){
   qi=qi||0;sc=sc||0;S.phase='data';timeline();const t=DATAQ[qi],n=DATAQ.length,done=picked!=null;
@@ -899,6 +902,17 @@ const KEYQ=[
  {q:'同仁提出的改善做法被採用，主管公開肯定並給予支持。',o:['預算','管控','價值','激勵'],a:3,w:'讓同仁願意主動做事，是「激勵」。'},
  {q:'排班與休憩空間，依夜班同仁的實際需要調整。',o:['績效','人性','預算','資源'],a:1,w:'制度順著人的需要設計，同仁才留得住，這是「人性」。'},
  {q:'和基層診所、社區一起照顧長者，讓病人、夥伴與醫院都受益。',o:['分配','管控','共好','淨效益'],a:2,w:'兼顧同仁、病人與夥伴，是「共好」。'}];
+function ogsmIntro(){cafeInit();const c=S.cafe;S.phase='ogsm';timeline();hud('本院 OGSM 計畫','先看方向，再登島','','🎯','方向');
+  const row=(k,n,col,body)=>`<div class="s2p"><div style="display:flex;align-items:center;gap:10px"><b style="background:${col};color:#0B1118;border-radius:10px;width:36px;height:36px;display:grid;place-items:center;flex:none;font-size:20px">${k}</b><b style="font-size:20px">${n}</b></div><div style="margin-top:8px;font-size:17px;line-height:1.6">${body}</div></div>`;
+  show(`<div class="panel"><h2>本院 OGSM 計畫</h2>
+  ${row('O','最終目的','var(--amber)',esc(c.O))}
+  ${row('G','具體目標','var(--teal)',esc(c.G).replace(/\n/g,'<br>'))}
+  ${row('S','策略','#8FB8F0',CAFE_T.map((t,i)=>`${i+1}. ${esc(c.t[i].s||t.s)}`).join('<br>'))}
+  ${row('M','量測指標','#C9A7F0',CAFE_T.map(t=>esc(t.m.replace('例：',''))).join('<br>'))}
+  <div class="tip"><b>接下來</b>　先認識 13 個經營關鍵詞，再登島做 8 週決策，最後回來把這張 OGSM 寫完整。</div>
+  <button class="btn" id="og">下一關：經營關鍵詞 →</button><button class="back" id="oback">← 回首頁</button>
+  <p class="note" style="text-align:left">內容為討論用草稿，與主管共識營的 OGSM 彙整表同步；在共識營修改後，這裡會跟著更新。</p></div>`);
+  Q('og').onclick=keyIntro;Q('oback').onclick=()=>{verScreen()}}
 function keyIntro(){S.phase='key';timeline();hud('經營關鍵詞','13 個關鍵詞，三個層次','','🔑','關鍵詞');
   show(`<div class="panel"><h2>經營的 13 個關鍵詞</h2>
   ${KEYL.map((L,i)=>`<div class="s2p"><div style="display:flex;align-items:center;gap:10px"><b style="background:${['var(--amber)','var(--teal)','#8FB8F0'][i]};color:#0B1118;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;flex:none">${i+1}</b><b style="font-size:20px">${L[0]}</b></div><div style="color:var(--sub);font-size:16px;margin:6px 0 8px">${L[1]}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${L[2].map(k=>`<div style="background:rgba(255,255,255,.05);border:1px solid var(--line2);border-radius:10px;padding:8px 10px"><b style="font-size:18px;color:${['var(--amber)','var(--teal)','#8FB8F0'][i]}">${k[0]}</b><div style="font-size:15px;color:var(--sub)">${k[1]}</div></div>`).join('')}</div></div>`).join('')}
@@ -923,18 +937,18 @@ function keyEnd(sc){
   show(`<div class="panel"><div class="grade"><div class="big">答對 ${sc} / ${KEYQ.length}</div></div>
   <div class="tiles"><div><i>🧱</i><b>短期：穩住基本盤</b><small>淨效益、經營、人才、激勵、分配</small></div><div><i>🔄</i><b>中期：過程管理</b><small>績效、預算、管控、資源、價值</small></div><div><i>🌱</i><b>長期：價值觀</b><small>人性、共好、利他</small></div></div>
   <div class="tip ask"><b>帶回咖啡桌</b>　13 個關鍵詞裡，我的單位現在最缺哪一個？</div>
-  <button class="btn" id="kc">下一關：主管共識營（OGSM）→</button><button class="btn ghost" id="ka">再做一次</button><button class="back" id="kh">← 回首頁</button></div>`);
-  Q('kc').onclick=cafeScreen;Q('ka').onclick=()=>keyScreen();Q('kh').onclick=()=>{verScreen()};
+  <button class="btn" id="kc">下一關：第一季　改流程 →</button><button class="btn ghost" id="ka">再做一次</button><button class="back" id="kh">← 回首頁</button></div>`);
+  Q('kc').onclick=()=>{setSeason(1);S.pre=null;S.post=null;testScreen('pre')};Q('ka').onclick=()=>keyScreen();Q('kh').onclick=()=>{verScreen()};
 }
 function dataEnd(sc){
   try{const d=JSON.parse(localStorage.getItem('island_done')||'{}');d.data=Math.max(d.data||0,sc);localStorage.setItem('island_done',JSON.stringify(d))}catch(x){}
   hud('數據判讀 · 結論','四個改善空間',`答對 ${sc} / ${DATAQ.length}`,'📊','結論');
   show(`<div class="panel"><div class="grade"><div class="big">答對 ${sc} / ${DATAQ.length}</div></div>
   <div class="tiles"><div><i>🛏️</i><b>床要開得出來</b><small>150 床住滿也只有 47%；到 50% 約需 178 床，先補護理人力</small></div><div><i>🔄</i><b>A、B 病房：讓床轉起來</b><small>預開出院醫令、上午出院、長占床逐案銜接</small></div><div><i>🚑</i><b>C 病房：空床跨單位收治</b><small>不限原屬科別，列入討論事項定期追蹤</small></div><div><i>⚖️</i><b>三班護病比同步達標</b><small>缺 8 人，B 病房白班、大夜高於標準</small></div></div>
-  <div class="tip ask"><b>帶回咖啡桌</b>　我的單位可以改變什麼？希望其他單位改變什麼？</div>
-  <button class="btn" id="dc">下一關：經營關鍵詞 →</button><button class="btn ghost" id="da">再做一次</button><button class="back" id="dh">← 回首頁</button>
+  <div class="tip"><b>控床</b>　加護病房滿床、急診待床時，全院統一調度：可轉出的先下轉，空床跨單位收治，重症優先。</div><div class="tip ask"><b>帶回咖啡桌</b>　我的單位可以改變什麼？希望其他單位改變什麼？</div>
+  <button class="btn" id="dc">下一關：主管共識營（OGSM）→</button><button class="btn ghost" id="da">再做一次</button><button class="back" id="dh">← 回首頁</button>
   <p class="note" style="text-align:left">本關為示範數據，非實際資料；平均住院天數依占床率與周轉率估算。</p></div>`);
-  Q('dc').onclick=keyIntro;Q('da').onclick=()=>dataScreen();Q('dh').onclick=()=>{verScreen()};
+  Q('dc').onclick=cafeScreen;Q('da').onclick=()=>dataScreen();Q('dh').onclick=()=>{verScreen()};
 }
 function testScreen(kind,qi,a){
   S.phase=kind;timeline();const T=SEA().test,pre=kind==='pre';qi=qi||0;a=a||Array(T.length).fill(-1);
