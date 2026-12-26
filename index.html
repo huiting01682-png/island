@@ -66,7 +66,7 @@ i.use{background:var(--teal)}i.over{background:var(--coral)}i.open{border:1.5px 
 .cafe textarea{width:100%;font:inherit;font-size:18px;line-height:1.5;color:var(--fg);background:#F7FAFC;border:1px solid var(--line2);border-radius:10px;padding:8px 10px;resize:vertical}.cafe textarea:focus{outline:none;border-color:var(--teal)}.cafe .tq p{margin:4px 0;font-size:18px;line-height:1.6}.cafe .field{margin-top:8px}
 .role{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.role button{display:grid;grid-template-columns:52px 1fr;column-gap:10px;align-items:center;text-align:left;font:inherit;font-weight:800;font-size:20px;color:var(--fg);background:var(--panel2);border:2px solid var(--line2);border-radius:14px;padding:8px 10px;cursor:pointer}.role button.on{border-color:var(--teal);background:rgba(60,132,192,.12)}.role .por{grid-row:span 2;width:52px;height:52px;border-radius:50%;overflow:hidden;display:block}.role .por img,.role .por svg{width:100%;height:100%;object-fit:cover;object-position:top}.role small{font-weight:400;font-size:14px;color:var(--sub)}
 .road{display:flex;flex-direction:column;margin-top:6px}.stop{position:relative;display:grid;grid-template-columns:48px 1fr auto;column-gap:12px;align-items:center;text-align:left;font:inherit;color:var(--fg);background:var(--panel2);border:1px solid var(--line2);border-radius:14px;padding:12px 14px}button.stop{cursor:pointer}button.stop:hover{border-color:var(--teal)}.stop>i{grid-row:span 2;width:48px;height:48px;border-radius:50%;background:var(--teal);color:#FFFFFF;font-style:normal;font-weight:800;font-size:24px;display:grid;place-items:center}.stop b{font-size:21px}.stop span{grid-column:2;font-size:16px;color:var(--sub)}.stop .dn2{grid-column:3;grid-row:1/span 2;font-style:normal;color:var(--amber);font-size:18px}
-.road .link{margin-left:37px;border-left:2px dashed var(--teal2);padding:8px 0 8px 22px;font-size:15px;color:var(--teal)}.road div.stop+div.stop{margin-top:8px}
+.road .link{margin-left:37px;border-left:2px dashed var(--teal2);padding:8px 0 8px 22px;font-size:15px;color:var(--teal)}.road div.stop+div.stop{margin-top:8px}.road .stop+.stop{margin-top:8px}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.tiles div{background:var(--panel2);border:1px solid var(--line2);border-radius:12px;padding:10px;text-align:center}.tiles i{font-style:normal;font-size:28px;display:block}.tiles b{display:block;font-size:17px;line-height:1.4}.tiles small{font-size:14px;color:var(--sub)}
 details.more{background:var(--panel2);border:1px solid var(--line2);border-radius:12px;padding:8px 12px;margin:8px 0;font-size:16px}details.more summary{cursor:pointer;color:var(--teal);font-weight:800}details.more p{margin:6px 0 0;line-height:1.6}
 .flow{display:flex;align-items:center;justify-content:space-between;gap:4px;text-align:center}.flow span{font-size:30px;line-height:1}.flow span small{display:block;font-size:13px;color:var(--sub)}.flow em{flex:1;font-style:normal;font-size:15px;font-weight:800;color:var(--amber);border-bottom:2px dashed var(--line2);padding-bottom:4px}
@@ -545,19 +545,14 @@ function verScreen(){
   show(`<div class="panel"><p class="eyebrow">本院 OGSM · 經營模擬</p><h2>經營島</h2>
   <div class="role"><button id="vLite" class="${S.mode==='lite'?'on':''}"><span class="por">${porHTML('f')}</span>同仁<small>第一線視角</small></button><button id="vPro" class="${S.mode==='pro'?'on':''}"><span class="por">${porHTML('m')}</span>主管<small>決策視角</small></button></div>
   <div class="road">
-   <button class="stop" id="vOgsm"><i>1</i><b>🎯 本院 OGSM 計畫</b><span>先看方向：目的、目標、策略、量測指標</span></button>
-   <div class="link">方向清楚了，再對齊經營的共同語言</div>
-   <button class="stop" id="vKey"><i>2</i><b>🔑 經營關鍵詞</b><span>13 個關鍵詞，三個層次</span>${done.key!=null?`<em class="dn2">${done.key}/7</em>`:''}</button>
-   <div class="link">有了方向與語言，登島實際做決策</div>
-   <button class="stop" data-s="1"><i>3</i><b>🛏️ 第一季　改流程</b><span>病床周轉 6 小時 → 3.5 小時</span>${st(1)}</button>
-   <div class="link">流程順了，但病床空著，沒有人力開</div>
-   <button class="stop" data-s="2"><i>4</i><b>👩‍⚕️ 第二季　留才開床</b><span>320 床占床率 40% → 50%</span>${st(2)}</button>
-   <div class="link">決策做完，用數字檢查做得對不對</div>
-   <button class="stop" id="vData"><i>5</i><b>📊 數據判讀</b><span>320 床怎麼用：占床、周轉與控床</span>${done.data!=null?`<em class="dn2">${done.data}/${DATAQ.length}</em>`:''}</button>
-   <div class="link">把判讀結果，寫回本院的 OGSM</div>
-   <button class="stop" id="vCafe"><i>6</i><b>☕ 主管共識營</b><span>咖啡桌討論 → 一頁 OGSM</span></button>
+   <button class="stop" id="vOgsm"><i>1</i><b>🎯 本院 OGSM 計畫</b><span>目的・目標・策略・指標</span></button>
+   <button class="stop" id="vKey"><i>2</i><b>🔑 經營關鍵詞</b><span>13 個詞・配對 7 題</span>${done.key!=null?`<em class="dn2">${done.key}/7</em>`:''}</button>
+   <button class="stop" data-s="1"><i>3</i><b>🛏️ 第一季　改流程</b><span>病床周轉 6 → 3.5 小時</span>${st(1)}</button>
+   <button class="stop" data-s="2"><i>4</i><b>👩‍⚕️ 第二季　留才開床</b><span>占床率 40% → 50%</span>${st(2)}</button>
+   <button class="stop" id="vData"><i>5</i><b>📊 數據判讀</b><span>占床・周轉・控床 10 題</span>${done.data!=null?`<em class="dn2">${done.data}/${DATAQ.length}</em>`:''}</button>
+   <button class="stop" id="vCafe"><i>6</i><b>☕ 主管共識營</b><span>咖啡桌 → 一頁 OGSM</span></button>
   </div>
-  <p class="note">每季：前測 → 8 週決策 → 後測 → 成果　｜　數字為示範設定</p></div>`);
+  <p class="note">數字為示範設定</p></div>`);
   Q('vLite').onclick=()=>{S.mode='lite';S.sex='f';verScreen()};Q('vPro').onclick=()=>{S.mode='pro';S.sex='m';verScreen()};
   $(cur).querySelectorAll('.stop[data-s]').forEach(b=>b.onclick=()=>{setSeason(+b.dataset.s);S.pre=null;S.post=null;testScreen('pre')});Q('vCafe').onclick=cafeScreen;Q('vData').onclick=()=>dataScreen();Q('vKey').onclick=keyIntro;Q('vOgsm').onclick=ogsmIntro;
 }
@@ -788,21 +783,21 @@ function simEnd(){
 }
 // ===== 主管共識營：OGSM × 咖啡桌討論 =====
 const CAFE_T=[
- {k:'留才',name:'第 1 桌｜護理留任與三班護病比',s:'留住護理人力，讓三班護病比各班都符合規定',
+ {k:'留才',name:'第 1 桌｜護理留任與三班護病比',s:'留住護理人力，三班護病比符合',
   q:['同仁離職或不願意上夜班，主要原因是什麼？哪些是本院可以改變的？','夜班專責、彈性排班、臨床導師、減少非護理工作，哪一項應該先做？需要哪些資源？'],
-  m:'例：護理人員離職率、三班護病比各班符合率、新進人員一年留任率'},
- {k:'開床',name:'第 2 桌｜320 床占床率與病床經營',s:'空床跨單位收治並列入討論事項；人力補足後逐步開床，320 床占床率達 50%',
+  m:'例：離職率、護病比符合率'},
+ {k:'開床',name:'第 2 桌｜320 床占床率與病床經營',s:'空床跨單位收治，逐步開床',
   q:['占床率未達 50% 的原因，是住院需求不足、護理人力不足，還是流程問題？各占多少？有空床的病房要跨單位收治病人，會遇到哪些困難？','台北長庚恢復營運後，哪些科別或病人最可能受影響？我們要先穩住哪些服務？'],
-  m:'例：急性一般病床占床率、各病房空床數、跨單位收治人數、轉出病人數'},
- {k:'社區',name:'第 3 桌｜高階健檢、長者照護與社區',s:'用高階健檢與社區服務讓民眾認識本院，做好出院準備讓長者平安返家',
+  m:'例：占床率、空床數、跨單位收治人數'},
+ {k:'社區',name:'第 3 桌｜高階健檢、長者照護與社區',s:'高階健檢、長者照護、關懷社區',
   q:['高階健檢發現異常的民眾，目前有多少留在本院後續就醫？流失在哪個環節？','長者出院後銜接長照與社區據點，目前卡在哪裡？可以和哪些基層診所或據點合作？'],
-  m:'例：健檢異常個案追蹤完成率與轉介率、出院 2 天內銜接長照比率、14 天再住院率'},
- {k:'醫師',name:'第 4 桌｜主治醫師學養與口碑',s:'以主治醫師的專業與特色醫療，成為病人選擇本院的原因',
+  m:'例：健檢追蹤完成率、出院銜接長照比率'},
+ {k:'醫師',name:'第 4 桌｜主治醫師學養與口碑',s:'主治醫師精進學養，建立口碑',
   q:['病人選擇本院的原因是什麼？哪些科別或醫師已經有口碑？還缺什麼？','主治醫師精進學養（病例討論、論文發表、特色門診、社區衛教）要怎麼變成制度並給予支持？'],
-  m:'例：初診病人數、特色門診人次、論文與學術活動件數、社區衛教場次'},
+  m:'例：初診病人數、特色門診人次'},
 ];
 const CAFE_R=['第 1 輪｜現況與原因','第 2 輪｜我的單位可以改變什麼、希望其他單位改變什麼','第 3 輪｜策略、指標、負責單位與期程'];
-function cafeInit(){if(!S.cafe)S.cafe={tab:0,round:0,min:20,left:20*60,O:'成為社區民眾與長者信賴、同仁願意留任的區域醫院',G:'1. 急性一般病床 320 床占床率達 50%\n2. 三班護病比各班符合率 100%（區域醫院 117 年 1 月 1 日起依法實施）\n3. 護理人員離職率低於＿＿%（請填院內目標）\n4. 高階健檢異常個案追蹤完成率達＿＿%（請填院內目標）',t:CAFE_T.map(t=>({s:t.s,m:'',a:'',mine:'',oth:''}))};
+function cafeInit(){if(!S.cafe)S.cafe={tab:0,round:0,min:20,left:20*60,O:'社區信賴、同仁願意留任的區域醫院',G:'1. 320 床占床率 50%\n2. 三班護病比各班符合（117/1/1 起）\n3. 護理離職率低於＿＿%\n4. 健檢異常追蹤完成率＿＿%',t:CAFE_T.map(t=>({s:t.s,m:'',a:'',mine:'',oth:''}))};
   try{const v=localStorage.getItem('island_cafe');if(v&&!S.cafe._l){Object.assign(S.cafe,JSON.parse(v));}}catch(e){} S.cafe._l=1;}
 const cafeSave=()=>{try{localStorage.setItem('island_cafe',JSON.stringify(S.cafe))}catch(e){}};
 let cafeTick=null;
@@ -884,15 +879,15 @@ function dataScreen(qi,sc,picked){
   <div class="s2p" style="margin-top:12px">${t.fig()}</div>
   <h2 style="margin-top:12px">${t.q}</h2>
   <div class="opts">${t.o.map((o,i)=>`<button class="opt${done&&i===t.a?' sel':''}" data-i="${i}" ${done?'disabled':''}><span class="k">${'ABCD'[i]}</span><span>${o}</span></button>`).join('')}</div>
-  ${done?`<div class="pickd ${picked===t.a?'ok':'no'}" style="margin-top:12px"><b>${picked===t.a?'✔':'△'}</b><span>${picked===t.a?'答對了':'正確答案：'+'ABCD'[t.a]}</span></div><div class="tip"><b>判讀</b>　${t.w}</div><button class="btn" id="dn">${qi<n-1?'下一題 →':'看結論 →'}</button>`:''}
+  ${done?`<div class="pickd ${picked===t.a?'ok':'no'}" style="margin-top:12px"><b>${picked===t.a?'✔':'△'}</b><span>${picked===t.a?'答對了':'正確答案：'+'ABCD'[t.a]}</span></div><div class="tip"><b>判讀</b>　${t.w.split('。')[0]}。</div><button class="btn" id="dn">${qi<n-1?'下一題 →':'看結論 →'}</button>`:''}
   <button class="back" id="dback">← 回首頁</button></div>`);
   Q('dback').onclick=()=>{verScreen()};
   if(done)Q('dn').onclick=()=>qi<n-1?dataScreen(qi+1,sc):dataEnd(sc);
   else $(cur).querySelectorAll('.opt').forEach(b=>b.onclick=()=>dataScreen(qi,sc+(+b.dataset.i===t.a?1:0),+b.dataset.i));
 }
-const KEYL=[['穩住基本盤','淨效益是結果，其他四項是保障',[['淨效益','醫院走下去的基礎'],['經營','用制度支撐成果'],['人才','成長靠人落實'],['激勵','讓團隊主動做事'],['分配','把激勵落到實處']]],
- ['過程管理','看資源怎麼變成成果',[['績效','衡量成果'],['預算','提前規劃'],['管控','追蹤偏差、及時修正'],['資源','合理調配'],['價值','對病人有沒有用']]],
- ['長期經營','短期看淨效益，中期看機制，長期看價值觀',[['人性','制度順著人的需要設計'],['共好','兼顧同仁、病人與夥伴'],['利他','先解決問題，再談成果']]]];
+const KEYL=[['穩住基本盤','短期',[['淨效益','醫院走下去的基礎'],['經營','用制度支撐成果'],['人才','成長靠人落實'],['激勵','讓團隊主動做事'],['分配','把激勵落到實處']]],
+ ['過程管理','中期',[['績效','衡量成果'],['預算','提前規劃'],['管控','追蹤偏差、及時修正'],['資源','合理調配'],['價值','對病人有沒有用']]],
+ ['長期經營','長期',[['人性','制度順著人的需要設計'],['共好','兼顧同仁、病人與夥伴'],['利他','先解決問題，再談成果']]]];
 const KEYQ=[
  {q:'病房占床近滿，周轉卻偏低。開會先看占床率、周轉率、護病比。',o:['績效','分配','利他','人性'],a:0,w:'先用數字看成果，才知道問題在哪裡，這是「績效」。'},
  {q:'開床之前，先算好需要幾位護理師、幾張病床。',o:['激勵','預算','共好','價值'],a:1,w:'事前把人力與病床算清楚，是「預算」：提前規劃。'},
@@ -907,16 +902,16 @@ function ogsmIntro(){cafeInit();const c=S.cafe;S.phase='ogsm';timeline();hud('�
   ${row('O','最終目的','#F0C03C',esc(c.O))}
   ${row('G','具體目標','#60C0CC',esc(c.G).replace(/\n/g,'<br>'))}
   ${row('S','策略','#60C084',CAFE_T.map((t,i)=>`${i+1}. ${esc(c.t[i].s||t.s)}`).join('<br>'))}
-  ${row('M','量測指標','#84C060',CAFE_T.map(t=>esc(t.m.replace('例：',''))).join('<br>'))}
-  <div class="tip"><b>接下來</b>　先認識 13 個經營關鍵詞，再登島做 8 週決策，最後回來把這張 OGSM 寫完整。</div>
+  ${row('M','量測指標','#84C060',CAFE_T.map((t,i)=>`${i+1}. ${esc(t.m.replace('例：',''))}`).join('<br>'))}
+  <div class="tip"><b>接下來</b>　關鍵詞 → 登島決策 → 回來寫完 OGSM</div>
   <button class="btn" id="og">下一關：經營關鍵詞 →</button><button class="back" id="oback">← 回首頁</button>
-  <p class="note" style="text-align:left">內容為討論用草稿，與主管共識營的 OGSM 彙整表同步；在共識營修改後，這裡會跟著更新。</p></div>`);
+  <p class="note" style="text-align:left">討論用草稿，與共識營的 OGSM 表同步。</p></div>`);
   Q('og').onclick=keyIntro;Q('oback').onclick=()=>{verScreen()}}
 function keyIntro(){S.phase='key';timeline();hud('經營關鍵詞','13 個關鍵詞，三個層次','','🔑','關鍵詞');
   show(`<div class="panel"><h2>經營的 13 個關鍵詞</h2>
   ${KEYL.map((L,i)=>`<div class="s2p"><div style="display:flex;align-items:center;gap:10px"><b style="background:${['#F0C03C','#60C0CC','#84C060'][i]};color:#0B1118;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;flex:none">${i+1}</b><b style="font-size:20px">${L[0]}</b></div><div style="color:var(--sub);font-size:16px;margin:6px 0 8px">${L[1]}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${L[2].map(k=>`<div style="background:rgba(60,132,192,.06);border:1px solid var(--line2);border-radius:10px;padding:8px 10px"><b style="font-size:18px;color:${['#F0C03C','#60C0CC','#84C060'][i]}">${k[0]}</b><div style="font-size:15px;color:var(--sub)">${k[1]}</div></div>`).join('')}</div></div>`).join('')}
   <button class="btn" id="kgo">開始配對 7 題 →</button><button class="back" id="kback">← 回首頁</button>
-  <p class="note" style="text-align:left">參考網路分享的經營關鍵詞框架，改寫為醫院情境；原文「利潤」「共贏」在此稱「淨效益」「共好」。</p></div>`);
+  <p class="note" style="text-align:left">參考網路分享的框架，改寫為醫院情境。</p></div>`);
   Q('kgo').onclick=()=>keyScreen();Q('kback').onclick=()=>{verScreen()}}
 function keyScreen(qi,sc,picked){
   qi=qi||0;sc=sc||0;S.phase='key';timeline();const t=KEYQ[qi],n=KEYQ.length,done=picked!=null;
