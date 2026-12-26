@@ -544,7 +544,7 @@ function verScreen(){
   if(!S.mode){S.mode='lite';S.sex='f'}
   show(`<div class="panel"><p class="eyebrow">本院 OGSM · 經營模擬</p><h2>經營島</h2>
   <div class="role"><button id="vLite" class="${S.mode==='lite'?'on':''}"><span class="por">${porHTML('f')}</span>同仁<small>第一線視角</small></button><button id="vPro" class="${S.mode==='pro'?'on':''}"><span class="por">${porHTML('m')}</span>主管<small>決策視角</small></button></div>
-  <a class="btn ghost" href="walk.html" style="display:block;box-sizing:border-box;width:100%;text-align:center;text-decoration:none;margin:10px 0 0">🏝️ 改用 3D 小島地圖，走進各關</a>
+  <a class="btn ghost" href="walk.html?mode=${S.mode||'lite'}" style="display:block;box-sizing:border-box;width:100%;text-align:center;text-decoration:none;margin:10px 0 0">🏝️ 改用 3D 小島地圖，走進各關</a>
   <div class="road">
    <button class="stop" id="vOgsm"><i>1</i><b>🎯 本院 OGSM 計畫</b><span>先看方向：目的、目標、策略、量測指標</span></button>
    <div class="link">方向清楚了，再對齊經營的共同語言</div>

@@ -155,7 +155,7 @@ let INPUT=false;
 /* ---------- HUD ---------- */
 function bars(){$('#bars').innerHTML=S.v.map((n,i)=>`<div class="bar ${'abc'[i]}" id="bar${i}">${LAB[i]}<b>${n}</b><div class="tr"><i style="width:${n}%"></i></div></div>`).join('')}
 function fx(dd){dd.forEach((x,i)=>{if(!x)return;const e=document.createElement('span');e.className='fx '+(x>0?'up':'dn');e.textContent=(x>0?'+':'')+x;$('#bar'+i).append(e);setTimeout(()=>e.remove(),1900)})}
-function hud(){const d=getD(S.day);$('#hud').hidden=false;$('#wkp').textContent=`第 ${d.n} 關`;$('#wkt').textContent=d.step;$('#sc').textContent='';
+function hud(){const d=getD(S.day);$('#hud').hidden=false;$('#wkp').textContent=`第 ${d.n} 關`;$('#wkt').textContent=d.step;$('#sc').innerHTML='<a href="index.html" style="color:inherit;text-decoration:none;font-weight:800">⌂ 首頁</a>';
  $('#taskTxt').textContent=S.phase==='walk'?`📍 下一步：到「${d.place}」找${d.who}`:`📍 第 ${d.n} 關：${d.place}`}
 
 /* ---------- 底部面板 ---------- */
@@ -381,7 +381,7 @@ $('#world').addEventListener('pointerup',e=>{if(!downAt||!INPUT)return;const [x,
   target={x:hit.point.x,z:hit.point.z}}});
 $('#act').onclick=()=>{if(S.phase==='walk'&&nearHost(2.6))arriveHost()};
 $('#dim').onclick=()=>{};
-if(R){try{build();loop();titleScreen()}catch(e){console.error(e);$('#fallback').style.display='block'}}else{$('#fallback').style.display='block'}
+if(R){try{build();loop();pickMode(new URLSearchParams(location.search).get('mode')==='pro'?'pro':'lite')}catch(e){console.error(e);$('#fallback').style.display='block'}}else{$('#fallback').style.display='block'}
 </script>
 </body>
 </html>
