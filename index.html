@@ -9,7 +9,7 @@
 <meta property="og:title" content="經營島｜Kotter 八步驟醫院變革互動遊戲">
 <meta property="og:description" content="三軍總醫院松山分院｜8 週走一次醫院變革：同仁體驗版／主管 Pro 版">
 <title>經營島</title>
-<meta name="claude:search" content="經營島是醫院經營管理的互動模擬遊戲。玩家選擇季別與版本，先做前測，再用 8 週依 Kotter 變革八步驟做決策，最後做後測並查看結果。深色電影感介面，每週一張情境圖與三個選項。">
+<meta name="claude:search" content="經營島是醫院經營管理的互動模擬遊戲。玩家選擇季別與版本，用 8 週依 Kotter 變革八步驟做決策，最後做課後檢核並查看結果。深色電影感介面，每週一張情境圖與三個選項。">
 <style>
 /* 版面：深色電影感管理模擬。全畫面深藍黑底＋暗化醫院等角背景；中央為半透明面板，各階段面板推移切換；底部 8 週時間軸 */
 :root{
@@ -495,8 +495,8 @@ function advice(){const k=S.v.indexOf(Math.min(...S.v));
   2:{P:[['留任','先處理離職原因：夜班專責與彈性排班、新手臨床導師、移除非護理工作，申請夜班獎勵並確實發到個人。'],['占床','先算三班人力再逐床開放；強化健檢異常轉介與出院準備銜接，依醫療需要收治，不延長不必要的住院。'],['口碑','建立主治醫師學術發展與特色門診，結合長者照護與社區衛教，讓病人有選擇本院的理由。']],L:[['留任','把同事想離開的原因具體記下來交給留任小組，並主動當新人的支持者。'],['占床','學會計算本病房三班護病比，協助健檢與出院準備的轉介流程順暢。'],['口碑','參與社區衛教與長者照護，讓民眾看見病房團隊的專業。']]}}[S.season||1];
  const a=(S.mode==='pro'?A.P:A.L)[k];return `<div class="tip" style="margin-top:12px"><b>${S.mode==='pro'?'給院長的決策建議':'給變革種子的下一步'}</b><br>三條狀態中「${a[0]}」最低（${S.v[k]}）。${a[1]}</div>`}
 function fpCard(){return S.season===2?`<div class="tip" style="margin-top:12px"><b>本季第一性原理拆解</b><br>一般的想法：台北長庚恢復營運，病人會流失，所以要降價、多收病人、多開床<br>根本的事實：能開幾床，要看三班護理人力；病人選哪家醫院，要看醫師專業、就醫方便，以及是否得到妥善照顧<br>重新設計作法：先留住護理師再開床；用健檢和社區服務讓民眾認識本院；做好出院準備，讓長者平安返家；以主治醫師的學養建立口碑<br><b>一句話：先留住護理師，病床才開得了；病人信任醫師，才會選擇本院。</b></div><div class="tip" style="margin-top:12px"><b>法規提醒</b><br>區域醫院三班護病比白班 1:7、小夜 1:11、大夜 1:13，117 年 1 月 1 日起依法實施；占床率目標要和三班人力一起規劃。</div>`:`<div class="tip" style="margin-top:12px"><b>本案第一性原理拆解</b><br>傳統假設：床不夠、同仁不夠努力 → 只好加床加班<br>元事實：床在，但周轉慢；病床資料三處重複登錄、釋出責任不清<br>重構：單一登錄、明定釋出責任，先兩病房試辦（最小可行方案）<br>結果：周轉 6 → 3.5 小時（假設值）<br><b>一句話：要改的是流程，不是努力程度。</b></div><div class="tip" style="margin-top:12px"><b>一句話帶走</b><br>看見改變的必要 → 理解方向 → 願意參與 → 看見成果 → 讓改變成為習慣。</div>`}
-function testBlock(){if(S.pre==null||S.post==null)return '';const n=SEA().test.length,d=S.post-S.pre;return `<div class="tip" style="margin-top:12px"><b>學習成效</b><br>前測 ${S.pre} / ${n} → 後測 ${S.post} / ${n}　${d>0?'進步 '+d+' 題':d===0?'維持':'退步 '+(-d)+' 題'}</div>`}
-function resultCode(){const n=SEA().test.length;return `${SEA().name}｜${S.mode==='lite'?'同仁':'Pro'}｜${S.picks.map(p=>p+1).join('-')}｜${LAB.map((l,i)=>l+S.v[i]).join(' ')}｜符合${S.pts}/8｜前測${S.pre??'-'}/${n} 後測${S.post??'-'}/${n}`}
+function testBlock(){if(S.post==null)return '';return `<div class="tip" style="margin-top:12px"><b>課後檢核</b>　答對 ${S.post} / ${SEA().test.length}</div>`}
+function resultCode(){const n=SEA().test.length;return `${SEA().name}｜${S.mode==='lite'?'同仁':'Pro'}｜${S.picks.map(p=>p+1).join('-')}｜${LAB.map((l,i)=>l+S.v[i]).join(' ')}｜符合${S.pts}/8｜檢核${S.post??'-'}/${n}`}
 function formURL(grade,unit,name){
   if(!FORM.base) return '';
   const p=new URLSearchParams({usp:'pp_url'});
@@ -555,7 +555,7 @@ function verScreen(){
   </div>
   <p class="note">數字為示範設定</p></div>`);
   Q('vLite').onclick=()=>{S.mode='lite';S.sex='f';verScreen()};Q('vPro').onclick=()=>{S.mode='pro';S.sex='m';verScreen()};
-  $(cur).querySelectorAll('.stop[data-s]').forEach(b=>b.onclick=()=>{setSeason(+b.dataset.s);S.pre=null;S.post=null;testScreen('pre')});Q('vCafe').onclick=cafeScreen;Q('vData').onclick=()=>dataScreen();Q('vKey').onclick=keyIntro;Q('vOgsm').onclick=ogsmIntro;Q('vMap').onclick=openMap;
+  $(cur).querySelectorAll('.stop[data-s]').forEach(b=>b.onclick=()=>{setSeason(+b.dataset.s);S.pre=null;S.post=null;briefScreen()});Q('vCafe').onclick=cafeScreen;Q('vData').onclick=()=>dataScreen();Q('vKey').onclick=keyIntro;Q('vOgsm').onclick=ogsmIntro;Q('vMap').onclick=openMap;
 }
 function _oldVer(){
   
@@ -603,7 +603,7 @@ function pick(i){
   show(`<div class="layout"><div class="panel">${meCard()}</div><div class="panel"><p class="eyebrow">結果</p><h2>${esc(o.t)}</h2>
   <div class="delta">${dd.map((x,k)=>`<span class="${x>0?'up':x<0?'dn':'eq'}">${LAB[k]} ${x>0?'+':''}${x}</span>`).join('')}</div><p>${o.r}</p>
   <div class="tip"><b>Kotter 管理重點</b><br>${d.opts.find(q=>q.ok).r}</div><div class="tip ask"><b>靈魂拷問</b><br>${d.ask}</div>
-  <button class="btn" id="n">${S.day<7?'回院長室，週末檢討 →':'進入後測 →'}</button></div></div>`);
+  <button class="btn" id="n">${S.day<7?'回院長室，週末檢討 →':'課後檢核 →'}</button></div></div>`);
   Q('n').onclick=()=>S.day<7?nightScreen():testScreen('post');
 }
 function nightScreen(){
@@ -630,7 +630,7 @@ function endScreen(){
   <p class="note" style="text-align:left">${FORM.base?'按「回傳表單」會開啟已預填的 Google 表單，確認後按提交即可。':'填姓名與單位後複製，貼到 LINE 群組給醫品中心即可。'}</p>
   ${FORM.base?'<button class="btn" id="send">回傳表單 →</button>':''}</div>
   <button class="btn ghost" id="again">再玩一次</button><button class="btn ghost" id="sw">換一個版本</button></div></div>`);
-  Q('again').onclick=()=>{S.pre=null;S.post=null;testScreen('pre')};Q('sw').onclick=verScreen;
+  Q('again').onclick=()=>{S.pre=null;S.post=null;briefScreen()};Q('sw').onclick=verScreen;
   const unitEl=Q('unit'),nameEl=Q('pname');const ident=()=>`${nameEl.value.trim()}／${unitEl.value.trim()}`;const ready=()=>nameEl.value.trim()&&unitEl.value.trim();
   Q('copy').onclick=async()=>{if(!ready()){nameEl.focus();Q('copy').textContent='請先填姓名與單位';return;}const t=ident()+'｜'+resultCode();try{await navigator.clipboard.writeText(t);Q('copy').textContent='已複製';}catch(e){const r=document.createRange();r.selectNodeContents(Q('code'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);Q('copy').textContent='請長按複製';}};
   if(FORM.base){Q('send').onclick=()=>{if(!ready()){nameEl.focus();Q('send').textContent='請先填姓名與單位';return;}window.open(formURL(g[0],unitEl.value.trim(),nameEl.value.trim()),'_blank')}}
@@ -756,15 +756,15 @@ function simPick(i){
   <div class="chips">${r.L.map(x=>`<span>${x}</span>`).join('')}</div>
   <div class="ward s2p">${G.viz(S.g)}</div>
   ${r.o.ok?'':`<div class="tip"><b>Kotter 建議</b>　${lite?best.lt:best.t}</div>`}<div class="tip ask"><b>想一想</b>　${w.ask}</div>
-  <button class="btn" id="n">${S.day<7?`第 ${S.day+2} 週 →`:'進入後測 →'}</button></div>`);
+  <button class="btn" id="n">${S.day<7?`第 ${S.day+2} 週 →`:'課後檢核 →'}</button></div>`);
   Q('n').onclick=()=>{if(S.day<7){S.day++;simWeek()}else testScreen('post')};
 }
-function simCode(){const G=GM(),n=SEA().test.length;return `${SEA().name}｜${S.mode==='lite'?'同仁':'Pro'}｜${S.picks.map(p=>p+1).join('-')}｜${G.code(S.g)}｜${G.ending(S.g)[0]}｜符合${S.pts}/8｜前測${S.pre??'-'}/${n} 後測${S.post??'-'}/${n}`}
+function simCode(){const G=GM(),n=SEA().test.length;return `${SEA().name}｜${S.mode==='lite'?'同仁':'Pro'}｜${S.picks.map(p=>p+1).join('-')}｜${G.code(S.g)}｜${G.ending(S.g)[0]}｜符合${S.pts}/8｜檢核${S.post??'-'}/${n}`}
 function simEnd(){
   const G=GM(),g=S.g,e=G.ending(g);S.phase='end';timeline();
   try{const d=JSON.parse(localStorage.getItem('island_done')||'{}');d[S.season]=Math.max(d[S.season]||0,e[2]);localStorage.setItem('island_done',JSON.stringify(d))}catch(x){}
   hud('第 8 週結束',SEA().name+' 成果',MODES[S.mode].name,'W8','結束');
-  const tb=(S.pre!=null&&S.post!=null)?`<div class="pp"><div><small>前測</small><b>${S.pre}</b></div><i>→</i><div><small>後測</small><b>${S.post}</b></div><span>共 ${SEA().test.length} 題</span></div>`:'';
+  const tb=S.post!=null?`<div class="pp"><div><small>課後檢核</small><b>${S.post}</b></div><span>共 ${SEA().test.length} 題</span></div>`:'';
   show(`<div class="panel">${cine(e[2]>=2?7:0,1,'第 8 週結束',SEA().title)}<div class="grade"><div class="stars">${'★'.repeat(e[2])}<s>${'★'.repeat(3-e[2])}</s></div><div class="big">${e[0]}</div><p class="note">${e[1]}</p></div>
   ${simBoard(g)}
   <div class="steps8">${G.W.map((w,i)=>`<span class="${w.o[S.picks[i]].ok?'ok':'no'}" title="${w.step}">${w.ic}<small>${i+1}</small></span>`).join('')}</div><p class="note">綠色：符合 Kotter 作法　${S.pts} / 8</p>
@@ -775,8 +775,8 @@ function simEnd(){
   <button class="btn" id="copy">複製成果</button>${FORM.base?'<button class="btn ghost" id="send">回傳表單 →</button>':''}</div>
   ${S.season===1?'<button class="btn" id="nexts">下一關：第二季 留才開床 →</button>':'<button class="btn" id="tocafe">下一關：數據判讀 →</button>'}
   <button class="btn ghost" id="again">換個策略再玩一次</button><button class="back" id="sw">← 回首頁</button></div>`);
-  Q('again').onclick=()=>{S.pre=null;S.post=null;testScreen('pre')};Q('sw').onclick=verScreen;
-  if(S.season===1)Q('nexts').onclick=()=>{setSeason(2);S.pre=null;S.post=null;testScreen('pre')};else Q('tocafe').onclick=()=>dataScreen();
+  Q('again').onclick=()=>{S.pre=null;S.post=null;briefScreen()};Q('sw').onclick=verScreen;
+  if(S.season===1)Q('nexts').onclick=()=>{setSeason(2);S.pre=null;S.post=null;briefScreen()};else Q('tocafe').onclick=()=>dataScreen();
   const un=Q('unit'),nm=Q('pname'),ready=()=>nm.value.trim()&&un.value.trim();
   Q('copy').onclick=async()=>{if(!ready()){nm.focus();Q('copy').textContent='請先填姓名與單位';return}try{await navigator.clipboard.writeText(`${nm.value.trim()}／${un.value.trim()}｜${simCode()}`);Q('copy').textContent='已複製'}catch(x){Q('copy').textContent='無法複製，請改用回傳表單'}};
   if(FORM.base)Q('send').onclick=()=>{if(!ready()){nm.focus();Q('send').textContent='請先填姓名與單位';return}
@@ -840,7 +840,7 @@ function cafeScreen(){
   const root=$(cur);root.querySelectorAll('.ctabs:not(.r) button').forEach(b=>b.onclick=()=>{c.tab=+b.dataset.t;cafeSave();cafeScreen()});
   Q('cback').onclick=()=>{clearInterval(cafeTick);verScreen()};
   const go=root.querySelector('[data-go]');if(go)go.onclick=()=>{c.tab=1;cafeScreen()};
-  const pl=Q('cplay');if(pl)pl.onclick=()=>{setSeason(2);S.mode='pro';S.sex='m';S.pre=null;S.post=null;testScreen('pre')};
+  const pl=Q('cplay');if(pl)pl.onclick=()=>{setSeason(2);S.mode='pro';S.sex='m';S.pre=null;S.post=null;briefScreen()};
   if(c.tab===1){
     const clock=Q('cclock'),st=Q('cstart');
     st.onclick=()=>{if(cafeTick){clearInterval(cafeTick);cafeTick=null;st.textContent='繼續計時';return}
@@ -933,7 +933,7 @@ function keyEnd(sc){
   <div class="tiles"><div><i>🧱</i><b>短期：穩住基本盤</b><small>淨效益、經營、人才、激勵、分配</small></div><div><i>🔄</i><b>中期：過程管理</b><small>績效、預算、管控、資源、價值</small></div><div><i>🌱</i><b>長期：價值觀</b><small>人性、共好、利他</small></div></div>
   <div class="tip ask"><b>帶回咖啡桌</b>　13 個關鍵詞裡，我的單位現在最缺哪一個？</div>
   <button class="btn" id="kc">下一關：第一季　改流程 →</button><button class="btn ghost" id="ka">再做一次</button><button class="back" id="kh">← 回首頁</button></div>`);
-  Q('kc').onclick=()=>{setSeason(1);S.pre=null;S.post=null;testScreen('pre')};Q('ka').onclick=()=>keyScreen();Q('kh').onclick=()=>{verScreen()};
+  Q('kc').onclick=()=>{setSeason(1);S.pre=null;S.post=null;briefScreen()};Q('ka').onclick=()=>keyScreen();Q('kh').onclick=()=>{verScreen()};
 }
 function dataEnd(sc){
   try{const d=JSON.parse(localStorage.getItem('island_done')||'{}');d.data=Math.max(d.data||0,sc);localStorage.setItem('island_done',JSON.stringify(d))}catch(x){}
@@ -947,9 +947,9 @@ function dataEnd(sc){
 }
 function testScreen(kind,qi,a){
   S.phase=kind;timeline();const T=SEA().test,pre=kind==='pre';qi=qi||0;a=a||Array(T.length).fill(-1);
-  hud(pre?'前測 · 開始之前':'後測 · 8 週之後',`${pre?'前測':'後測'} 第 ${qi+1} / ${T.length} 題`,`${SEA().name}：${SEA().title}`,pre?'W0':'W8',pre?'開始前':'結束後');
+  hud('課後檢核',`第 ${qi+1} / ${T.length} 題`,`${SEA().name}：${SEA().title}`,pre?'W0':'W8',pre?'開始前':'結束後');
   const t=T[qi];
-  show(`<div class="panel">${cine(Math.min(qi+(pre?0:3),7),2,pre?'前測 · 開始之前':'後測 · 8 週之後',`第 ${qi+1} 題`,`共 ${T.length} 題`)}<div class="tprog" style="margin-top:12px"><i style="width:${(qi)/T.length*100}%"></i></div>
+  show(`<div class="panel">${cine(Math.min(qi+(pre?0:3),7),2,'課後檢核',`第 ${qi+1} 題`,`共 ${T.length} 題`)}<div class="tprog" style="margin-top:12px"><i style="width:${(qi)/T.length*100}%"></i></div>
   <h2 style="margin-top:12px">${t.q}</h2><p class="note" style="text-align:left">${pre?'前測不計分，點選後自動進入下一題。':'點選後自動進入下一題。'}</p>
   <div class="opts">${t.o.map((o,oi)=>`<button class="opt${a[qi]===oi?' sel':''}" data-i="${oi}"><span class="k">${'ABCD'[oi]}</span><span>${o}</span></button>`).join('')}</div>
   ${qi>0?'<button class="back" id="tprev">← 上一題</button>':pre?'<button class="back" id="tprev">← 回選單</button>':''}</div>`);
@@ -958,8 +958,8 @@ function testScreen(kind,qi,a){
     const sc=a.reduce((n,x,i)=>n+(x===T[i].a?1:0),0);
     if(pre){S.pre=sc;S.preA=a;hud('前測完成','前測完成',`${SEA().name}：${SEA().title}`,'W0','開始前');
       show(`<div class="panel"><p class="eyebrow">前測完成</p><h2>前測 ${sc} / ${T.length}</h2><p class="lead">答案在後測結束後公布。</p><button class="btn" id="go">看任務 →</button></div>`);Q('go').onclick=briefScreen;}
-    else{S.post=sc;S.postA=a;const d=sc-(S.pre||0);hud('後測完成','答案與說明',`${SEA().name}：${SEA().title}`,'W8','結束後');
-      show(`<div class="panel"><p class="eyebrow">後測完成</p><h2>前測 ${S.pre??'-'} → 後測 ${sc}（共 ${T.length} 題）</h2><p class="lead">${d>0?'進步 '+d+' 題。':d===0?'和前測分數相同。':'比前測少答對 '+(-d)+' 題，請參考下面的說明。'}</p>
+    else{S.post=sc;S.postA=a;const d=sc-(S.pre||0);hud('課後檢核','答案與說明',`${SEA().name}：${SEA().title}`,'W8','結束後');
+      show(`<div class="panel"><p class="eyebrow">課後檢核</p><h2>答對 ${sc} / ${T.length}</h2><p class="lead">逐題看答案與說明，可以直接在會議上討論。</p>
       <button class="btn" id="go">查看 8 週結果 →</button>
       ${T.map((t,k)=>`<div class="tq"><h4>${k+1}. ${t.q}</h4><p style="margin:4px 0">${a[k]===t.a?'<span class="up">✔ 答對</span>':'<span class="dn">✘ 你選 '+'ABCD'[a[k]]+'</span>'}　正確答案：<b>${'ABCD'[t.a]}　${t.o[t.a]}</b></p><p class="note" style="text-align:left;margin:0">${t.w}${S.preA&&S.preA[k]!==undefined?'　（前測：'+(S.preA[k]===t.a?'答對':'答錯')+'）':''}</p></div>`).join('')}
       <button class="btn" id="go2">查看 8 週結果 →</button></div>`);Q('go').onclick=endScreen;Q('go2').onclick=endScreen;}
@@ -967,7 +967,7 @@ function testScreen(kind,qi,a){
 }
 function goStage(go,md){if(md==='lite'||md==='pro'){S.mode=md;S.sex=md==='pro'?'m':'f'}
   if(go==='ogsm')return ogsmIntro(),1;if(go==='key')return keyIntro(),1;if(go==='data')return dataScreen(),1;if(go==='cafe')return cafeScreen(),1;
-  if(go==='s1'||go==='s2'){setSeason(go==='s1'?1:2);S.g=null;S.pre=null;S.post=null;return testScreen('pre'),1}return 0}
+  if(go==='s1'||go==='s2'){setSeason(go==='s1'?1:2);S.g=null;S.pre=null;S.post=null;return briefScreen(),1}return 0}
 function closeMap(){const o=document.getElementById('mapOv');if(o)o.remove()}
 function openMap(){closeMap();const o=document.createElement('div');o.id='mapOv';o.style.cssText='position:fixed;inset:0;z-index:999;background:#CDEBFA';
   const f=document.createElement('iframe');f.style.cssText='border:0;width:100%;height:100%;display:block';f.setAttribute('allow','fullscreen');
@@ -980,7 +980,7 @@ function start(data){
   if(data&&data.S){S=data.S;}setSeason(S.season||1);
   try{const q=new URLSearchParams(location.search),go=q.get('go');if(go){history.replaceState(null,'',location.pathname);if(goStage(go,q.get('mode')))return}}catch(e){}
   const p=S.phase;
-  if(!S.g&&p!=='pre'&&p!=='cafe')verScreen();else if(p==='brief'||p==='setup')briefScreen();else if(p==='day')dayScreen();else if(p==='night'||p==='fb')simWeek();else if(p==='end')endScreen();else if(p==='pre'||p==='post')testScreen(p);else if(p==='cafe')cafeScreen();else verScreen();
+  if(!S.g&&p!=='pre'&&p!=='cafe')verScreen();else if(p==='brief'||p==='setup')briefScreen();else if(p==='day')dayScreen();else if(p==='night'||p==='fb')simWeek();else if(p==='end')endScreen();else if(p==='pre')briefScreen();else if(p==='post')testScreen('post');else if(p==='cafe')cafeScreen();else verScreen();
 }
 window.claude?.hot?.snapshot?.(()=>({S}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
