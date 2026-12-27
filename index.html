@@ -544,6 +544,7 @@ function verScreen(){
   if(!S.mode){S.mode='lite';S.sex='f'}
   show(`<div class="panel"><p class="eyebrow">本院 OGSM · 經營模擬</p><h2>經營島</h2>
   <div class="role"><button id="vLite" class="${S.mode==='lite'?'on':''}"><span class="por">${porHTML('f')}</span>同仁<small>第一線視角</small></button><button id="vPro" class="${S.mode==='pro'?'on':''}"><span class="por">${porHTML('m')}</span>主管<small>決策視角</small></button></div>
+  <button class="btn ghost" id="vMap" style="margin:10px 0 0">🏝️ 3D 小島地圖</button>
   <div class="road">
    <button class="stop" id="vOgsm"><i>1</i><b>🎯 本院 OGSM 計畫</b><span>目的・目標・策略・指標</span></button>
    <button class="stop" id="vKey"><i>2</i><b>🔑 經營關鍵詞</b><span>13 個詞・配對 7 題</span>${done.key!=null?`<em class="dn2">${done.key}/7</em>`:''}</button>
@@ -554,7 +555,7 @@ function verScreen(){
   </div>
   <p class="note">數字為示範設定</p></div>`);
   Q('vLite').onclick=()=>{S.mode='lite';S.sex='f';verScreen()};Q('vPro').onclick=()=>{S.mode='pro';S.sex='m';verScreen()};
-  $(cur).querySelectorAll('.stop[data-s]').forEach(b=>b.onclick=()=>{setSeason(+b.dataset.s);S.pre=null;S.post=null;testScreen('pre')});Q('vCafe').onclick=cafeScreen;Q('vData').onclick=()=>dataScreen();Q('vKey').onclick=keyIntro;Q('vOgsm').onclick=ogsmIntro;
+  $(cur).querySelectorAll('.stop[data-s]').forEach(b=>b.onclick=()=>{setSeason(+b.dataset.s);S.pre=null;S.post=null;testScreen('pre')});Q('vCafe').onclick=cafeScreen;Q('vData').onclick=()=>dataScreen();Q('vKey').onclick=keyIntro;Q('vOgsm').onclick=ogsmIntro;Q('vMap').onclick=openMap;
 }
 function _oldVer(){
   
